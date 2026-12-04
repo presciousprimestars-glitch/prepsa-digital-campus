@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A1F44">
+
+  <title>PREPSA Media Manager</title>
+
+  <style>
+    :root {
+      --navy: #0A1F44;
+      --gold: #D4AF37;
+      --cyan: #00B4D8;
+      --white: #FFFFFF;
+      --light: #F4F6FB;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--light);
+      color: #172033;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 22px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 23px;
+    }
+
+    header p {
+      margin-bottom: 0;
+      color: #dce5f5;
+    }
+
+    main {
+      width: min(100% - 28px, 1100px);
+      margin: 30px auto;
+    }
+
+    .panel {
+      background: white;
+      padding: 24px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+      box-shadow: 0 5px 20px #0a1f4410;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 13px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      font-size: 15px;
+    }
+
+    button {
+      background: var(--navy);
+      color: white;
+      border: 0;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .danger {
+      background: #b42318;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+      );
+      gap: 18px;
+    }
+
+    .media-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+    }
+
+    .media-card img,
+    .media-card video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: #eee;
+    }
+
+    .media-content {
+      padding: 14px;
+    }
+
+    .status {
+      font-size: 12px;
+      color: #666;
+    }
+
+    #message {
+      padding: 10px 0;
+      overflow-wrap: anywhere;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 480px) {
+      .panel {
+        padding: 17px;
+      }
+
+      header h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>PREPSA Media Manager</h1>
+  <p>Prescious Prime Stars Academy</p>
+</header>
+
+<main>
+
+  <!-- ADMIN LOGIN -->
+  <section class="panel" id="loginPanel">
+
+    <h2>Administrator Login</h2>
+
+    <p>Sign in with your authorised PREPSA account.</p>
+
+    <form id="loginForm">
+
+      <input
+        type="email"
+        id="email"
+        placeholder="Administrator email"
+        autocomplete="username"
+        required
+      >
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button type="submit">
+        Sign In
+      </button>
+
+    </form>
+
+  </section>
+
+  <!-- ADMIN DASHBOARD -->
+  <section class="panel" id="adminPanel" hidden>
+
+    <h2>Upload School Media</h2>
+
+    <form id="uploadForm">
+
+      <label for="mediaTitle">Media Title</label>
+
+      <input
+        type="text"
+        id="mediaTitle"
+        placeholder="Enter media title"
+        maxlength="100"
+        required
+      >
+
+      <label for="mediaAlt">Media Description</label>
+
+      <input
+        type="text"
+        id="mediaAlt"
+        placeholder="Describe the image or video"
+        maxlength="200"
+        required
+      >
+
+      <label for="category">Category</label>
+
+      <select id="category" required>
+
+        <option value="gallery">Gallery</option>
+        <option value="events">Events</option>
+        <option value="academics">Academics</option>
+        <option value="school-life">School Life</option>
+        <option value="news">News</option>
+
+      </select>
+
+      <label for="mediaFile">Select Image or Video</label>
+
+      <input
+        type="file"
+        id="mediaFile"
+        accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
+        required
+      >
+
+      <p class="status">
+        Maximum file size: 20MB.
+        Images and videos are supported.
+      </p>
+
+      <button type="submit" id="uploadButton">
+        Upload Media
+      </button>
+
+    </form>
+
+    <div id="message" role="status" aria-live="polite"></div>
+
+    <button class="gold" id="logoutButton">
+      Sign Out
+    </button>
+
+  </section>
+
+  <!-- MEDIA LIBRARY -->
+  <section class="panel" id="libraryPanel" hidden>
+
+    <h2>PREPSA Media Library</h2>
+
+    <p>Manage your uploaded photographs and videos.</p>
+
+    <div class="media-grid" id="mediaGrid"></div>
+
+  </section>
+
+</main>
+
+<script type="module" src="../js/media-admin.js"></script>
+
+</body>
+</html>
