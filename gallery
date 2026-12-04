@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A1F44">
+
+  <title>School Gallery | PREPSA</title>
+
+  <meta
+    name="description"
+    content="Explore school activities, events and memorable moments at Prescious Prime Stars Academy."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --navy: #0A1F44;
+      --gold: #D4AF37;
+      --cyan: #00B4D8;
+      --white: #FFFFFF;
+      --background: #F5F7FB;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--background);
+      color: var(--navy);
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 22px 6%;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0A1F44, #123B70);
+      color: white;
+      text-align: center;
+      padding: 75px 20px;
+    }
+
+    .hero .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 6vw, 48px);
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      color: #DCE8F5;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: auto;
+      padding: 55px 20px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+      font-size: 27px;
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: #64748B;
+      font-size: 13px;
+    }
+
+    #prepsa-media-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 24px;
+    }
+
+    .prepsa-media-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(10, 31, 68, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .prepsa-media-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 35px rgba(10, 31, 68, 0.13);
+    }
+
+    .prepsa-media-item {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #E2E8F0;
+    }
+
+    .prepsa-media-caption {
+      padding: 18px;
+    }
+
+    .prepsa-media-caption h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .prepsa-media-caption p {
+      color: #64748B;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .media-loading,
+    .media-empty,
+    .media-error {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 50px 15px;
+      color: #64748B;
+      font-size: 14px;
+    }
+
+    footer {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 12px;
+      line-height: 2;
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 55px 18px;
+      }
+
+      main {
+        padding: 40px 15px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="header-content">
+      <div class="brand">PREPSA <span>✦</span></div>
+      <a href="./index.html">← Back to Homepage</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">PRESCIOUS PRIME STARS ACADEMY</p>
+    <h1>Our School Gallery</h1>
+    <p>
+      Discover the learning experiences, celebrations,
+      activities and memorable moments that make our school special.
+    </p>
+  </section>
+
+  <main>
+    <div class="section-heading">
+      <h2>Moments That Matter</h2>
+      <p>Explore our published school photographs and videos.</p>
+    </div>
+
+    <section id="prepsa-media-gallery" aria-live="polite">
+      <p class="media-loading">Loading school media...</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><span>PREPSA</span> — Raising Stars, Shaping Global Leaders.</p>
+    <p>Arise and Shine!</p>
+    <p>© 2026 Prescious Prime Stars Academy</p>
+  </footer>
+
+  <script type="module" src="./js/media-gallery.js"></script>
+
+</body>
+</html>
