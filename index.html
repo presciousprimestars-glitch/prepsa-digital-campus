@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Prescious Prime Stars Academy">
   <meta property="og:title" content="PREPSA | Prescious Prime Stars Academy">
-  <meta property="og:description" content="Raising Stars, Shaping Global Leaders. Quality education from Creche to Junior Secondary in Apete, Abeokuta, Ogun State.">
+  <meta property="og:description" content="Raising Stars, Shaping Global Leaders. Quality education in Apete, Abeokuta, Ogun State.">
   <meta property="og:locale" content="en_NG">
 
   <title>PREPSA | Prescious Prime Stars Academy</title>
@@ -22,10 +22,10 @@
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="preconnect" href="https://cdn.tailwindcss.com">
 
-  <!-- Fonts -->
+  <!-- Typography -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Tailwind: development version -->
+  <!-- Tailwind CSS: use a compiled Tailwind build for production -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <script>
@@ -54,12 +54,9 @@
       --gold: #D4AF37;
       --cyan: #00B4D8;
       --orange: #FFB703;
-      --white: #FFFFFF;
     }
 
-    *,
-    *::before,
-    *::after {
+    * {
       box-sizing: border-box;
     }
 
@@ -69,7 +66,6 @@
     }
 
     body {
-      margin: 0;
       overflow-x: clip;
     }
 
@@ -78,8 +74,7 @@
       color: var(--navy);
     }
 
-    a,
-    button {
+    a, button {
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -89,32 +84,43 @@
       outline-offset: 4px;
     }
 
-    button {
-      cursor: pointer;
+    /* ================= HEADER ================= */
+
+    .site-header {
+      background: rgba(10, 31, 68, .96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
     }
 
-    /* =====================================
-       FUTURISTIC HERO BACKGROUND
-    ===================================== */
+    /* ================= HERO BACKGROUND ================= */
 
-    .hero-background {
+    .hero {
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      background: linear-gradient(
-        135deg,
-        #07152f,
-        #0A1F44 55%,
-        #102e5c
-      );
+      background: linear-gradient(135deg, #07152f, #0A1F44 55%, #102e5c);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .17;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 55px 55px;
+      mask-image: linear-gradient(to bottom, black, transparent);
     }
 
     .hero-slideshow {
       position: absolute;
       inset: 0;
-      z-index: -3;
+      z-index: -2;
       overflow: hidden;
-      background: #07152f;
     }
 
     .hero-slide {
@@ -124,13 +130,9 @@
       height: 100%;
       object-fit: cover;
       opacity: 0;
-      transform: scale(1.12);
-      animation: heroCrossfade 24s infinite;
-      filter: saturate(.8);
-    }
-
-    .hero-slide:nth-child(1) {
-      animation-delay: 0s;
+      transform: scale(1.08);
+      animation: heroFade 24s infinite;
+      filter: saturate(.75);
     }
 
     .hero-slide:nth-child(2) {
@@ -141,135 +143,75 @@
       animation-delay: 16s;
     }
 
-    @keyframes heroCrossfade {
+    @keyframes heroFade {
       0% {
         opacity: 0;
-        transform: scale(1.12);
+        transform: scale(1.08);
       }
-
-      7% {
-        opacity: .38;
+      8% {
+        opacity: .28;
       }
-
       30% {
-        opacity: .38;
+        opacity: .28;
         transform: scale(1);
       }
-
-      37% {
+      38% {
         opacity: 0;
       }
-
       100% {
         opacity: 0;
       }
     }
 
-    .hero-background::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -2;
-      pointer-events: none;
-      background:
-        linear-gradient(
-          90deg,
-          rgba(5, 17, 39, .96) 0%,
-          rgba(10, 31, 68, .88) 48%,
-          rgba(10, 31, 68, .72) 100%
-        ),
-        linear-gradient(
-          0deg,
-          rgba(5, 17, 39, .65),
-          transparent 70%
-        );
-    }
-
-    .hero-grid {
+    .hero-overlay {
       position: absolute;
       inset: 0;
       z-index: -1;
-      pointer-events: none;
-      opacity: .13;
-      background-image:
-        linear-gradient(rgba(255,255,255,.09) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.09) 1px, transparent 1px);
-      background-size: 55px 55px;
-      mask-image: linear-gradient(to bottom, black, transparent);
-      -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+      background:
+        linear-gradient(90deg, rgba(5,17,39,.96), rgba(10,31,68,.83), rgba(10,31,68,.68)),
+        linear-gradient(0deg, rgba(5,17,39,.5), transparent);
     }
 
     .hero-glow {
       position: absolute;
-      width: 280px;
-      height: 280px;
+      width: 300px;
+      height: 300px;
       border-radius: 50%;
+      background: rgba(0,180,216,.18);
+      filter: blur(100px);
       pointer-events: none;
-      filter: blur(90px);
-      opacity: .5;
-    }
-
-    .hero-glow-cyan {
-      background: rgba(0,180,216,.3);
-    }
-
-    .hero-glow-gold {
-      background: rgba(212,175,55,.2);
     }
 
     .glass-card {
-      background: rgba(255,255,255,.075);
-      border: 1px solid rgba(255,255,255,.17);
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.16);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
     }
 
     .gradient-text {
-      color: var(--gold);
-      background: linear-gradient(
-        90deg,
-        #F7D774,
-        #D4AF37,
-        #FFB703
-      );
+      background: linear-gradient(90deg, #F7D774, #D4AF37, #FFB703);
       background-clip: text;
       -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: transparent;
     }
 
     .gold-line {
       width: 65px;
       height: 4px;
       border-radius: 20px;
-      background: linear-gradient(
-        90deg,
-        var(--gold),
-        var(--orange)
-      );
+      background: linear-gradient(90deg, var(--gold), var(--orange));
     }
 
-    /* =====================================
-       HEADER
-    ===================================== */
+    /* ================= SECTION LOADING ================= */
 
-    .site-header {
-      background: rgba(10,31,68,.96);
-      border-bottom: 1px solid rgba(255,255,255,.08);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
+    /*
+      Sections remain visible by default.
+      JavaScript adds .motion-ready before applying reveal effects.
+      This prevents blank content if JavaScript is disabled.
+    */
 
-    /* =====================================
-       SCROLL REVEAL ANIMATIONS
-       Content remains visible without JS.
-    ===================================== */
-
-    .reveal {
-      opacity: 1;
-      transform: none;
-    }
-
-    .js-motion .reveal {
+    .motion-ready .reveal {
       opacity: 0;
       transform: translateY(35px);
       transition:
@@ -277,44 +219,34 @@
         transform .8s cubic-bezier(.2,.7,.2,1);
     }
 
-    .js-motion .reveal.from-left {
-      transform: translateX(-40px);
-    }
-
-    .js-motion .reveal.from-right {
-      transform: translateX(40px);
-    }
-
-    .js-motion .reveal.zoom-in {
-      transform: scale(.94);
-    }
-
-    .js-motion .reveal.visible {
+    .motion-ready .reveal.is-visible {
       opacity: 1;
-      transform: none;
+      transform: translateY(0);
     }
 
-    .reveal-delay-1 {
-      transition-delay: .1s !important;
+    .motion-ready .reveal-left {
+      transform: translateX(-35px);
     }
 
-    .reveal-delay-2 {
-      transition-delay: .2s !important;
+    .motion-ready .reveal-left.is-visible {
+      transform: translateX(0);
     }
 
-    .reveal-delay-3 {
-      transition-delay: .3s !important;
+    .motion-ready .reveal-right {
+      transform: translateX(35px);
     }
 
-    /* =====================================
-       FUTURISTIC IMAGE LOADING
-    ===================================== */
+    .motion-ready .reveal-right.is-visible {
+      transform: translateX(0);
+    }
+
+    /* ================= FUTURISTIC IMAGE LOADING ================= */
 
     .image-frame {
       position: relative;
       overflow: hidden;
       isolation: isolate;
-      background: #e8edf4;
+      background: linear-gradient(135deg, #e8edf4, #d5dfec);
     }
 
     .image-frame::before {
@@ -326,49 +258,11 @@
       background: linear-gradient(
         110deg,
         transparent 20%,
-        rgba(255,255,255,.55) 45%,
+        rgba(255,255,255,.7) 45%,
         transparent 70%
       );
       transform: translateX(-100%);
-    }
-
-    .image-frame.is-loading::before {
       animation: shimmer 1.7s infinite;
-    }
-
-    .image-frame img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 1;
-      filter: none;
-      transform: scale(1);
-    }
-
-    .image-frame.is-loading img {
-      opacity: 0;
-      filter: blur(12px);
-      transform: scale(1.05);
-    }
-
-    .image-frame.is-loaded img {
-      opacity: 1;
-      filter: blur(0);
-      transform: scale(1);
-      transition:
-        opacity .7s ease,
-        filter .8s ease,
-        transform .8s ease;
-    }
-
-    .image-frame.is-loaded::before,
-    .image-frame.image-error::before {
-      display: none;
-    }
-
-    .image-frame.image-error {
-      background: linear-gradient(135deg, #e8edf4, #d5dfec);
     }
 
     @keyframes shimmer {
@@ -377,9 +271,34 @@
       }
     }
 
-    /* =====================================
-       PROGRAMME CARDS
-    ===================================== */
+    .image-frame img {
+      opacity: 0;
+      filter: blur(14px);
+      transform: scale(1.05);
+      transition:
+        opacity .8s ease,
+        filter .9s ease,
+        transform .9s ease;
+    }
+
+    .image-frame img.is-loaded {
+      opacity: 1;
+      filter: blur(0);
+      transform: scale(1);
+    }
+
+    .image-frame.is-loaded::before,
+    .image-frame.image-error::before {
+      display: none;
+    }
+
+    .image-frame img.is-error {
+      opacity: 1;
+      filter: none;
+      transform: none;
+    }
+
+    /* ================= PROGRAMME CARDS ================= */
 
     .programme-card {
       position: relative;
@@ -399,52 +318,74 @@
       left: 0;
       width: 0;
       height: 3px;
-      background: linear-gradient(
-        90deg,
-        var(--gold),
-        var(--cyan)
-      );
+      background: linear-gradient(90deg, var(--gold), var(--cyan));
       transition: width .4s ease;
     }
 
     .programme-card:hover {
       transform: translateY(-7px);
-      border-color: rgba(212,175,55,.5);
-      box-shadow: 0 18px 45px rgba(10,31,68,.10);
+      border-color: rgba(212,175,55,.6);
+      box-shadow: 0 18px 45px rgba(10,31,68,.12);
     }
 
     .programme-card:hover::before {
       width: 100%;
     }
 
-    /* =====================================
-       MAP
-    ===================================== */
+    /* ================= MAP ================= */
 
     .map-placeholder {
       background: linear-gradient(135deg, #142d50, #07152f);
     }
 
-    #map-container[aria-busy="true"]::after {
-      content: "Loading map...";
-      position: absolute;
-      inset: 0;
+    /* ================= WHATSAPP ================= */
+
+    .whatsapp-button {
+      position: fixed;
+      right: 22px;
+      bottom: 88px;
+      z-index: 60;
       display: flex;
       align-items: center;
       justify-content: center;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
       color: white;
-      background: rgba(7,21,47,.75);
-      backdrop-filter: blur(3px);
+      background: #25D366;
+      box-shadow: 0 8px 25px rgba(37,211,102,.35);
+      transition: transform .3s ease, box-shadow .3s ease;
     }
 
-    /* =====================================
-       BACK TO TOP
-    ===================================== */
+    .whatsapp-button:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 12px 30px rgba(37,211,102,.5);
+    }
+
+    .whatsapp-pulse {
+      position: absolute;
+      inset: -6px;
+      border: 2px solid rgba(37,211,102,.5);
+      border-radius: 50%;
+      animation: whatsappPulse 2s infinite;
+    }
+
+    @keyframes whatsappPulse {
+      0% {
+        transform: scale(.85);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    /* ================= BACK TO TOP ================= */
 
     #back-to-top {
       opacity: 0;
       visibility: hidden;
-      pointer-events: none;
       transform: translateY(12px);
       transition: .3s ease;
     }
@@ -452,13 +393,10 @@
     #back-to-top.show {
       opacity: 1;
       visibility: visible;
-      pointer-events: auto;
       transform: translateY(0);
     }
 
-    /* =====================================
-       REDUCED MOTION
-    ===================================== */
+    /* ================= REDUCED MOTION ================= */
 
     @media (prefers-reduced-motion: reduce) {
       html {
@@ -473,23 +411,17 @@
         transition-duration: .01ms !important;
       }
 
+      .motion-ready .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
       .hero-slide {
         animation: none;
-        opacity: 0;
+        opacity: .15;
       }
 
-      .hero-slide:first-child {
-        opacity: .35;
-      }
-
-      .reveal,
-      .js-motion .reveal {
-        opacity: 1;
-        transform: none;
-      }
-
-      .image-frame img,
-      .image-frame.is-loading img {
+      .image-frame img {
         opacity: 1;
         filter: none;
         transform: none;
@@ -497,14 +429,8 @@
     }
   </style>
 
-  <!-- Ensure no content is hidden if JavaScript is disabled -->
   <noscript>
     <style>
-      .reveal {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-
       .image-frame img {
         opacity: 1 !important;
         filter: none !important;
@@ -514,29 +440,19 @@
       .image-frame::before {
         display: none !important;
       }
-
-      .hero-slide {
-        animation: none !important;
-      }
-
-      .hero-slide:first-child {
-        opacity: .35 !important;
-      }
     </style>
   </noscript>
 </head>
 
 <body class="bg-white font-sans text-slate-800 antialiased">
 
-  <!-- Skip navigation -->
+  <!-- SKIP NAVIGATION -->
   <a href="#main-content"
      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand-gold focus:px-5 focus:py-3 focus:font-bold focus:text-brand-blue">
     Skip to main content
   </a>
 
-  <!-- =====================================
-       HEADER
-  ===================================== -->
+  <!-- ================= HEADER ================= -->
 
   <header class="site-header sticky top-0 z-50 text-white">
 
@@ -548,13 +464,16 @@
         PREPSA<span class="text-brand-gold">.</span>
       </a>
 
+      <!-- DESKTOP NAVIGATION -->
+
       <nav aria-label="Main navigation" class="hidden md:block">
         <ul class="flex items-center gap-7 text-sm font-medium">
-          <li><a href="#home" class="transition hover:text-brand-gold">Home</a></li>
-          <li><a href="#about" class="transition hover:text-brand-gold">About</a></li>
-          <li><a href="#academics" class="transition hover:text-brand-gold">Academics</a></li>
-          <li><a href="#admissions" class="transition hover:text-brand-gold">Admissions</a></li>
-          <li><a href="#contact" class="transition hover:text-brand-gold">Contact</a></li>
+          <li><a href="#home" class="nav-link transition hover:text-brand-gold">Home</a></li>
+          <li><a href="#about" class="nav-link transition hover:text-brand-gold">About</a></li>
+          <li><a href="#academics" class="nav-link transition hover:text-brand-gold">Academics</a></li>
+          <li><a href="#school-life" class="nav-link transition hover:text-brand-gold">School Life</a></li>
+          <li><a href="#admissions" class="nav-link transition hover:text-brand-gold">Admissions</a></li>
+          <li><a href="#contact" class="nav-link transition hover:text-brand-gold">Contact</a></li>
         </ul>
       </nav>
 
@@ -583,96 +502,92 @@
                   stroke-linejoin="round"
                   d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
-
         </button>
+
       </div>
     </div>
 
-    <!-- Mobile navigation -->
+    <!-- MOBILE NAVIGATION -->
+
     <nav id="mobile-menu"
          class="hidden border-t border-white/10 bg-brand-blue md:hidden"
          aria-label="Mobile navigation">
 
       <ul class="space-y-1 px-5 py-4 text-sm font-medium">
-        <li><a href="#home" class="mobile-link block rounded-lg px-3 py-3 transition hover:bg-white/10 hover:text-brand-gold">Home</a></li>
-        <li><a href="#about" class="mobile-link block rounded-lg px-3 py-3 transition hover:bg-white/10 hover:text-brand-gold">About</a></li>
-        <li><a href="#academics" class="mobile-link block rounded-lg px-3 py-3 transition hover:bg-white/10 hover:text-brand-gold">Academics</a></li>
-        <li><a href="#admissions" class="mobile-link block rounded-lg px-3 py-3 transition hover:bg-white/10 hover:text-brand-gold">Admissions</a></li>
-        <li><a href="#contact" class="mobile-link block rounded-lg px-3 py-3 transition hover:bg-white/10 hover:text-brand-gold">Contact</a></li>
+        <li><a href="#home" class="mobile-link block rounded-lg px-3 py-3 hover:bg-white/10 hover:text-brand-gold">Home</a></li>
+        <li><a href="#about" class="mobile-link block rounded-lg px-3 py-3 hover:bg-white/10 hover:text-brand-gold">About</a></li>
+        <li><a href="#academics" class="mobile-link block rounded-lg px-3 py-3 hover:bg-white/10 hover:text-brand-gold">Academics</a></li>
+        <li><a href="#school-life" class="mobile-link block rounded-lg px-3 py-3 hover:bg-white/10 hover:text-brand-gold">School Life</a></li>
+        <li><a href="#admissions" class="mobile-link block rounded-lg px-3 py-3 hover:bg-white/10 hover:text-brand-gold">Admissions</a></li>
+        <li><a href="#contact" class="mobile-link block rounded-lg px-3 py-3 hover:bg-white/10 hover:text-brand-gold">Contact</a></li>
       </ul>
-
     </nav>
+
   </header>
 
   <main id="main-content">
 
-    <!-- =====================================
-         HERO
-    ===================================== -->
+    <!-- ================= HERO ================= -->
 
-    <section id="home"
-             class="hero-background relative min-h-[680px] text-white">
+    <section id="home" class="hero relative min-h-[680px] text-white">
 
-      <!-- Animated background photographs -->
+      <!-- Animated photographic background -->
       <div class="hero-slideshow" aria-hidden="true">
 
         <img
           class="hero-slide"
-          src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1800&q=80"
+          src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1800&q=75"
           alt=""
           fetchpriority="high"
           decoding="async">
 
         <img
           class="hero-slide"
-          src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1800&q=80"
+          src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1800&q=75"
           alt=""
-          loading="eager"
+          loading="lazy"
           decoding="async">
 
         <img
           class="hero-slide"
-          src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1800&q=80"
+          src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1800&q=75"
           alt=""
-          loading="eager"
+          loading="lazy"
           decoding="async">
 
       </div>
 
-      <div class="hero-grid"></div>
+      <div class="hero-overlay"></div>
 
-      <div class="hero-glow hero-glow-cyan right-0 top-10"></div>
-      <div class="hero-glow hero-glow-gold bottom-0 left-0"></div>
+      <div class="hero-glow right-0 top-10"></div>
+      <div class="hero-glow bottom-0 left-0"></div>
 
       <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 md:grid-cols-2 md:py-32">
 
-        <!-- Hero text -->
         <div class="relative z-10">
 
-          <div class="reveal mb-6 inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-brand-gold">
-
+          <div class="mb-6 inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-brand-gold reveal">
             <span class="h-2 w-2 rounded-full bg-brand-gold shadow-[0_0_12px_#D4AF37]"></span>
-
             Welcome to PREPSA
           </div>
 
-          <h1 class="reveal reveal-delay-1 max-w-3xl text-4xl font-extrabold leading-tight md:text-6xl">
+          <h1 class="max-w-3xl text-4xl font-extrabold leading-tight md:text-6xl reveal">
             Raising Stars,
             <span class="gradient-text">Shaping Global Leaders.</span>
           </h1>
 
-          <div class="gold-line reveal reveal-delay-1 mt-7"></div>
+          <div class="gold-line mt-7 reveal"></div>
 
-          <p class="reveal reveal-delay-2 mt-7 max-w-xl text-base leading-8 text-slate-200 md:text-lg">
+          <p class="mt-7 max-w-xl text-base leading-8 text-slate-200 md:text-lg reveal">
             We nurture and develop children academically, morally, spiritually,
             socially, emotionally and technologically to become confident,
             responsible and globally competitive leaders.
           </p>
 
-          <div class="reveal reveal-delay-3 mt-9 flex flex-wrap gap-4">
+          <div class="mt-9 flex flex-wrap gap-4 reveal">
 
             <a href="#admissions"
-               class="rounded-lg bg-brand-gold px-7 py-3.5 font-bold text-brand-blue shadow-lg shadow-yellow-500/10 transition hover:-translate-y-1 hover:bg-yellow-300">
+               class="rounded-lg bg-brand-gold px-7 py-3.5 font-bold text-brand-blue shadow-lg transition hover:-translate-y-1 hover:bg-yellow-300">
               Explore Admissions
             </a>
 
@@ -683,14 +598,15 @@
 
           </div>
 
-          <p class="reveal reveal-delay-3 mt-12 max-w-xl text-xs leading-7 text-slate-300 md:text-sm">
+          <p class="mt-12 max-w-xl text-xs leading-7 text-slate-300 md:text-sm reveal">
             Excellence · Leadership · Innovation · Discipline · Character · Confidence
           </p>
 
         </div>
 
-        <!-- Hero information card -->
-        <div class="reveal from-right relative z-10 hidden md:block">
+        <!-- HERO INFORMATION CARD -->
+
+        <div class="relative z-10 hidden md:block reveal-right">
 
           <div class="glass-card rounded-3xl p-8 shadow-2xl">
 
@@ -735,9 +651,7 @@
             </div>
 
             <div class="mt-9 border-t border-white/10 pt-6">
-              <p class="text-sm italic text-slate-300">
-                "Arise and Shine!"
-              </p>
+              <p class="text-sm italic text-slate-300">"Arise and Shine!"</p>
             </div>
 
           </div>
@@ -746,9 +660,7 @@
       </div>
     </section>
 
-    <!-- =====================================
-         ABOUT
-    ===================================== -->
+    <!-- ================= ABOUT ================= -->
 
     <section id="about" class="scroll-mt-24 px-6 py-20 md:py-28">
 
@@ -756,7 +668,7 @@
 
         <div class="grid items-center gap-12 md:grid-cols-2">
 
-          <div class="reveal from-left">
+          <div class="reveal-left">
 
             <p class="text-sm font-bold uppercase tracking-widest text-brand-gold">
               About Our School
@@ -775,14 +687,17 @@
             </p>
 
             <p class="mt-5 font-semibold text-brand-blue">
-              Our Motto:
-              <span class="text-brand-gold">Arise and Shine!</span>
+              Our Motto: <span class="text-brand-gold">Arise and Shine!</span>
             </p>
+
+            <a href="#academics"
+               class="mt-7 inline-flex items-center gap-2 font-bold text-brand-blue hover:text-brand-gold">
+              Explore our programmes <span aria-hidden="true">→</span>
+            </a>
 
           </div>
 
-          <!-- Lazy-loaded image -->
-          <figure class="image-frame aspect-[4/3] rounded-2xl shadow-xl reveal from-right">
+          <figure class="image-frame aspect-[4/3] rounded-2xl shadow-xl reveal-right">
 
             <img
               data-src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=80"
@@ -797,14 +712,13 @@
 
         </div>
 
-        <!-- Vision and mission -->
+        <!-- VISION AND MISSION -->
+
         <div class="mt-16 grid gap-6 md:grid-cols-2">
 
-          <article class="reveal rounded-2xl border border-slate-100 bg-slate-50 p-8">
+          <article class="rounded-2xl border border-slate-100 bg-slate-50 p-8 reveal">
 
-            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-gold/15 text-2xl text-brand-gold">
-              ✦
-            </div>
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-gold/15 text-2xl text-brand-gold">✦</div>
 
             <h3 class="text-xl font-bold text-brand-blue">Our Vision</h3>
 
@@ -815,11 +729,9 @@
 
           </article>
 
-          <article class="reveal reveal-delay-1 rounded-2xl border border-slate-100 bg-slate-50 p-8">
+          <article class="rounded-2xl border border-slate-100 bg-slate-50 p-8 reveal">
 
-            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-cyan/10 text-2xl text-brand-cyan">
-              ✧
-            </div>
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-cyan/10 text-2xl text-brand-cyan">✧</div>
 
             <h3 class="text-xl font-bold text-brand-blue">Our Mission</h3>
 
@@ -835,15 +747,13 @@
       </div>
     </section>
 
-    <!-- =====================================
-         ACADEMICS
-    ===================================== -->
+    <!-- ================= ACADEMICS ================= -->
 
     <section id="academics" class="scroll-mt-24 bg-slate-50 px-6 py-20 md:py-28">
 
       <div class="mx-auto max-w-6xl">
 
-        <div class="reveal text-center">
+        <div class="text-center reveal">
 
           <p class="text-sm font-bold uppercase tracking-widest text-brand-gold">
             Learning at PREPSA
@@ -862,74 +772,170 @@
 
         </div>
 
-        <ul class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 
-          <li class="reveal">
-            <article class="programme-card rounded-2xl bg-white p-7 shadow-sm">
-              <span class="text-3xl text-brand-gold">01</span>
-              <h3 class="mt-5 text-xl font-bold text-brand-blue">Creche</h3>
-              <p class="mt-3 leading-7 text-slate-600">
-                A caring beginning for our youngest learners, with attention
-                to early development and wellbeing.
-              </p>
-            </article>
-          </li>
+          <article class="programme-card rounded-2xl bg-white p-7 shadow-sm reveal">
+            <span class="text-3xl text-brand-gold">01</span>
+            <h3 class="mt-5 text-xl font-bold text-brand-blue">Creche</h3>
+            <p class="mt-3 leading-7 text-slate-600">
+              A caring beginning for our youngest learners, with attention
+              to early development and wellbeing.
+            </p>
+            <a href="#admissions" class="mt-5 inline-block font-semibold text-brand-blue hover:text-brand-gold">
+              Enquire about Creche →
+            </a>
+          </article>
 
-          <li class="reveal reveal-delay-1">
-            <article class="programme-card rounded-2xl bg-white p-7 shadow-sm">
-              <span class="text-3xl text-brand-gold">02</span>
-              <h3 class="mt-5 text-xl font-bold text-brand-blue">Pre-Nursery</h3>
-              <p class="mt-3 leading-7 text-slate-600">
-                Building early confidence, curiosity and essential developmental skills.
-              </p>
-            </article>
-          </li>
+          <article class="programme-card rounded-2xl bg-white p-7 shadow-sm reveal">
+            <span class="text-3xl text-brand-gold">02</span>
+            <h3 class="mt-5 text-xl font-bold text-brand-blue">Pre-Nursery</h3>
+            <p class="mt-3 leading-7 text-slate-600">
+              Building early confidence, curiosity and essential developmental skills.
+            </p>
+            <a href="#admissions" class="mt-5 inline-block font-semibold text-brand-blue hover:text-brand-gold">
+              Enquire about Pre-Nursery →
+            </a>
+          </article>
 
-          <li class="reveal reveal-delay-2">
-            <article class="programme-card rounded-2xl bg-white p-7 shadow-sm">
-              <span class="text-3xl text-brand-gold">03</span>
-              <h3 class="mt-5 text-xl font-bold text-brand-blue">Nursery</h3>
-              <p class="mt-3 leading-7 text-slate-600">
-                Developing foundational literacy, numeracy and social skills.
-              </p>
-            </article>
-          </li>
+          <article class="programme-card rounded-2xl bg-white p-7 shadow-sm reveal">
+            <span class="text-3xl text-brand-gold">03</span>
+            <h3 class="mt-5 text-xl font-bold text-brand-blue">Nursery</h3>
+            <p class="mt-3 leading-7 text-slate-600">
+              Developing foundational literacy, numeracy and social skills.
+            </p>
+            <a href="#admissions" class="mt-5 inline-block font-semibold text-brand-blue hover:text-brand-gold">
+              Enquire about Nursery →
+            </a>
+          </article>
 
-          <li class="reveal">
-            <article class="programme-card rounded-2xl bg-white p-7 shadow-sm">
-              <span class="text-3xl text-brand-gold">04</span>
-              <h3 class="mt-5 text-xl font-bold text-brand-blue">Basic Classes</h3>
-              <p class="mt-3 leading-7 text-slate-600">
-                Strengthening knowledge, creativity, confidence and character.
-              </p>
-            </article>
-          </li>
+          <article class="programme-card rounded-2xl bg-white p-7 shadow-sm reveal">
+            <span class="text-3xl text-brand-gold">04</span>
+            <h3 class="mt-5 text-xl font-bold text-brand-blue">Basic Classes</h3>
+            <p class="mt-3 leading-7 text-slate-600">
+              Strengthening knowledge, creativity, confidence and character.
+            </p>
+            <a href="#admissions" class="mt-5 inline-block font-semibold text-brand-blue hover:text-brand-gold">
+              Enquire about Basic Classes →
+            </a>
+          </article>
 
-          <li class="reveal reveal-delay-1">
-            <article class="programme-card rounded-2xl bg-white p-7 shadow-sm">
-              <span class="text-3xl text-brand-gold">05</span>
-              <h3 class="mt-5 text-xl font-bold text-brand-blue">Junior Secondary</h3>
-              <p class="mt-3 leading-7 text-slate-600">
-                Preparing learners for higher academic challenges and responsible leadership.
-              </p>
-            </article>
-          </li>
+          <article class="programme-card rounded-2xl bg-white p-7 shadow-sm reveal">
+            <span class="text-3xl text-brand-gold">05</span>
+            <h3 class="mt-5 text-xl font-bold text-brand-blue">Junior Secondary</h3>
+            <p class="mt-3 leading-7 text-slate-600">
+              Preparing learners for higher academic challenges and responsible leadership.
+            </p>
+            <a href="#admissions" class="mt-5 inline-block font-semibold text-brand-blue hover:text-brand-gold">
+              Enquire about JSS →
+            </a>
+          </article>
 
-        </ul>
-
+        </div>
       </div>
     </section>
 
-    <!-- =====================================
-         ADMISSIONS
-    ===================================== -->
+    <!-- ================= SCHOOL LIFE ================= -->
 
-    <section id="admissions"
-             class="hero-background scroll-mt-24 px-6 py-20 text-white md:py-28">
+    <section id="school-life" class="scroll-mt-24 px-6 py-20 md:py-28">
 
-      <div class="hero-grid"></div>
+      <div class="mx-auto max-w-6xl">
 
-      <div class="reveal zoom-in relative mx-auto max-w-5xl text-center">
+        <div class="text-center reveal">
+          <p class="text-sm font-bold uppercase tracking-widest text-brand-gold">
+            Beyond the Classroom
+          </p>
+
+          <div class="gold-line mx-auto mt-4"></div>
+
+          <h2 class="mt-5 text-3xl font-bold text-brand-blue md:text-4xl">
+            Growing, Discovering and Achieving
+          </h2>
+
+          <p class="mx-auto mt-4 max-w-2xl leading-7 text-slate-600">
+            We encourage learners to develop their talents, discover their
+            strengths and build confidence through meaningful experiences.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-7 md:grid-cols-3">
+
+          <article class="overflow-hidden rounded-2xl bg-white shadow-lg reveal">
+
+            <div class="image-frame aspect-[4/3]">
+              <img
+                data-src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=75"
+                alt="Students learning together"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover">
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-brand-blue">Creative Learning</h3>
+              <p class="mt-2 text-sm leading-7 text-slate-600">
+                Encouraging curiosity, creativity and independent thinking.
+              </p>
+            </div>
+
+          </article>
+
+          <article class="overflow-hidden rounded-2xl bg-white shadow-lg reveal">
+
+            <div class="image-frame aspect-[4/3]">
+              <img
+                data-src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=800&q=75"
+                alt="Children participating in sports"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover">
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-brand-blue">Sports and Recreation</h3>
+              <p class="mt-2 text-sm leading-7 text-slate-600">
+                Developing teamwork, discipline and healthy participation.
+              </p>
+            </div>
+
+          </article>
+
+          <article class="overflow-hidden rounded-2xl bg-white shadow-lg reveal">
+
+            <div class="image-frame aspect-[4/3]">
+              <img
+                data-src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=800&q=75"
+                alt="Learners engaged in classroom activities"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover">
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-brand-blue">Character and Leadership</h3>
+              <p class="mt-2 text-sm leading-7 text-slate-600">
+                Building confidence, responsibility and positive values.
+              </p>
+            </div>
+
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ADMISSIONS ================= -->
+
+    <section id="admissions" class="hero scroll-mt-24 px-6 py-20 text-white md:py-28">
+
+      <div class="hero-overlay"></div>
+
+      <div class="mx-auto max-w-5xl text-center reveal">
 
         <p class="text-sm font-bold uppercase tracking-widest text-brand-gold">
           Join the PREPSA Family
@@ -947,28 +953,32 @@
           with Prescious Prime Stars Academy.
         </p>
 
-        <a href="mailto:presciousprimestars@gmail.com?subject=PREPSA%20Admission%20Enquiry"
-           class="mt-9 inline-flex items-center gap-3 rounded-lg bg-brand-gold px-8 py-4 font-bold text-brand-blue shadow-lg transition hover:-translate-y-1 hover:bg-yellow-300">
+        <div class="mt-9 flex flex-wrap justify-center gap-4">
 
-          Enquire About Admission
-          <span aria-hidden="true">→</span>
+          <a href="mailto:presciousprimestars@gmail.com?subject=PREPSA%20Admission%20Enquiry"
+             class="inline-flex items-center gap-3 rounded-lg bg-brand-gold px-8 py-4 font-bold text-brand-blue shadow-lg transition hover:-translate-y-1 hover:bg-yellow-300">
+            Email Admission Enquiry
+            <span aria-hidden="true">→</span>
+          </a>
 
-        </a>
+          <a href="#contact"
+             class="inline-flex items-center gap-3 rounded-lg border border-white/40 px-8 py-4 font-bold text-white transition hover:border-brand-gold hover:text-brand-gold">
+            Contact the School
+          </a>
+
+        </div>
 
       </div>
     </section>
 
   </main>
 
-  <!-- =====================================
-       FOOTER
-  ===================================== -->
+  <!-- ================= FOOTER ================= -->
 
   <footer id="contact" class="scroll-mt-24 bg-slate-950 px-6 py-14 text-slate-300">
 
     <div class="mx-auto grid max-w-6xl gap-10 md:grid-cols-3">
 
-      <!-- School identity -->
       <div class="reveal">
 
         <h2 class="text-2xl font-extrabold text-white">
@@ -989,8 +999,7 @@
 
       </div>
 
-      <!-- Contact information -->
-      <div class="reveal reveal-delay-1">
+      <div class="reveal">
 
         <h3 class="mb-4 font-bold text-white">Contact Information</h3>
 
@@ -1008,10 +1017,14 @@
           </a>
         </p>
 
+        <a href="#admissions"
+           class="mt-4 inline-block text-sm font-semibold text-brand-gold hover:underline">
+          Admission Enquiries →
+        </a>
+
       </div>
 
-      <!-- Lazy-loaded map -->
-      <div class="reveal reveal-delay-2">
+      <div class="reveal">
 
         <h3 class="mb-4 font-bold text-white">Find Us</h3>
 
@@ -1021,9 +1034,7 @@
           <div id="map-placeholder-content"
                class="flex min-h-56 flex-col items-center justify-center p-6 text-center">
 
-            <span class="mb-3 text-3xl text-brand-gold" aria-hidden="true">
-              ⌖
-            </span>
+            <span class="mb-3 text-3xl text-brand-gold" aria-hidden="true">⌖</span>
 
             <p class="text-sm font-semibold text-white">
               Visit PREPSA
@@ -1043,18 +1054,48 @@
           </div>
         </div>
 
+        <a href="https://www.google.com/maps/search/?api=1&query=38+Road+J+Asalu-Avenue+Apete+Obantoko+Abeokuta+Ogun+State+Nigeria"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="mt-3 inline-block text-xs font-semibold text-brand-gold hover:underline">
+          Open location in Google Maps →
+        </a>
+
       </div>
 
     </div>
 
-    <!-- Copyright -->
     <div class="mx-auto mt-12 max-w-6xl border-t border-slate-800 pt-7 text-center text-xs text-slate-400">
       © <span id="year"></span> Prescious Prime Stars Academy. All rights reserved.
     </div>
 
   </footer>
 
-  <!-- Back to top -->
+  <!-- ================= WHATSAPP BUTTON ================= -->
+
+  <a id="whatsapp-button"
+     href="#contact"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="whatsapp-button"
+     aria-label="Contact PREPSA on WhatsApp"
+     title="Chat with PREPSA on WhatsApp">
+
+    <span class="whatsapp-pulse" aria-hidden="true"></span>
+
+    <svg viewBox="0 0 32 32"
+         width="30"
+         height="30"
+         fill="currentColor"
+         aria-hidden="true">
+
+      <path d="M16.04 3C8.86 3 3.02 8.83 3.02 16c0 2.29.6 4.53 1.75 6.51L3 29l6.68-1.75A13 13 0 0 0 16.04 29C23.2 29 29.04 23.17 29.04 16S23.2 3 16.04 3zm0 23.82c-2.04 0-4.04-.55-5.79-1.6l-.42-.25-3.97 1.04 1.06-3.87-.27-.44a10.75 10.75 0 1 1 9.39 5.12zm5.9-8.06c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.71.16-.21.32-.82 1.04-1 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.15-.14.32-.37.48-.55.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.34-.26-.62-.52-.53-.71-.54l-.61-.01c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.66 0 1.57 1.14 3.09 1.3 3.3.16.21 2.25 3.44 5.46 4.82.76.33 1.36.52 1.82.66.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.15-1.52.26-.75.26-1.39.18-1.52-.08-.13-.29-.21-.61-.37z"/>
+    </svg>
+
+  </a>
+
+  <!-- ================= BACK TO TOP ================= -->
+
   <button id="back-to-top"
           type="button"
           aria-label="Back to top"
@@ -1062,52 +1103,69 @@
     ↑
   </button>
 
-  <!-- =====================================
-       JAVASCRIPT
-  ===================================== -->
+  <!-- ================= JAVASCRIPT ================= -->
 
   <script>
     (() => {
       'use strict';
 
-      const reducedMotion = window.matchMedia(
+      /* =========================================
+         CONFIGURATION
+      ========================================= */
+
+      /*
+        IMPORTANT:
+        Replace this placeholder with PREPSA's official
+        WhatsApp number.
+
+        Nigeria example:
+        2348012345678
+
+        Do not include +, spaces or hyphens.
+      */
+
+      const WHATSAPP_NUMBER = '234XXXXXXXXXX';
+
+      const SCHOOL_NAME = 'Prescious Prime Stars Academy';
+
+      const prefersReducedMotion = window.matchMedia(
         '(prefers-reduced-motion: reduce)'
       );
 
-      /* =====================================
+      /* =========================================
          1. COPYRIGHT YEAR
-      ===================================== */
+      ========================================= */
 
-      const yearEl = document.getElementById('year');
+      const yearElement = document.getElementById('year');
 
-      if (yearEl) {
-        yearEl.textContent = new Date().getFullYear();
+      if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
       }
 
-      /* =====================================
+      /* =========================================
          2. MOBILE NAVIGATION
-      ===================================== */
+      ========================================= */
 
-      const menuBtn = document.getElementById('menu-btn');
+      const menuButton = document.getElementById('menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
       const menuIcon = document.getElementById('menu-icon');
 
-      const ICON_OPEN =
+      const OPEN_ICON =
         '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>';
 
-      const ICON_CLOSE =
+      const CLOSE_ICON =
         '<path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/>';
 
       function isMenuOpen() {
-        return menuBtn?.getAttribute('aria-expanded') === 'true';
+        return menuButton?.getAttribute('aria-expanded') === 'true';
       }
 
       function setMenu(open) {
-        if (!menuBtn || !mobileMenu) return;
+        if (!menuButton || !mobileMenu) return;
 
-        menuBtn.setAttribute('aria-expanded', String(open));
+        menuButton.setAttribute('aria-expanded', String(open));
 
-        menuBtn.setAttribute(
+        menuButton.setAttribute(
           'aria-label',
           open ? 'Close navigation menu' : 'Open navigation menu'
         );
@@ -1115,13 +1173,13 @@
         mobileMenu.classList.toggle('hidden', !open);
 
         if (menuIcon) {
-          menuIcon.innerHTML = open ? ICON_CLOSE : ICON_OPEN;
+          menuIcon.innerHTML = open ? CLOSE_ICON : OPEN_ICON;
         }
       }
 
-      if (menuBtn && mobileMenu) {
+      if (menuButton && mobileMenu) {
 
-        menuBtn.addEventListener('click', () => {
+        menuButton.addEventListener('click', () => {
           setMenu(!isMenuOpen());
         });
 
@@ -1135,7 +1193,7 @@
           if (
             isMenuOpen() &&
             !mobileMenu.contains(event.target) &&
-            !menuBtn.contains(event.target)
+            !menuButton.contains(event.target)
           ) {
             setMenu(false);
           }
@@ -1144,7 +1202,7 @@
         document.addEventListener('keydown', event => {
           if (event.key === 'Escape' && isMenuOpen()) {
             setMenu(false);
-            menuBtn.focus();
+            menuButton.focus();
           }
         });
 
@@ -1156,37 +1214,31 @@
 
       }
 
-      /* =====================================
-         3. SECTION-BY-SECTION REVEAL
-      ===================================== */
+      /* =========================================
+         3. SMART SECTION REVEAL
+      ========================================= */
+
+      document.documentElement.classList.add('motion-ready');
 
       const revealElements = document.querySelectorAll('.reveal');
 
-      if (
-        'IntersectionObserver' in window &&
-        !reducedMotion.matches
-      ) {
+      if ('IntersectionObserver' in window && !prefersReducedMotion.matches) {
 
-        document.documentElement.classList.add('js-motion');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
 
-        const revealObserver = new IntersectionObserver(
-          (entries, observer) => {
+          entries.forEach(entry => {
 
-            entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
 
-              if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-              }
+          });
 
-            });
-
-          },
-          {
-            threshold: 0.12,
-            rootMargin: '0px 0px -50px 0px'
-          }
-        );
+        }, {
+          threshold: 0.12,
+          rootMargin: '0px 0px -50px 0px'
+        });
 
         revealElements.forEach(element => {
           revealObserver.observe(element);
@@ -1195,110 +1247,92 @@
       } else {
 
         revealElements.forEach(element => {
-          element.classList.add('visible');
+          element.classList.add('is-visible');
         });
 
       }
 
-      /* =====================================
-         4. SMART IMAGE LAZY LOADING
-      ===================================== */
+      /* =========================================
+         4. ADVANCED LAZY IMAGE LOADING
+      ========================================= */
 
-      const lazyImages = document.querySelectorAll(
-        '.image-frame img[data-src]'
-      );
+      const lazyImages = document.querySelectorAll('img[data-src]');
 
-      function loadImage(img) {
+      function revealImage(image) {
 
-        if (!img || img.dataset.loading === 'true') return;
+        const frame = image.closest('.image-frame');
 
-        const frame = img.closest('.image-frame');
+        const showImage = () => {
+          image.classList.add('is-loaded');
+          frame?.classList.add('is-loaded');
+        };
 
-        if (!frame) return;
+        const imageError = () => {
+          image.classList.add('is-error');
+          frame?.classList.add('image-error');
+          frame?.classList.add('is-loaded');
+        };
 
-        const source = img.dataset.src;
+        image.addEventListener('load', () => {
 
-        if (!source) return;
-
-        img.dataset.loading = 'true';
-        frame.classList.add('is-loading');
-
-        img.addEventListener('load', () => {
-
-          const finish = () => {
-            frame.classList.remove('is-loading');
-            frame.classList.add('is-loaded');
-            img.removeAttribute('data-src');
-          };
-
-          if (typeof img.decode === 'function') {
-            img.decode().then(finish).catch(finish);
+          if (typeof image.decode === 'function') {
+            image.decode().then(showImage).catch(showImage);
           } else {
-            finish();
+            showImage();
           }
 
         }, { once: true });
 
-        img.addEventListener('error', () => {
+        image.addEventListener('error', imageError, { once: true });
 
-          frame.classList.remove('is-loading');
-          frame.classList.add('image-error', 'is-loaded');
+        image.src = image.dataset.src;
+        image.removeAttribute('data-src');
 
-          img.classList.add('image-failed');
-
-          img.removeAttribute('data-src');
-
-          console.warn('PREPSA image could not be loaded:', source);
-
-        }, { once: true });
-
-        img.src = source;
-
+        if (image.complete) {
+          image.naturalWidth > 0 ? showImage() : imageError();
+        }
       }
 
       if ('IntersectionObserver' in window) {
 
-        const imageObserver = new IntersectionObserver(
-          (entries, observer) => {
+        const imageObserver = new IntersectionObserver((entries, observer) => {
 
-            entries.forEach(entry => {
+          entries.forEach(entry => {
 
-              if (entry.isIntersecting) {
-                loadImage(entry.target);
-                observer.unobserve(entry.target);
-              }
+            if (entry.isIntersecting) {
+              revealImage(entry.target);
+              observer.unobserve(entry.target);
+            }
 
-            });
+          });
 
-          },
-          {
-            rootMargin: '250px 0px',
-            threshold: 0.01
-          }
-        );
+        }, {
+          rootMargin: '300px 0px',
+          threshold: 0.01
+        });
 
-        lazyImages.forEach(img => {
-          imageObserver.observe(img);
+        lazyImages.forEach(image => {
+          imageObserver.observe(image);
         });
 
       } else {
 
-        lazyImages.forEach(loadImage);
+        lazyImages.forEach(revealImage);
 
       }
 
-      /* =====================================
+      /* =========================================
          5. LAZY GOOGLE MAP
-      ===================================== */
+      ========================================= */
 
       const mapContainer = document.getElementById('map-container');
-      const loadMapBtn = document.getElementById('load-map-btn');
+      const loadMapButton = document.getElementById('load-map-btn');
 
       function loadMap() {
 
-        if (!mapContainer) return;
-
-        if (mapContainer.dataset.loaded === 'true') return;
+        if (!mapContainer || mapContainer.dataset.loaded === 'true') {
+          return;
+        }
 
         mapContainer.dataset.loaded = 'true';
         mapContainer.setAttribute('aria-busy', 'true');
@@ -1317,107 +1351,134 @@
 
         iframe.allowFullscreen = true;
 
-        iframe.className =
-          'absolute inset-0 h-full w-full border-0';
+        iframe.className = 'absolute inset-0 h-full w-full border-0';
 
         iframe.addEventListener('load', () => {
           mapContainer.removeAttribute('aria-busy');
         }, { once: true });
 
         mapContainer.replaceChildren(iframe);
+      }
+
+      loadMapButton?.addEventListener('click', loadMap);
+
+      /* =========================================
+         6. WHATSAPP FUNCTIONALITY
+      ========================================= */
+
+      const whatsappButton = document.getElementById('whatsapp-button');
+
+      function createWhatsAppLink(message) {
+
+        const validNumber = /^\d{10,15}$/.test(WHATSAPP_NUMBER);
+
+        if (!validNumber) {
+          return null;
+        }
+
+        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      }
+
+      if (whatsappButton) {
+
+        const message =
+          `Hello ${SCHOOL_NAME}, I would like to make an enquiry about your school and admission process.`;
+
+        const whatsappURL = createWhatsAppLink(message);
+
+        if (whatsappURL) {
+          whatsappButton.href = whatsappURL;
+        } else {
+          whatsappButton.href = '#contact';
+          whatsappButton.removeAttribute('target');
+
+          whatsappButton.addEventListener('click', event => {
+            event.preventDefault();
+
+            alert(
+              'Please configure the official PREPSA WhatsApp number in the website JavaScript.'
+            );
+          });
+        }
 
       }
 
-      if (loadMapBtn) {
-        loadMapBtn.addEventListener('click', loadMap);
-      }
-
-      /* =====================================
-         6. BACK TO TOP
-      ===================================== */
+      /* =========================================
+         7. BACK TO TOP
+      ========================================= */
 
       const backToTop = document.getElementById('back-to-top');
-
-      let scrollTicking = false;
 
       function handleScroll() {
 
         if (!backToTop) return;
 
-        if (!scrollTicking) {
-
-          window.requestAnimationFrame(() => {
-
-            backToTop.classList.toggle(
-              'show',
-              window.scrollY > 500
-            );
-
-            scrollTicking = false;
-
-          });
-
-          scrollTicking = true;
-
-        }
+        backToTop.classList.toggle(
+          'show',
+          window.scrollY > 500
+        );
 
       }
 
-      window.addEventListener(
-        'scroll',
-        handleScroll,
-        { passive: true }
-      );
+      window.addEventListener('scroll', handleScroll, {
+        passive: true
+      });
 
       handleScroll();
 
-      if (backToTop) {
+      backToTop?.addEventListener('click', () => {
 
-        backToTop.addEventListener('click', () => {
-
-          window.scrollTo({
-            top: 0,
-            behavior: reducedMotion.matches ? 'auto' : 'smooth'
-          });
-
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion.matches ? 'auto' : 'smooth'
         });
-
-      }
-
-      /* =====================================
-         7. HERO IMAGE FALLBACK
-      ===================================== */
-
-      const heroSlides = document.querySelectorAll('.hero-slide');
-
-      heroSlides.forEach(img => {
-
-        img.addEventListener('error', () => {
-
-          img.style.display = 'none';
-
-        }, { once: true });
 
       });
 
-      /* =====================================
-         8. ACCESSIBILITY: MOTION CHANGES
-      ===================================== */
+      /* =========================================
+         8. NAVIGATION ACTIVE STATE
+      ========================================= */
 
-      if (reducedMotion.addEventListener) {
+      const sections = document.querySelectorAll('main section[id]');
 
-        reducedMotion.addEventListener('change', event => {
+      const navigationLinks = document.querySelectorAll(
+        '.nav-link, .mobile-link'
+      );
 
-          if (event.matches) {
+      if ('IntersectionObserver' in window) {
 
-            document.documentElement.classList.remove('js-motion');
+        const sectionObserver = new IntersectionObserver(entries => {
 
-            revealElements.forEach(element => {
-              element.classList.add('visible');
-            });
+          entries.forEach(entry => {
 
-          }
+            if (entry.isIntersecting) {
 
+              const activeId = entry.target.id;
+
+              navigationLinks.forEach(link => {
+
+                const isActive = link.getAttribute('href') === `#${activeId}`;
+
+                link.classList.toggle('text-brand-gold', isActive);
+
+                if (isActive) {
+                  link.setAttribute('aria-current', 'location');
+                } else {
+                  link.removeAttribute('aria-current');
+                }
+
+              });
+
+            }
+
+          });
+
+        }, {
+          rootMargin: '-25% 0px -60% 0px'
+        });
+
+        sections.forEach(section => {
+          sectionObserver.observe(section);
         });
 
       }
