@@ -1,28 +1,30 @@
 
-import { auth, db, functions } from "./firebase.js";
+import { auth, db } from "./firebase.js";
 
 import {
   signInWithEmailAndPassword,
-  onAuthStateChanged,
-  signOut
+  signOut,
+  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 import {
   collection,
   doc,
   getDoc,
-  getDocs,
   addDoc,
-  updateDoc,
+  getDocs,
   query,
   orderBy,
   limit,
+  updateDoc,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-import {
-  httpsCallable
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js";
+const WORKER_URL =
+  "https://prepsa-media-api.kunbipeter.workers.dev";
+
+const CLOUDINARY_UPLOAD_URL =
+  "https://api.cloudinary.com/v1_1/vzrmk3lg/auto/upload";
 
 const loginPanel = document.getElementById("loginPanel");
 const adminPanel = document.getElementById("adminPanel");
@@ -31,382 +33,365 @@ const libraryPanel = document.getElementById("libraryPanel");
 const loginForm = document.getElementById("loginForm");
 const uploadForm = document.getElementById("uploadForm");
 
-const message = document.getElementById("message");
-const mediaGrid = document.getElementById("mediaGrid");
 const uploadButton = document.getElementById("uploadButton");
+const logoutButton = document.getElementById("logoutButton");
 
-const signUpload = httpsCallable(
-  functions,
-  "createMediaUploadSignature"
-);
+const mediaGrid = document.getElementById("mediaGrid");
+const message = document.getElementById("message");
 
-const deleteAsset = httpsCallable(
-  functions,
-  "deleteMediaAsset"
-);
+function showMessage(text, type = "info") {
+  if (!message) return;
 
-const ALLOWED_CATEGORIES = [
-  "gallery",
-  "events",
-  "academics",
-  "school-life",
-  "news"
-];
-
-let currentAdmin = null;
-
-function showMessage(text) {
   message.textContent = text;
+  message.dataset.type = type;
+  message.style.display = "block";
 }
 
-// ADMINISTRATOR LOGIN
-loginForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
+function showLogin() {
+  if (loginPanel) loginPanel.style.display = "block";
+  if (adminPanel) adminPanel.style.display = "none";
+  if (libraryPanel) libraryPanel.style.display = "none";
+}
 
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+function showAdmin() {
+  if (loginPanel) loginPanel.style.display = "none";
+  if (adminPanel) adminPanel.style.display = "block";
+  if (libraryPanel) libraryPanel.style.display = "block";
+}
 
-  try {
-    showMessage("Signing in...");
+async function verifyAdmin(user) {
+  const adminRef = doc(db, "admins", user.uid);
+  const adminSnapshot = await getDoc(adminRef);
 
-    await signInWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
+  if (!adminSnapshot.exists()) return false;
 
-  } catch (error) {
-    showMessage("Login failed: " + error.message);
-  }
-});
+  const admin = adminSnapshot.data();
 
-// ADMINISTRATOR LOGOUT
-document.getElementById("logoutButton")
-  .addEventListener("click", async () => {
-    try {
-      await signOut(auth);
-    } catch (error) {
-      showMessage(error.message);
-    }
-  });
+  return admin.role === "admin" && admin.active === true;
+}
 
-// VERIFY ADMINISTRATOR ACCESS
-onAuthStateChanged(auth, async (user) => {
-  currentAdmin = null;
-
-  loginPanel.hidden = true;
-  adminPanel.hidden = true;
-  libraryPanel.hidden = true;
+// Send authenticated requests to Cloudflare Worker.
+async function workerRequest(endpoint, payload) {
+  const user = auth.currentUser;
 
   if (!user) {
-    loginPanel.hidden = false;
+    throw new Error("Please sign in again.");
+  }
+
+  const idToken = await user.getIdToken();
+
+  const response = await fetch(
+    `${WORKER_URL}/${endpoint}`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${idToken}`
+      },
+      body: JSON.stringify(payload)
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.error || "Backend request failed.");
+  }
+
+  return result;
+}
+
+// Administrator login.
+if (loginForm) {
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = loginForm.querySelector(
+      'input[type="email"]'
+    )?.value.trim();
+
+    const password = loginForm.querySelector(
+      'input[type="password"]'
+    )?.value;
+
+    try {
+      await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+
+    } catch (error) {
+      alert("Login failed: " + error.message);
+    }
+  });
+}
+
+// Authentication and administrator verification.
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    showLogin();
     return;
   }
 
   try {
-    showMessage("Verifying administrator access...");
+    const allowed = await verifyAdmin(user);
 
-    const adminRef = doc(
-      db,
-      "admins",
-      user.uid
-    );
-
-    const adminSnap = await getDoc(adminRef);
-
-    if (
-      !adminSnap.exists() ||
-      adminSnap.data().role !== "admin" ||
-      adminSnap.data().active !== true
-    ) {
-      showMessage(
-        "Access denied. This account is not an authorised administrator."
-      );
-
+    if (!allowed) {
       await signOut(auth);
+      showLogin();
+      alert("Access denied. This account is not an active administrator.");
       return;
     }
 
-    currentAdmin = user;
+    showAdmin();
+    showMessage("Administrator access verified.", "success");
 
-    adminPanel.hidden = false;
-    libraryPanel.hidden = false;
-
-    showMessage("Welcome to PREPSA Media Manager.");
-
-    await loadMedia();
+    await loadMediaLibrary();
 
   } catch (error) {
-    showMessage(
-      "Unable to verify administrator: " + error.message
-    );
+    console.error(error);
+    showLogin();
+    alert("Unable to verify administrator access. Please try again.");
   }
 });
 
-// UPLOAD MEDIA
-uploadForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
+// Administrator logout.
+if (logoutButton) {
+  logoutButton.addEventListener("click", async () => {
+    await signOut(auth);
+    showLogin();
+  });
+}
 
-  if (!currentAdmin) {
-    showMessage("Administrator access required.");
-    return;
-  }
+// Upload school media.
+if (uploadForm) {
+  uploadForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-  const file = document.getElementById("mediaFile").files[0];
+    const title = document.getElementById("mediaTitle")?.value.trim();
+    const alt = document.getElementById("mediaAlt")?.value.trim();
+    const category = document.getElementById("category")?.value;
+    const file = document.getElementById("mediaFile")?.files?.[0];
 
-  const title = document
-    .getElementById("mediaTitle")
-    .value.trim();
-
-  const alt = document
-    .getElementById("mediaAlt")
-    .value.trim();
-
-  const category = document
-    .getElementById("category")
-    .value;
-
-  if (!file || !title || !alt) {
-    showMessage("Please complete all required fields.");
-    return;
-  }
-
-  if (!ALLOWED_CATEGORIES.includes(category)) {
-    showMessage("Invalid media category.");
-    return;
-  }
-
-  const allowedTypes = [
-    "image/jpeg",
-    "image/png",
-    "image/webp",
-    "video/mp4",
-    "video/webm"
-  ];
-
-  if (!allowedTypes.includes(file.type)) {
-    showMessage("Unsupported file type.");
-    return;
-  }
-
-  if (file.size > 20 * 1024 * 1024) {
-    showMessage("Maximum file size is 20MB.");
-    return;
-  }
-
-  uploadButton.disabled = true;
-
-  try {
-    showMessage("Preparing secure upload...");
-
-    // Request a signed upload from Firebase Functions.
-    const signatureResponse = await signUpload({
-      category
-    });
-
-    const {
-      cloudName,
-      apiKey,
-      timestamp,
-      folder,
-      signature
-    } = signatureResponse.data;
-
-    const formData = new FormData();
-
-    formData.append("file", file);
-    formData.append("api_key", apiKey);
-    formData.append("timestamp", String(timestamp));
-    formData.append("folder", folder);
-    formData.append("signature", signature);
-
-    showMessage("Uploading to Cloudinary...");
-
-    const response = await fetch(
-      `https://api.cloudinary.com/v1_1/${cloudName}/auto/upload`,
-      {
-        method: "POST",
-        body: formData
-      }
-    );
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(
-        result.error?.message || "Cloudinary upload failed."
-      );
+    if (!file || !title || !category) {
+      showMessage("Please complete all required fields.", "error");
+      return;
     }
 
-    showMessage("Saving media information...");
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ];
 
-    // Save media metadata in Firestore.
-    await addDoc(
-      collection(db, "media"),
-      {
-        title,
-        alt,
-        category,
+    if (!allowedTypes.includes(file.type)) {
+      showMessage("Unsupported file type.", "error");
+      return;
+    }
 
-        secureUrl: result.secure_url,
-        publicId: result.public_id,
+    if (file.size > 20 * 1024 * 1024) {
+      showMessage("File size must not exceed 20MB.", "error");
+      return;
+    }
 
-        resourceType: result.resource_type,
-        format: result.format,
+    uploadButton.disabled = true;
+    uploadButton.textContent = "Preparing upload...";
 
-        width: result.width || null,
-        height: result.height || null,
-        bytes: result.bytes || null,
-        duration: result.duration || null,
+    try {
+      // Request a signed upload from our Worker.
+      const signatureData = await workerRequest(
+        "createMediaUploadSignature",
+        { category }
+      );
 
-        status: "draft",
+      const formData = new FormData();
 
-        createdBy: currentAdmin.uid,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp()
+      formData.append("file", file);
+      formData.append("api_key", signatureData.apiKey);
+      formData.append("timestamp", signatureData.timestamp);
+      formData.append("folder", signatureData.folder);
+      formData.append("signature", signatureData.signature);
+
+      uploadButton.textContent = "Uploading media...";
+
+      const cloudinaryResponse = await fetch(
+        CLOUDINARY_UPLOAD_URL,
+        {
+          method: "POST",
+          body: formData
+        }
+      );
+
+      const cloudinaryData = await cloudinaryResponse.json();
+
+      if (!cloudinaryResponse.ok || !cloudinaryData.secure_url) {
+        throw new Error(
+          cloudinaryData.error?.message || "Cloudinary upload failed."
+        );
       }
-    );
 
-    uploadForm.reset();
+      uploadButton.textContent = "Saving media record...";
 
-    showMessage(
-      "Success! Media uploaded and saved as a draft."
-    );
+      // Save metadata as a draft in Firestore.
+      await addDoc(collection(db, "media"), {
+        title,
+        alt: alt || title,
+        category,
+        secureUrl: cloudinaryData.secure_url,
+        publicId: cloudinaryData.public_id,
+        resourceType: cloudinaryData.resource_type,
+        format: cloudinaryData.format || "",
+        bytes: cloudinaryData.bytes || file.size,
+        status: "draft",
+        createdBy: auth.currentUser.uid,
+        createdAt: serverTimestamp()
+      });
 
-    await loadMedia();
+      uploadForm.reset();
 
-  } catch (error) {
-    showMessage("Upload error: " + error.message);
-  } finally {
-    uploadButton.disabled = false;
-  }
-});
+      showMessage(
+        "Upload successful! Media saved as a draft.",
+        "success"
+      );
 
-// LOAD MEDIA LIBRARY
-async function loadMedia() {
-  if (!currentAdmin) return;
+      await loadMediaLibrary();
+
+    } catch (error) {
+      console.error("Upload error:", error);
+
+      showMessage(
+        error.message || "Upload failed. Please try again.",
+        "error"
+      );
+
+    } finally {
+      uploadButton.disabled = false;
+      uploadButton.textContent = "Upload Media";
+    }
+  });
+}
+
+// Load administrator media library.
+async function loadMediaLibrary() {
+  if (!mediaGrid) return;
 
   mediaGrid.replaceChildren();
 
-  const mediaQuery = query(
-    collection(db, "media"),
-    orderBy("createdAt", "desc"),
-    limit(50)
-  );
-
-  const snapshot = await getDocs(mediaQuery);
-
-  if (snapshot.empty) {
-    const empty = document.createElement("p");
-    empty.textContent = "No media uploaded yet.";
-
-    mediaGrid.appendChild(empty);
-    return;
-  }
-
-  snapshot.forEach((mediaDoc) => {
-    const media = mediaDoc.data();
-
-    const card = document.createElement("article");
-    card.className = "media-card";
-
-    let preview;
-
-    if (media.resourceType === "video") {
-      preview = document.createElement("video");
-      preview.controls = true;
-      preview.preload = "metadata";
-    } else {
-      preview = document.createElement("img");
-      preview.alt = media.alt || media.title || "PREPSA media";
-      preview.loading = "lazy";
-    }
-
-    preview.src = media.secureUrl;
-
-    const content = document.createElement("div");
-    content.className = "media-content";
-
-    const heading = document.createElement("h3");
-    heading.textContent = media.title || "Untitled";
-
-    const status = document.createElement("p");
-    status.className = "status";
-    status.textContent = "Status: " + media.status;
-
-    // PUBLISH / UNPUBLISH
-    const publishButton = document.createElement("button");
-
-    publishButton.textContent =
-      media.status === "published"
-        ? "Unpublish"
-        : "Publish";
-
-    publishButton.addEventListener("click", async () => {
-      try {
-        publishButton.disabled = true;
-
-        await updateDoc(
-          doc(db, "media", mediaDoc.id),
-          {
-            status:
-              media.status === "published"
-                ? "draft"
-                : "published",
-
-            updatedAt: serverTimestamp()
-          }
-        );
-
-        showMessage("Media status updated.");
-
-        await loadMedia();
-
-      } catch (error) {
-        showMessage(error.message);
-        publishButton.disabled = false;
-      }
-    });
-
-    // DELETE MEDIA
-    const deleteButton = document.createElement("button");
-
-    deleteButton.className = "danger";
-    deleteButton.textContent = "Delete Media";
-
-    deleteButton.addEventListener("click", async () => {
-      const confirmed = window.confirm(
-        "Are you sure you want to permanently delete this media?"
-      );
-
-      if (!confirmed) return;
-
-      try {
-        deleteButton.disabled = true;
-
-        await deleteAsset({
-          mediaId: mediaDoc.id
-        });
-
-        showMessage("Media deleted successfully.");
-
-        await loadMedia();
-
-      } catch (error) {
-        showMessage("Deletion failed: " + error.message);
-        deleteButton.disabled = false;
-      }
-    });
-
-    content.append(
-      heading,
-      status,
-      publishButton,
-      deleteButton
+  try {
+    const mediaQuery = query(
+      collection(db, "media"),
+      orderBy("createdAt", "desc"),
+      limit(50)
     );
 
-    card.append(preview, content);
+    const snapshot = await getDocs(mediaQuery);
 
-    mediaGrid.appendChild(card);
-  });
+    if (snapshot.empty) {
+      mediaGrid.textContent = "No media uploaded yet.";
+      return;
+    }
+
+    snapshot.forEach((mediaSnapshot) => {
+      const media = mediaSnapshot.data();
+      const mediaId = mediaSnapshot.id;
+
+      const card = document.createElement("article");
+      card.className = "media-card";
+
+      let preview;
+
+      if (media.resourceType === "video") {
+        preview = document.createElement("video");
+        preview.controls = true;
+        preview.preload = "metadata";
+      } else {
+        preview = document.createElement("img");
+        preview.alt = media.alt || media.title || "School media";
+        preview.loading = "lazy";
+      }
+
+      preview.src = media.secureUrl || "";
+      preview.className = "media-preview";
+
+      const heading = document.createElement("h3");
+      heading.textContent = media.title || "Untitled media";
+
+      const status = document.createElement("p");
+      status.textContent = `Status: ${media.status || "draft"}`;
+
+      const publishButton = document.createElement("button");
+      publishButton.type = "button";
+      publishButton.textContent =
+        media.status === "published" ? "Unpublish" : "Publish";
+
+      publishButton.addEventListener("click", async () => {
+        try {
+          const nextStatus =
+            media.status === "published" ? "draft" : "published";
+
+          await updateDoc(
+            doc(db, "media", mediaId),
+            { status: nextStatus }
+          );
+
+          showMessage(
+            `Media ${nextStatus} successfully.`,
+            "success"
+          );
+
+          await loadMediaLibrary();
+
+        } catch (error) {
+          showMessage(error.message, "error");
+        }
+      });
+
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.textContent = "Delete";
+
+      deleteButton.addEventListener("click", async () => {
+        if (!confirm("Are you sure you want to delete this media?")) {
+          return;
+        }
+
+        deleteButton.disabled = true;
+
+        try {
+          await workerRequest("deleteMediaAsset", {
+            mediaId
+          });
+
+          showMessage("Media deleted successfully.", "success");
+
+          await loadMediaLibrary();
+
+        } catch (error) {
+          deleteButton.disabled = false;
+          showMessage(error.message, "error");
+        }
+      });
+
+      card.append(
+        preview,
+        heading,
+        status,
+        publishButton,
+        deleteButton
+      );
+
+      mediaGrid.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("Media library error:", error);
+
+    showMessage(
+      "Unable to load the media library: " + error.message,
+      "error"
+    );
+  }
 }
