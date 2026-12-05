@@ -283,6 +283,13 @@
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
     }
+    @media (min-width: 768px) {
+  .glass-card {
+    margin-right: calc(
+      -1 * (max(0px, (100vw - 80rem) / 2) + 1.5rem)
+    );
+  }
+    }
 
     .gradient-text {
       background: linear-gradient(
