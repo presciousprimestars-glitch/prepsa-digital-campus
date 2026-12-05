@@ -63,7 +63,10 @@ async function verifyAdmin(user) {
   const adminRef = doc(db, "admins", user.uid);
   const adminSnapshot = await getDoc(adminRef);
 
-  if (!adminSnapshot.exists()) return false;
+  if (!adminSnapshot.exists()) {
+  console.error("ADMIN DOCUMENT NOT FOUND:", user.uid);
+  return false;
+  }
 
   const admin = adminSnapshot.data();
 
