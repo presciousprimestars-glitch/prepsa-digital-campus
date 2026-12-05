@@ -937,8 +937,8 @@
 
 #featured-moments .featured-reveal.group.is-visible {
   animation: featuredCardEntrance 0.9s ease both;
+  animation-delay: var(--featured-delay, 0ms);
 }
-
 @media (prefers-reduced-motion: reduce) {
   #featured-moments .featured-reveal.group.is-visible {
     animation: none;
