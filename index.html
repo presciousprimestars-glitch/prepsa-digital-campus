@@ -278,10 +278,15 @@
     }
 
     .glass-card {
-      background: rgba(255,255,255,.08);
-      border: 1px solid rgba(255,255,255,.16);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+  position: relative;
+  height: 100%;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.16);
+  border-right: none;
+  border-radius: 28px 0 0 28px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 60px rgba(0,0,0,.25);
     }
 
     .gradient-text {
@@ -957,7 +962,7 @@
 
         <div class="relative z-10 hidden md:block reveal-right">
 
-          <div class="glass-card rounded-l-3xl rounded-r-none p-8 shadow-2xl">
+          <div class="glass-card p-8 shadow-2xl">
 
             <div class="mb-8 flex items-center justify-between">
 
