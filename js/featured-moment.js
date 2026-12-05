@@ -326,5 +326,5 @@ async function loadFeaturedMoments() {
 /* =========================================
    INITIALISE
 ========================================= */
-
+console.log("PREPSA Featured Moments script loaded.");
 loadFeaturedMoments();
