@@ -14,18 +14,13 @@ import {
    Firebase + Cloudinary Integration
 ========================================= */
 
+/* HTML ELEMENT */
+
 const container = document.getElementById(
   "prepsa-featured-moments"
 );
-if (container) {
-  container.innerHTML = `
-    <div class="col-span-full rounded-xl bg-white p-8 text-center">
-      <p class="font-bold text-brand-blue">
-        Featured Moments script is connected!
-      </p>
-    </div>
-  `;
-}
+
+/* CONFIGURATION */
 
 const MEDIA_LIMIT = 30;
 const FEATURED_LIMIT = 6;
@@ -90,29 +85,37 @@ function showMessage(title, message) {
 ========================================= */
 
 function createFeaturedCard(item, index) {
-  const imageURL = typeof item.secureUrl === "string"
-    ? item.secureUrl.trim()
-    : "";
+  const imageURL =
+    typeof item.secureUrl === "string"
+      ? item.secureUrl.trim()
+      : "";
 
   if (!imageURL) return null;
 
   const card = document.createElement("article");
 
   card.className =
-    "group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-lg transition-all duration-500 hover:-translate-y-2 hover:border-brand-gold/60 hover:shadow-2xl";
+    "featured-reveal group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-lg transition-all duration-500 hover:-translate-y-2 hover:border-brand-gold/60 hover:shadow-2xl";
 
-  card.style.animation =
-    `featuredReveal .7s ease ${index * 120}ms both`;
+  card.style.transitionDelay =
+    `${index * 120}ms`;
+
+  /* IMAGE WRAPPER */
 
   const imageWrapper = document.createElement("div");
 
   imageWrapper.className =
     "relative aspect-[4/3] overflow-hidden bg-slate-100";
 
+  /* IMAGE */
+
   const image = document.createElement("img");
 
   image.src = imageURL;
-  image.alt = item.alt || item.title || "PREPSA school moment";
+
+  image.alt =
+    item.alt || item.title || "PREPSA school moment";
+
   image.loading = "lazy";
   image.decoding = "async";
 
@@ -120,35 +123,58 @@ function createFeaturedCard(item, index) {
     "h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110";
 
   image.addEventListener("error", () => {
-    card.remove();
+    image.removeAttribute("src");
 
-    if (container && !container.querySelector("article")) {
-      showMessage(
-        "Images Unavailable",
-        "Please check back later to explore PREPSA moments."
-      );
-    }
-  });
+    image.alt = "Photograph temporarily unavailable";
+
+    image.className =
+      "h-full w-full bg-slate-200 object-contain";
+
+    const fallback = document.createElement("p");
+
+    fallback.className =
+      "absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-slate-500";
+
+    fallback.textContent =
+      "Photograph temporarily unavailable.";
+
+    imageWrapper.appendChild(fallback);
+  }, { once: true });
+
+  /* IMAGE OVERLAY */
 
   const overlay = document.createElement("div");
 
   overlay.className =
     "absolute inset-0 bg-gradient-to-t from-brand-blue/75 via-transparent to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-100";
 
+  /* CATEGORY BADGE */
+
   const category = document.createElement("span");
 
   category.className =
     "absolute left-5 top-5 rounded-full border border-brand-gold/50 bg-brand-blue/90 px-4 py-2 text-[10px] font-extrabold uppercase tracking-widest text-white shadow-lg backdrop-blur-md";
 
-  category.textContent = item.category || "PREPSA Moments";
+  category.textContent =
+    item.category || "PREPSA Moments";
+
+  /* IMAGE CAPTION */
 
   const imageCaption = document.createElement("div");
 
   imageCaption.className =
     "absolute bottom-5 left-5 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white";
 
-  imageCaption.innerHTML =
-    '<span class="h-2 w-2 rounded-full bg-brand-gold"></span> Life at PREPSA';
+  const captionDot = document.createElement("span");
+
+  captionDot.className =
+    "h-2 w-2 rounded-full bg-brand-gold";
+
+  const captionText = document.createElement("span");
+
+  captionText.textContent = "Life at PREPSA";
+
+  imageCaption.append(captionDot, captionText);
 
   imageWrapper.append(
     image,
@@ -157,14 +183,21 @@ function createFeaturedCard(item, index) {
     imageCaption
   );
 
+  /* CARD CONTENT */
+
   const content = document.createElement("div");
 
-  content.className = "relative p-6 md:p-7";
+  content.className =
+    "relative p-6 md:p-7";
+
+  /* GOLD ACCENT */
 
   const goldLine = document.createElement("div");
 
   goldLine.className =
     "mb-4 h-1 w-12 rounded-full bg-brand-gold transition-all duration-500 group-hover:w-20";
+
+  /* TITLE */
 
   const title = document.createElement("h3");
 
@@ -174,13 +207,18 @@ function createFeaturedCard(item, index) {
   title.textContent =
     item.title || "A Special PREPSA Moment";
 
+  /* DESCRIPTION */
+
   const description = document.createElement("p");
 
   description.className =
     "mt-3 text-sm leading-7 text-slate-500";
 
   description.textContent =
-    item.alt || "Celebrating learning, growth and excellence at PREPSA.";
+    item.alt ||
+    "Celebrating learning, growth and excellence at PREPSA.";
+
+  /* GALLERY LINK */
 
   const link = document.createElement("a");
 
@@ -192,9 +230,12 @@ function createFeaturedCard(item, index) {
   link.textContent = "Explore Moment";
 
   const arrow = document.createElement("span");
+
   arrow.textContent = "→";
 
   link.appendChild(arrow);
+
+  /* ASSEMBLE CARD */
 
   content.append(
     goldLine,
@@ -203,54 +244,61 @@ function createFeaturedCard(item, index) {
     link
   );
 
-  card.append(imageWrapper, content);
+  card.append(
+    imageWrapper,
+    content
+  );
 
   return card;
-    }
-
+}
 
 /* =========================================
-   INJECT ANIMATIONS
+   FEATURED MOMENTS SCROLL OBSERVER
 ========================================= */
 
-function injectStyles() {
-  if (document.getElementById("featured-moments-styles")) {
+function observeFeaturedCards() {
+  if (!container) return;
+
+  const cards = container.querySelectorAll(
+    ".featured-reveal"
+  );
+
+  /* BROWSER FALLBACK */
+
+  if (!("IntersectionObserver" in window)) {
+    cards.forEach(card => {
+      card.classList.add("is-visible");
+    });
+
     return;
   }
 
-  const style = document.createElement("style");
+  /* SCROLL OBSERVER */
 
-  style.id = "featured-moments-styles";
+  const observer = new IntersectionObserver(
+    (entries, currentObserver) => {
 
-  style.textContent = `
-    @keyframes featuredReveal {
-      from {
-        opacity: 0;
-        transform: translateY(25px);
-      }
+      entries.forEach(entry => {
 
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("is-visible");
+
+          currentObserver.unobserve(entry.target);
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.15,
+      rootMargin: "0px 0px -40px 0px"
     }
+  );
 
-    @media (prefers-reduced-motion: reduce) {
-      .group {
-        transition: none !important;
-      }
-
-      .group img {
-        transition: none !important;
-      }
-
-      article[style*="featuredReveal"] {
-        animation: none !important;
-      }
-    }
-  `;
-
-  document.head.appendChild(style);
+  cards.forEach(card => {
+    observer.observe(card);
+  });
 }
 
 /* =========================================
@@ -258,6 +306,7 @@ function injectStyles() {
 ========================================= */
 
 async function loadFeaturedMoments() {
+
   if (!container) {
     console.error(
       "PREPSA Featured Moments container not found."
@@ -266,9 +315,10 @@ async function loadFeaturedMoments() {
     return;
   }
 
-  injectStyles();
-
   try {
+
+    /* FIRESTORE QUERY */
+
     const mediaQuery = query(
       collection(db, "media"),
       where("status", "==", "published"),
@@ -277,12 +327,17 @@ async function loadFeaturedMoments() {
 
     const snapshot = await getDocs(mediaQuery);
 
+    /* FILTER PHOTOGRAPHS ONLY */
+
     const photographs = snapshot.docs
+
       .map(document => ({
         id: document.id,
         ...document.data()
       }))
+
       .filter(item => {
+
         const type = String(
           item.resourceType || "image"
         ).toLowerCase();
@@ -292,10 +347,18 @@ async function loadFeaturedMoments() {
           typeof item.secureUrl === "string" &&
           item.secureUrl.trim() !== ""
         );
+
       })
+
+      /* NEWEST FIRST */
+
       .sort(
-        (a, b) => getDateValue(b) - getDateValue(a)
+        (a, b) =>
+          getDateValue(b) - getDateValue(a)
       )
+
+      /* MAXIMUM SIX PHOTOGRAPHS */
+
       .slice(0, FEATURED_LIMIT);
 
     console.log(
@@ -303,7 +366,10 @@ async function loadFeaturedMoments() {
       photographs.length
     );
 
+    /* EMPTY STATE */
+
     if (!photographs.length) {
+
       showMessage(
         "Our Memories Are Growing!",
         "Beautiful PREPSA moments will appear here as soon as photographs are published in our gallery."
@@ -312,24 +378,42 @@ async function loadFeaturedMoments() {
       return;
     }
 
+    /* CLEAR LOADING MESSAGE */
+
     container.replaceChildren();
 
+    /* CREATE PHOTOGRAPH CARDS */
+
     photographs.forEach((item, index) => {
-      const card = createFeaturedCard(item, index);
+
+      const card = createFeaturedCard(
+        item,
+        index
+      );
 
       if (card) {
         container.appendChild(card);
       }
+
     });
 
-    if (!container.children.length) {
+    /* ACTIVATE SCROLL ANIMATIONS */
+
+    observeFeaturedCards();
+
+    /* EMPTY CARD FALLBACK */
+
+    if (!container.querySelector("article")) {
+
       showMessage(
         "Featured Moments Coming Soon",
         "Please visit our gallery again shortly."
       );
+
     }
 
   } catch (error) {
+
     console.error(
       "PREPSA Featured Moments Error:",
       error
@@ -339,11 +423,17 @@ async function loadFeaturedMoments() {
       "Moments Temporarily Unavailable",
       "We couldn't load our photographs. Please refresh the page and try again."
     );
+
   }
+
 }
 
 /* =========================================
    INITIALISE
 ========================================= */
-console.log("PREPSA Featured Moments script loaded.");
+
+console.log(
+  "PREPSA Featured Moments script loaded successfully."
+);
+
 loadFeaturedMoments();
