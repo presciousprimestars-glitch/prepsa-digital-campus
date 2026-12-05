@@ -14,7 +14,11 @@ import {
    Firebase + Cloudinary Integration
 ========================================= */
 
-/* HTML ELEMENT */
+/* HTML ELEMENTS */
+
+const section = document.getElementById(
+  "featured-moments"
+);
 
 const container = document.getElementById(
   "prepsa-featured-moments"
@@ -24,6 +28,10 @@ const container = document.getElementById(
 
 const MEDIA_LIMIT = 30;
 const FEATURED_LIMIT = 6;
+
+/* SCROLL OBSERVER INSTANCE */
+
+let featuredObserver = null;
 
 /* =========================================
    DATE HANDLING
@@ -122,24 +130,29 @@ function createFeaturedCard(item, index) {
   image.className =
     "h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110";
 
-  image.addEventListener("error", () => {
-    image.removeAttribute("src");
+  image.addEventListener(
+    "error",
+    () => {
+      image.removeAttribute("src");
 
-    image.alt = "Photograph temporarily unavailable";
+      image.alt =
+        "Photograph temporarily unavailable";
 
-    image.className =
-      "h-full w-full bg-slate-200 object-contain";
+      image.className =
+        "h-full w-full bg-slate-200 object-contain";
 
-    const fallback = document.createElement("p");
+      const fallback = document.createElement("p");
 
-    fallback.className =
-      "absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-slate-500";
+      fallback.className =
+        "absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-slate-500";
 
-    fallback.textContent =
-      "Photograph temporarily unavailable.";
+      fallback.textContent =
+        "Photograph temporarily unavailable.";
 
-    imageWrapper.appendChild(fallback);
-  }, { once: true });
+      imageWrapper.appendChild(fallback);
+    },
+    { once: true }
+  );
 
   /* IMAGE OVERLAY */
 
@@ -257,48 +270,59 @@ function createFeaturedCard(item, index) {
 ========================================= */
 
 function observeFeaturedCards() {
-  if (!container) return;
 
-  const cards = container.querySelectorAll(
+  if (!section) return;
+
+  /* FIND ALL ANIMATED ELEMENTS */
+
+  const elements = section.querySelectorAll(
     ".featured-reveal"
   );
 
   /* BROWSER FALLBACK */
 
   if (!("IntersectionObserver" in window)) {
-    cards.forEach(card => {
-      card.classList.add("is-visible");
+
+    elements.forEach(element => {
+      element.classList.add("is-visible");
     });
 
     return;
   }
 
-  /* SCROLL OBSERVER */
+  /* CREATE OBSERVER ONLY ONCE */
 
-  const observer = new IntersectionObserver(
-    (entries, currentObserver) => {
+  if (!featuredObserver) {
 
-      entries.forEach(entry => {
+    featuredObserver = new IntersectionObserver(
+      (entries, currentObserver) => {
 
-        if (entry.isIntersecting) {
+        entries.forEach(entry => {
 
-          entry.target.classList.add("is-visible");
+          if (entry.isIntersecting) {
 
-          currentObserver.unobserve(entry.target);
-        }
+            entry.target.classList.add("is-visible");
 
-      });
+            currentObserver.unobserve(entry.target);
+          }
 
-    },
-    {
-      threshold: 0.15,
-      rootMargin: "0px 0px -40px 0px"
-    }
-  );
+        });
 
-  cards.forEach(card => {
-    observer.observe(card);
+      },
+      {
+        threshold: 0.15,
+        rootMargin: "0px 0px -40px 0px"
+      }
+    );
+
+  }
+
+  /* OBSERVE ALL FEATURED ELEMENTS */
+
+  elements.forEach(element => {
+    featuredObserver.observe(element);
   });
+
 }
 
 /* =========================================
@@ -308,6 +332,7 @@ function observeFeaturedCards() {
 async function loadFeaturedMoments() {
 
   if (!container) {
+
     console.error(
       "PREPSA Featured Moments container not found."
     );
@@ -397,7 +422,7 @@ async function loadFeaturedMoments() {
 
     });
 
-    /* ACTIVATE SCROLL ANIMATIONS */
+    /* ACTIVATE CARD ANIMATIONS */
 
     observeFeaturedCards();
 
@@ -432,8 +457,14 @@ async function loadFeaturedMoments() {
    INITIALISE
 ========================================= */
 
+/* OBSERVE HEADING BEFORE PHOTOGRAPHS LOAD */
+
+observeFeaturedCards();
+
 console.log(
   "PREPSA Featured Moments script loaded successfully."
 );
+
+/* LOAD PHOTOGRAPHS */
 
 loadFeaturedMoments();
