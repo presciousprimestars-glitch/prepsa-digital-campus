@@ -919,6 +919,31 @@
     transition: none;
   }
 }
+    /* =========================================
+   PREPSA FEATURED PHOTO CARD ANIMATION
+========================================= */
+
+@keyframes featuredCardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#featured-moments .featured-reveal.group.is-visible {
+  animation: featuredCardEntrance 0.9s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #featured-moments .featured-reveal.group.is-visible {
+    animation: none;
+  }
+}
   </style>
 
   <noscript>
