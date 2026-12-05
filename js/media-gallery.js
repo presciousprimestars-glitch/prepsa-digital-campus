@@ -10,7 +10,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 /* =========================================
-   PREPSA MEDIA GALLERY
+   PREPSA PREMIUM MEDIA GALLERY
    Firebase + Cloudinary Integration
 ========================================= */
 
@@ -75,7 +75,7 @@ function getDateValue(item) {
 }
 
 /* =========================================
-   INJECT GALLERY STYLES
+   INJECT PREMIUM GALLERY STYLES
 ========================================= */
 
 function injectStyles() {
@@ -86,14 +86,17 @@ function injectStyles() {
   style.id = "prepsa-gallery-styles";
 
   style.textContent = `
-    /* CATEGORY FILTERS */
+
+    /* GALLERY FILTERS */
 
     #prepsa-gallery-filters {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
+      align-items: center;
       gap: 10px;
-      margin: 0 0 30px;
+      margin: 0 0 34px;
+      padding: 0 4px;
     }
 
     .prepsa-filter {
@@ -105,13 +108,19 @@ function injectStyles() {
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      transition: all .3s ease;
       box-shadow: 0 3px 12px rgba(10,31,68,.05);
+      transition:
+        color .25s ease,
+        background .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease,
+        transform .25s ease;
     }
 
     .prepsa-filter:hover {
-      border-color: ${COLORS.cyan};
+      border-color: ${COLORS.gold};
       color: ${COLORS.navy};
+      box-shadow: 0 5px 15px rgba(212,175,55,.14);
       transform: translateY(-2px);
     }
 
@@ -122,18 +131,27 @@ function injectStyles() {
       box-shadow: 0 6px 18px rgba(10,31,68,.2);
     }
 
+    .prepsa-filter:focus-visible,
+    .prepsa-view-button:focus-visible,
+    .prepsa-lightbox-close:focus-visible {
+      outline: 3px solid ${COLORS.gold};
+      outline-offset: 3px;
+    }
+
     /* PREMIUM MEDIA CARD */
 
     .prepsa-gallery-card {
-      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
       min-width: 0;
+      overflow: hidden;
       border: 1px solid #E1E8F1;
       border-radius: 18px;
       background: #FFFFFF;
-      box-shadow: 0 7px 25px rgba(10,31,68,.09);
+      box-shadow: 0 7px 25px rgba(10,31,68,.08);
       opacity: 0;
-      transform: translateY(20px);
-      animation: prepsaReveal .65s ease forwards;
+      animation: prepsaReveal .55s ease forwards;
       transition:
         transform .35s ease,
         border-color .35s ease,
@@ -141,54 +159,61 @@ function injectStyles() {
     }
 
     .prepsa-gallery-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(0,180,216,.65);
+      transform: translateY(-5px);
+      border-color: ${COLORS.gold};
       box-shadow:
-        0 17px 38px rgba(10,31,68,.15),
-        0 0 0 3px rgba(0,180,216,.06);
+        0 16px 35px rgba(10,31,68,.13),
+        0 0 0 2px rgba(212,175,55,.10);
     }
 
-    /* IMAGE / VIDEO */
+    /* IMAGE / VIDEO FRAME */
 
     .prepsa-media-frame {
       position: relative;
+      flex-shrink: 0;
       overflow: hidden;
+      width: 100%;
       aspect-ratio: 4 / 3;
       background: #E8EEF5;
     }
 
     .prepsa-media-frame img,
     .prepsa-media-frame video {
+      display: block;
       width: 100%;
       height: 100%;
-      display: block;
       object-fit: cover;
     }
 
     .prepsa-media-frame img {
       cursor: zoom-in;
-      transition: transform .7s ease;
+      transition: transform .65s ease;
     }
 
     .prepsa-gallery-card:hover .prepsa-media-frame img {
-      transform: scale(1.06);
+      transform: scale(1.045);
     }
 
     /* CARD INFORMATION */
 
     .prepsa-card-content {
       position: relative;
-      padding: 20px;
-      background: #FFFFFF;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+      padding: 22px;
       border-top: 1px solid #EDF1F6;
+      background: #FFFFFF;
     }
 
     .prepsa-card-content::before {
       content: "";
       position: absolute;
       top: 0;
-      left: 20px;
-      width: 42px;
+      left: 22px;
+      width: 45px;
       height: 3px;
       background: linear-gradient(
         90deg,
@@ -201,19 +226,30 @@ function injectStyles() {
     .prepsa-category-label {
       display: inline-flex;
       align-items: center;
+      max-width: 100%;
       margin: 3px 0 12px;
       padding: 6px 11px;
+      overflow: hidden;
       border: 1px solid #BDEBF3;
       border-radius: 20px;
       background: #E9F9FC;
       color: #075D75;
       font-size: 9px;
       font-weight: 800;
-      letter-spacing: .8px;
+      letter-spacing: .7px;
       text-transform: uppercase;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .prepsa-card-title {
+      width: 100%;
+      min-height: 3.2em;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
       color: ${COLORS.navy};
       font-family: Poppins, sans-serif;
       font-size: 15px;
@@ -223,11 +259,17 @@ function injectStyles() {
     }
 
     .prepsa-card-description {
-      margin-top: 9px;
+      width: 100%;
+      min-height: 3.6em;
+      margin: 9px 0 0;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
       color: #52647B;
       font-size: 11px;
       font-weight: 500;
-      line-height: 1.85;
+      line-height: 1.8;
       overflow-wrap: anywhere;
     }
 
@@ -238,8 +280,8 @@ function injectStyles() {
       align-items: center;
       justify-content: center;
       gap: 7px;
-      margin-top: 16px;
-      padding: 10px 16px;
+      margin-top: auto;
+      padding: 10px 17px;
       border: 1px solid ${COLORS.navy};
       border-radius: 25px;
       background: ${COLORS.navy};
@@ -248,7 +290,12 @@ function injectStyles() {
       font-size: 10px;
       font-weight: 700;
       cursor: pointer;
-      transition: all .3s ease;
+      transition:
+        color .25s ease,
+        background .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease,
+        transform .25s ease;
     }
 
     .prepsa-view-button:hover {
@@ -256,7 +303,7 @@ function injectStyles() {
       background: ${COLORS.gold};
       color: ${COLORS.navy};
       transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(212,175,55,.2);
+      box-shadow: 0 5px 15px rgba(212,175,55,.22);
     }
 
     /* EMPTY STATE */
@@ -317,7 +364,7 @@ function injectStyles() {
     }
 
     .prepsa-lightbox-title {
-      color: white;
+      color: #FFFFFF;
       font-size: 14px;
       text-align: center;
       overflow-wrap: anywhere;
@@ -332,7 +379,7 @@ function injectStyles() {
       border: 1px solid rgba(255,255,255,.25);
       border-radius: 50%;
       background: rgba(255,255,255,.1);
-      color: white;
+      color: #FFFFFF;
       font-size: 25px;
       cursor: pointer;
     }
@@ -370,10 +417,8 @@ function injectStyles() {
     }
 
     @keyframes prepsaReveal {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     @keyframes prepsaFade {
@@ -381,11 +426,21 @@ function injectStyles() {
       to { opacity: 1; }
     }
 
+    /* TABLET */
+
+    @media (max-width: 900px) {
+      .prepsa-card-content {
+        padding: 19px;
+      }
+    }
+
     /* MOBILE */
 
-    @media(max-width:600px) {
+    @media (max-width: 600px) {
       #prepsa-gallery-filters {
-        gap: 8px;
+        gap: 7px;
+        margin-bottom: 23px;
+        padding: 0 5px;
       }
 
       .prepsa-filter {
@@ -393,16 +448,36 @@ function injectStyles() {
         font-size: 10px;
       }
 
+      .prepsa-gallery-card {
+        border-radius: 15px;
+      }
+
       .prepsa-card-content {
         padding: 17px;
       }
 
+      .prepsa-card-content::before {
+        left: 17px;
+      }
+
+      .prepsa-category-label {
+        margin-bottom: 10px;
+        font-size: 8px;
+      }
+
       .prepsa-card-title {
         font-size: 14px;
+        min-height: 3.2em;
       }
 
       .prepsa-card-description {
         font-size: 11px;
+        min-height: 3.6em;
+      }
+
+      .prepsa-view-button {
+        padding: 10px 15px;
+        font-size: 10px;
       }
 
       .prepsa-lightbox {
@@ -412,16 +487,49 @@ function injectStyles() {
       .prepsa-lightbox-media {
         max-height: 70vh;
       }
+
+      .prepsa-lightbox-close {
+        top: 12px;
+        right: 12px;
+      }
     }
 
-    @media(prefers-reduced-motion:reduce) {
+    /* SMALL PHONES */
+
+    @media (max-width: 380px) {
+      #prepsa-gallery-filters {
+        gap: 6px;
+      }
+
+      .prepsa-filter {
+        padding: 8px 10px;
+        font-size: 9px;
+      }
+
+      .prepsa-card-content {
+        padding: 15px;
+      }
+
+      .prepsa-card-title {
+        font-size: 13px;
+      }
+    }
+
+    /* ACCESSIBILITY */
+
+    @media (prefers-reduced-motion: reduce) {
       .prepsa-gallery-card {
         animation: none;
         opacity: 1;
+        transition: none;
+      }
+
+      .prepsa-gallery-card:hover,
+      .prepsa-filter:hover,
+      .prepsa-view-button:hover {
         transform: none;
       }
 
-      .prepsa-gallery-card,
       .prepsa-media-frame img {
         transition: none;
       }
@@ -445,7 +553,6 @@ function showMessage(title, description, icon = "✦") {
   gallery.replaceChildren();
 
   const box = createElement("div", "prepsa-gallery-empty");
-
   const symbol = createElement("div", "", icon);
 
   symbol.style.cssText = `
@@ -465,9 +572,7 @@ function showLoading() {
   gallery.replaceChildren();
 
   const loading = createElement("div", "prepsa-loading");
-
   const content = document.createElement("div");
-
   const spinner = createElement("div", "prepsa-loader");
 
   const message = createElement(
@@ -637,7 +742,7 @@ function openLightbox(item) {
 }
 
 /* =========================================
-   CREATE MEDIA CARD
+   CREATE PREMIUM MEDIA CARD
 ========================================= */
 
 function createMediaCard(item, index) {
