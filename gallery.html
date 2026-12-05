@@ -9,21 +9,12 @@ import {
   getDocs
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-/* =========================================
-   PREPSA PUBLIC MEDIA GALLERY
-========================================= */
-
-const gallery = document.getElementById(
-  "prepsa-media-gallery"
-);
-
+const gallery = document.getElementById("prepsa-media-gallery");
 const MEDIA_LIMIT = 30;
 
-/* =========================================
-   DISPLAY MESSAGE
-========================================= */
-
 function displayMessage(text, className) {
+  if (!gallery) return;
+
   gallery.replaceChildren();
 
   const paragraph = document.createElement("p");
@@ -32,10 +23,6 @@ function displayMessage(text, className) {
 
   gallery.appendChild(paragraph);
 }
-
-/* =========================================
-   MEDIA DATE SORTING
-========================================= */
 
 function getTimestamp(media) {
   if (!media.createdAt) return 0;
@@ -47,32 +34,28 @@ function getTimestamp(media) {
   return 0;
 }
 
-/* =========================================
-   CREATE MEDIA CARD
-========================================= */
-
 function createMediaCard(media) {
   if (!media.secureUrl) return null;
 
   const card = document.createElement("article");
   card.className = "prepsa-media-card";
 
+  const isVideo = media.resourceType === "video";
+
   const mediaElement = document.createElement(
-    media.resourceType === "video" ? "video" : "img"
+    isVideo ? "video" : "img"
   );
 
   mediaElement.src = media.secureUrl;
   mediaElement.className = "prepsa-media-item";
 
-  if (media.resourceType === "video") {
+  if (isVideo) {
     mediaElement.controls = true;
     mediaElement.preload = "metadata";
     mediaElement.playsInline = true;
   } else {
     mediaElement.alt =
-      media.alt ||
-      media.title ||
-      "PREPSA school activity";
+      media.alt || media.title || "PREPSA school activity";
 
     mediaElement.loading = "lazy";
     mediaElement.decoding = "async";
@@ -82,16 +65,12 @@ function createMediaCard(media) {
   caption.className = "prepsa-media-caption";
 
   const heading = document.createElement("h3");
-  heading.textContent =
-    media.title || "PREPSA School Moments";
+  heading.textContent = media.title || "PREPSA School Moments";
 
   const category = document.createElement("p");
-
   category.textContent = (
     media.category || "school-life"
-  )
-    .replaceAll("-", " ")
-    .toUpperCase();
+  ).replace(/-/g, " ").toUpperCase();
 
   caption.append(heading, category);
   card.append(mediaElement, caption);
@@ -99,22 +78,13 @@ function createMediaCard(media) {
   return card;
 }
 
-/* =========================================
-   LOAD PUBLISHED MEDIA
-========================================= */
-
 async function loadPublishedMedia() {
   if (!gallery) {
-    console.error(
-      "PREPSA: Gallery container not found."
-    );
+    console.error("PREPSA gallery container not found.");
     return;
   }
 
-  displayMessage(
-    "Loading school media...",
-    "media-loading"
-  );
+  displayMessage("Loading school media...", "media-loading");
 
   try {
     const mediaQuery = query(
@@ -138,21 +108,21 @@ async function loadPublishedMedia() {
       ...item.data()
     }));
 
-    // Sort newest first without requiring
-    // a Firestore composite index.
     mediaItems.sort(
       (a, b) => getTimestamp(b) - getTimestamp(a)
     );
 
-    gallery.replaceChildren();
+    const fragment = document.createDocumentFragment();
 
     mediaItems.forEach((media) => {
       const card = createMediaCard(media);
 
       if (card) {
-        gallery.appendChild(card);
+        fragment.appendChild(card);
       }
     });
+
+    gallery.replaceChildren(fragment);
 
     if (!gallery.children.length) {
       displayMessage(
@@ -163,32 +133,17 @@ async function loadPublishedMedia() {
 
     console.log(
       "PREPSA gallery loaded:",
-      gallery.children.length,
-      "media items."
+      gallery.children.length
     );
 
   } catch (error) {
-    console.error(
-      "PREPSA GALLERY FIRESTORE ERROR:",
-      error
-    );
+    console.error("PREPSA GALLERY ERROR:", error);
 
     displayMessage(
-      "Gallery error: " +
-      (error.message || "Unable to retrieve published media."),
+      "Gallery error: " + error.message,
       "media-error"
     );
   }
 }
 
-/* =========================================
-   INITIALIZE
-========================================= */
-
-if (gallery) {
-  loadPublishedMedia();
-} else {
-  console.error(
-    "PREPSA: Missing #prepsa-media-gallery element."
-  );
-}
+loadPublishedMedia();
