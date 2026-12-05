@@ -90,22 +90,19 @@ function showMessage(title, message) {
 ========================================= */
 
 function createFeaturedCard(item, index) {
-  const imageURL =
-    typeof item.secureUrl === "string"
-      ? item.secureUrl.trim()
-      : "";
+  const imageURL = typeof item.secureUrl === "string"
+    ? item.secureUrl.trim()
+    : "";
 
   if (!imageURL) return null;
 
   const card = document.createElement("article");
 
   card.className =
-    "group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md transition duration-500 hover:-translate-y-2 hover:border-brand-gold hover:shadow-xl";
+    "group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-lg transition-all duration-500 hover:-translate-y-2 hover:border-brand-gold/60 hover:shadow-2xl";
 
   card.style.animation =
-    `featuredReveal .6s ease ${index * 100}ms both`;
-
-  /* IMAGE */
+    `featuredReveal .7s ease ${index * 120}ms both`;
 
   const imageWrapper = document.createElement("div");
 
@@ -115,23 +112,17 @@ function createFeaturedCard(item, index) {
   const image = document.createElement("img");
 
   image.src = imageURL;
-
-  image.alt =
-    item.alt || item.title || "PREPSA school moment";
-
+  image.alt = item.alt || item.title || "PREPSA school moment";
   image.loading = "lazy";
   image.decoding = "async";
 
   image.className =
-    "h-full w-full object-cover transition duration-700 group-hover:scale-110";
+    "h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110";
 
   image.addEventListener("error", () => {
     card.remove();
 
-    if (
-      container &&
-      !container.querySelector("article")
-    ) {
+    if (container && !container.querySelector("article")) {
       showMessage(
         "Images Unavailable",
         "Please check back later to explore PREPSA moments."
@@ -139,30 +130,46 @@ function createFeaturedCard(item, index) {
     }
   });
 
-  imageWrapper.appendChild(image);
+  const overlay = document.createElement("div");
 
-  /* CATEGORY BADGE */
+  overlay.className =
+    "absolute inset-0 bg-gradient-to-t from-brand-blue/75 via-transparent to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-100";
 
   const category = document.createElement("span");
 
   category.className =
-    "absolute left-4 top-4 rounded-full border border-white/30 bg-brand-blue/90 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md";
+    "absolute left-5 top-5 rounded-full border border-brand-gold/50 bg-brand-blue/90 px-4 py-2 text-[10px] font-extrabold uppercase tracking-widest text-white shadow-lg backdrop-blur-md";
 
-  category.textContent =
-    item.category || "PREPSA Moments";
+  category.textContent = item.category || "PREPSA Moments";
 
-  imageWrapper.appendChild(category);
+  const imageCaption = document.createElement("div");
 
-  /* CONTENT */
+  imageCaption.className =
+    "absolute bottom-5 left-5 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white";
+
+  imageCaption.innerHTML =
+    '<span class="h-2 w-2 rounded-full bg-brand-gold"></span> Life at PREPSA';
+
+  imageWrapper.append(
+    image,
+    overlay,
+    category,
+    imageCaption
+  );
 
   const content = document.createElement("div");
 
-  content.className = "p-6";
+  content.className = "relative p-6 md:p-7";
+
+  const goldLine = document.createElement("div");
+
+  goldLine.className =
+    "mb-4 h-1 w-12 rounded-full bg-brand-gold transition-all duration-500 group-hover:w-20";
 
   const title = document.createElement("h3");
 
   title.className =
-    "text-lg font-bold leading-snug text-brand-blue";
+    "text-lg font-extrabold leading-snug text-brand-blue transition-colors duration-300 group-hover:text-brand-gold";
 
   title.textContent =
     item.title || "A Special PREPSA Moment";
@@ -175,29 +182,32 @@ function createFeaturedCard(item, index) {
   description.textContent =
     item.alt || "Celebrating learning, growth and excellence at PREPSA.";
 
-  /* GALLERY LINK */
-
   const link = document.createElement("a");
 
   link.href = "gallery.html";
 
   link.className =
-    "mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-blue transition hover:text-brand-gold";
+    "mt-6 inline-flex items-center gap-3 text-sm font-extrabold text-brand-blue transition-all duration-300 hover:gap-5 hover:text-brand-gold";
 
   link.textContent = "Explore Moment";
 
   const arrow = document.createElement("span");
-
   arrow.textContent = "→";
 
   link.appendChild(arrow);
 
-  content.append(title, description, link);
+  content.append(
+    goldLine,
+    title,
+    description,
+    link
+  );
 
   card.append(imageWrapper, content);
 
   return card;
-}
+    }
+
 
 /* =========================================
    INJECT ANIMATIONS
