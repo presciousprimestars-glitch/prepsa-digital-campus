@@ -105,9 +105,10 @@ function createFeaturedCard(item, index) {
   card.className =
     "featured-reveal group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-lg transition-all duration-500 hover:-translate-y-2 hover:border-brand-gold/60 hover:shadow-2xl";
 
-  card.style.transitionDelay =
-    `${index * 120}ms`;
-
+  card.style.setProperty(
+  "--featured-delay",
+  `${index * 150}ms`
+);
   /* IMAGE WRAPPER */
 
   const imageWrapper = document.createElement("div");
