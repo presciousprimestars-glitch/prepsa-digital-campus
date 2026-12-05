@@ -882,6 +882,43 @@
     animation: none;
   }
 }
+    /* =========================================
+   PREPSA FEATURED MOMENTS SCROLL REVEAL
+========================================= */
+
+#featured-moments .featured-reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease;
+}
+
+#featured-moments .featured-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#featured-moments .featured-reveal.reveal-left {
+  transform: translateX(-35px);
+}
+
+#featured-moments .featured-reveal.reveal-right {
+  transform: translateX(35px);
+}
+
+#featured-moments .featured-reveal.reveal-left.is-visible,
+#featured-moments .featured-reveal.reveal-right.is-visible {
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #featured-moments .featured-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
   </style>
 
   <noscript>
