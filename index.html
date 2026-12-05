@@ -16,6 +16,9 @@
 
   <title>PREPSA | Prescious Prime Stars Academy</title>
 
+  <!-- Dynamic favicon -->
+  <link rel="icon" id="prepsa-favicon">
+
   <!-- Performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,6 +114,46 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    /* ================= DYNAMIC SCHOOL LOGO ================= */
+
+    .prepsa-logo {
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+      text-decoration: none;
+    }
+
+    .prepsa-logo-image {
+      display: none;
+      width: 48px;
+      height: 48px;
+      max-width: 100%;
+      object-fit: contain;
+      flex-shrink: 0;
+      border-radius: 8px;
+    }
+
+    .prepsa-logo-image:not(.hidden) {
+      display: block;
+    }
+
+    footer .prepsa-logo-image {
+      width: 58px;
+      height: 58px;
+    }
+
+    @media (max-width: 480px) {
+      .prepsa-logo-image {
+        width: 38px;
+        height: 38px;
+      }
+
+      footer .prepsa-logo-image {
+        width: 50px;
+        height: 50px;
+      }
     }
 
     /* ================= HERO ================= */
@@ -749,10 +792,24 @@
 
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
 
+      <!-- Dynamic Header Logo -->
+
       <a href="#home"
-         class="text-2xl font-extrabold tracking-wide"
+         class="prepsa-logo gap-2"
          aria-label="PREPSA home">
-        PREPSA<span class="text-brand-gold">.</span>
+
+        <img
+          data-prepsa-logo
+          src=""
+          alt="Prescious Prime Stars Academy logo"
+          class="prepsa-logo-image hidden"
+        >
+
+        <span data-prepsa-logo-fallback
+              class="text-2xl font-extrabold tracking-wide">
+          PREPSA<span class="text-brand-gold">.</span>
+        </span>
+
       </a>
 
       <!-- DESKTOP NAVIGATION -->
@@ -1275,8 +1332,21 @@
 
       <div class="reveal">
 
-        <h2 class="text-2xl font-extrabold text-white">
-          PREPSA<span class="text-brand-gold">.</span>
+        <!-- Dynamic Footer Logo -->
+
+        <h2 class="prepsa-logo gap-3 text-2xl font-extrabold text-white">
+
+          <img
+            data-prepsa-logo
+            src=""
+            alt="Prescious Prime Stars Academy logo"
+            class="prepsa-logo-image hidden"
+          >
+
+          <span data-prepsa-logo-fallback>
+            PREPSA<span class="text-brand-gold">.</span>
+          </span>
+
         </h2>
 
         <p class="mt-4 font-medium text-white">
@@ -1369,8 +1439,6 @@
 
   <a id="whatsapp-button"
      href="#contact"
-     target="_blank"
-     rel="noopener noreferrer"
      class="whatsapp-button"
      aria-label="Contact PREPSA on WhatsApp"
      title="Chat with PREPSA on WhatsApp">
@@ -1397,7 +1465,7 @@
     ↑
   </button>
 
-  <!-- ================= JAVASCRIPT ================= -->
+  <!-- ================= MAIN JAVASCRIPT ================= -->
 
   <script>
     (() => {
@@ -1407,7 +1475,7 @@
          CONFIGURATION
       ========================================= */
 
-      const WHATSAPP_NUMBER = '234XXXXXXXXXX';
+      const WHATSAPP_NUMBER = '2349132577502';
       const SCHOOL_NAME = 'Prescious Prime Stars Academy';
 
       const prefersReducedMotion = window.matchMedia(
@@ -1682,17 +1750,10 @@
 
         if (whatsappURL) {
           whatsappButton.href = whatsappURL;
+          whatsappButton.target = '_blank';
+          whatsappButton.rel = 'noopener noreferrer';
         } else {
           whatsappButton.href = '#contact';
-          whatsappButton.removeAttribute('target');
-
-          whatsappButton.addEventListener('click', event => {
-            event.preventDefault();
-
-            alert(
-              'Please configure the official PREPSA WhatsApp number in the website JavaScript.'
-            );
-          });
         }
 
       }
@@ -1780,6 +1841,155 @@
         });
 
       }
+
+    })();
+  </script>
+
+  <!-- ================= DYNAMIC FIREBASE SCHOOL LOGO ================= -->
+
+  <script type="module">
+    import { db } from "./js/firebase.js";
+
+    import {
+      collection,
+      getDocs,
+      query,
+      where,
+      limit
+    } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+    (() => {
+      'use strict';
+
+      const logoImages = document.querySelectorAll(
+        'img[data-prepsa-logo]'
+      );
+
+      const logoFallbacks = document.querySelectorAll(
+        '[data-prepsa-logo-fallback]'
+      );
+
+      const favicon = document.getElementById('prepsa-favicon');
+
+      function showFallback() {
+        logoImages.forEach(image => {
+          image.classList.add('hidden');
+          image.removeAttribute('src');
+        });
+
+        logoFallbacks.forEach(fallback => {
+          fallback.classList.remove('hidden');
+        });
+      }
+
+      function displayLogo(url) {
+        if (!url || typeof url !== 'string') {
+          showFallback();
+          return;
+        }
+
+        logoImages.forEach(image => {
+
+          image.addEventListener('load', () => {
+            image.classList.remove('hidden');
+
+            const fallback = image.parentElement?.querySelector(
+              '[data-prepsa-logo-fallback]'
+            );
+
+            fallback?.classList.add('hidden');
+
+          }, { once: true });
+
+          image.addEventListener('error', () => {
+            image.classList.add('hidden');
+
+            const fallback = image.parentElement?.querySelector(
+              '[data-prepsa-logo-fallback]'
+            );
+
+            fallback?.classList.remove('hidden');
+
+          }, { once: true });
+
+          image.src = url;
+
+          if (image.complete && image.naturalWidth > 0) {
+            image.classList.remove('hidden');
+
+            const fallback = image.parentElement?.querySelector(
+              '[data-prepsa-logo-fallback]'
+            );
+
+            fallback?.classList.add('hidden');
+          }
+        });
+
+        if (favicon) {
+          favicon.href = url;
+        }
+      }
+
+      async function loadSchoolLogo() {
+
+        if (!logoImages.length) return;
+
+        try {
+
+          const mediaQuery = query(
+            collection(db, 'media'),
+            where('status', '==', 'published'),
+            limit(100)
+          );
+
+          const snapshot = await getDocs(mediaQuery);
+
+          const publishedLogos = [];
+
+          snapshot.forEach(documentSnapshot => {
+
+            const media = documentSnapshot.data();
+
+            if (
+              media.category === 'school-logo' &&
+              media.resourceType === 'image' &&
+              typeof media.secureUrl === 'string' &&
+              media.secureUrl.trim() !== ''
+            ) {
+              publishedLogos.push(media);
+            }
+
+          });
+
+          if (!publishedLogos.length) {
+            showFallback();
+            return;
+          }
+
+          publishedLogos.sort((a, b) => {
+
+            const dateA = a.createdAt?.toMillis?.() || 0;
+            const dateB = b.createdAt?.toMillis?.() || 0;
+
+            return dateB - dateA;
+          });
+
+          const latestLogo = publishedLogos[0];
+
+          displayLogo(latestLogo.secureUrl);
+
+        } catch (error) {
+
+          console.error(
+            'PREPSA logo loading failed:',
+            error
+          );
+
+          showFallback();
+        }
+      }
+
+      loadSchoolLogo();
 
     })();
   </script>
