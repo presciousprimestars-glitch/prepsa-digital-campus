@@ -6,31 +6,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0A1F44">
 
-  <meta name="description" content="Explore the memorable moments, activities and achievements of Prescious Prime Stars Academy.">
+  <title>School Gallery | PREPSA</title>
 
-  <title>PREPSA | Media Gallery</title>
+  <meta
+    name="description"
+    content="Explore school activities, events and memorable moments at Prescious Prime Stars Academy."
+  >
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
 
   <style>
     :root {
       --navy: #0A1F44;
-      --navy-light: #102d5b;
+      --navy-light: #123B70;
       --gold: #D4AF37;
       --cyan: #00B4D8;
       --white: #FFFFFF;
-      --orange: #FFB703;
-      --muted: #a9bad3;
-      --surface: rgba(255,255,255,0.055);
-      --border: rgba(255,255,255,0.12);
+      --background: #F5F7FB;
     }
 
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
     }
 
     html {
@@ -38,163 +41,450 @@
     }
 
     body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--background);
+      color: var(--navy);
       min-height: 100vh;
       overflow-x: hidden;
-      color: var(--white);
-      font-family: 'Inter', sans-serif;
-      background:
-        radial-gradient(ellipse at 15% 10%, rgba(0,180,216,.13), transparent 35%),
-        radial-gradient(ellipse at 90% 35%, rgba(212,175,55,.09), transparent 35%),
-        linear-gradient(145deg, #06152f 0%, #0A1F44 48%, #071831 100%);
     }
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      opacity: .18;
-      background-image:
-        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: linear-gradient(to bottom, black, transparent 85%);
-    }
+    /* HEADER */
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .ambient {
-      position: fixed;
-      width: 300px;
-      height: 300px;
-      border-radius: 50%;
-      filter: blur(100px);
-      opacity: .16;
-      pointer-events: none;
-      z-index: -1;
-      animation: drift 12s ease-in-out infinite alternate;
-    }
-
-    .ambient-one {
-      background: var(--cyan);
-      top: 10%;
-      left: -180px;
-    }
-
-    .ambient-two {
-      background: var(--gold);
-      right: -180px;
-      top: 45%;
-      animation-delay: -5s;
-    }
-
-    @keyframes drift {
-      from { transform: translateY(-20px) scale(.9); }
-      to { transform: translateY(60px) scale(1.15); }
-    }
-
-    /* NAVIGATION */
-
-    .navbar {
-      width: 100%;
+    header {
       position: relative;
-      z-index: 10;
-      border-bottom: 1px solid rgba(255,255,255,.09);
-      background: rgba(5,19,42,.72);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      z-index: 5;
+      background: var(--navy);
+      color: var(--white);
+      padding: 20px 6%;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }
 
-    .nav-inner {
-      max-width: 1250px;
+    .header-content {
+      max-width: 1200px;
       margin: auto;
-      padding: 17px 6%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 15px;
+      flex-wrap: wrap;
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-mark {
-      width: 43px;
-      height: 43px;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
-      color: var(--navy);
-      background: linear-gradient(135deg, #f8df8b, var(--gold));
-      font-family: 'Poppins', sans-serif;
       font-weight: 800;
-      font-size: 17px;
-      box-shadow: 0 0 24px rgba(212,175,55,.22);
+      font-size: 19px;
+      letter-spacing: 0.7px;
     }
 
-    .brand-name {
-      font-family: 'Poppins', sans-serif;
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: .5px;
+    .brand span {
+      color: var(--gold);
     }
 
-    .brand-subtitle {
-      display: block;
-      margin-top: 3px;
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
+    header a {
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.3s ease;
     }
 
-    .home-link {
-      padding: 11px 19px;
-      border: 1px solid rgba(212,175,55,.5);
-      border-radius: 30px;
-      color: #f2d77e;
-      font-size: 12px;
-      font-weight: 700;
-      transition: .3s ease;
-    }
-
-    .home-link:hover {
-      color: var(--navy);
-      background: var(--gold);
-      box-shadow: 0 0 22px rgba(212,175,55,.3);
-      transform: translateY(-2px);
+    header a:hover {
+      color: var(--gold);
     }
 
     /* HERO */
 
     .hero {
-      max-width: 1250px;
-      min-height: 390px;
-      margin: auto;
-      padding: 85px 6% 75px;
       position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 390px;
       display: flex;
       align-items: center;
-      text-align: center;
       justify-content: center;
+      text-align: center;
+      padding: 85px 20px 95px;
+      color: white;
+
+      background:
+        radial-gradient(
+          ellipse at 15% 30%,
+          rgba(0,180,216,0.20),
+          transparent 38%
+        ),
+        radial-gradient(
+          ellipse at 85% 65%,
+          rgba(212,175,55,0.15),
+          transparent 35%
+        ),
+        linear-gradient(
+          135deg,
+          #071831,
+          #0A1F44 48%,
+          #123B70
+        );
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(2px);
+    }
+
+    .hero::before {
+      width: 360px;
+      height: 360px;
+      top: -170px;
+      left: -100px;
+      background: radial-gradient(
+        circle,
+        rgba(0,180,216,0.25),
+        transparent 70%
+      );
+      animation: floatGlow 12s ease-in-out infinite alternate;
+    }
+
+    .hero::after {
+      width: 420px;
+      height: 420px;
+      right: -140px;
+      bottom: -240px;
+      background: radial-gradient(
+        circle,
+        rgba(212,175,55,0.20),
+        transparent 70%
+      );
+      animation: floatGlow 15s ease-in-out infinite alternate-reverse;
     }
 
     .hero-content {
-      max-width: 800px;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 850px;
       animation: heroReveal 1s ease both;
+    }
+
+    .hero .eyebrow {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 6vw, 55px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 18px;
+      text-shadow: 0 5px 25px rgba(0,0,0,0.25);
+    }
+
+    .hero h1 span {
+      background: linear-gradient(
+        90deg,
+        #FFFFFF,
+        #D4AF37,
+        #FFFFFF
+      );
+      background-size: 200% auto;
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+      animation: goldShimmer 6s linear infinite;
+    }
+
+    .hero p {
+      max-width: 660px;
+      margin: auto;
+      color: #DCE8F5;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .hero-line {
+      width: 65px;
+      height: 4px;
+      border-radius: 10px;
+      background: linear-gradient(
+        90deg,
+        var(--cyan),
+        var(--gold)
+      );
+      margin: 25px auto 0;
+    }
+
+    /* FLOATING LIGHT PARTICLES */
+
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--cyan);
+      opacity: 0.45;
+      box-shadow: 0 0 15px var(--cyan);
+      animation: particleFloat 9s ease-in-out infinite;
+    }
+
+    .particle:nth-child(1) {
+      left: 12%;
+      top: 25%;
+    }
+
+    .particle:nth-child(2) {
+      left: 25%;
+      top: 75%;
+      background: var(--gold);
+      box-shadow: 0 0 15px var(--gold);
+      animation-delay: 2s;
+    }
+
+    .particle:nth-child(3) {
+      left: 78%;
+      top: 22%;
+      animation-delay: 3s;
+    }
+
+    .particle:nth-child(4) {
+      left: 88%;
+      top: 72%;
+      background: var(--gold);
+      box-shadow: 0 0 15px var(--gold);
+      animation-delay: 1s;
+    }
+
+    .particle:nth-child(5) {
+      left: 52%;
+      top: 12%;
+      animation-delay: 4s;
+    }
+
+    /* ANNOUNCEMENT TICKER */
+
+    .updates {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      min-height: 58px;
+      overflow: hidden;
+      background: #071831;
+      color: white;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .updates-label {
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 22px;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .updates-label span {
+      font-size: 16px;
+    }
+
+    .ticker-window {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .ticker-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      flex-shrink: 0;
+      animation: tickerMove 32s linear infinite;
+    }
+
+    .ticker-group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+      padding: 0 28px;
+      font-size: 12px;
+      color: #E4EDF8;
+    }
+
+    .ticker-item strong {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .ticker-dot {
+      color: var(--gold);
+      font-size: 16px;
+    }
+
+    .updates:hover .ticker-track,
+    .updates:focus-within .ticker-track {
+      animation-play-state: paused;
+    }
+
+    /* MAIN CONTENT */
+
+    main {
+      max-width: 1200px;
+      margin: auto;
+      padding: 65px 20px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-heading .eyebrow {
+      display: block;
+      color: #0C8CA9;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(23px, 4vw, 30px);
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: #64748B;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* GALLERY CONTAINER
+       The media-gallery.js script manages its contents.
+    */
+
+    #prepsa-media-gallery {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 260px), 1fr)
+      );
+      gap: 24px;
+    }
+
+    .prepsa-media-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(10,31,68,0.08);
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .prepsa-media-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 35px rgba(10,31,68,0.13);
+    }
+
+    .prepsa-media-item {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #E2E8F0;
+    }
+
+    .prepsa-media-caption {
+      padding: 18px;
+    }
+
+    .prepsa-media-caption h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .prepsa-media-caption p {
+      color: #64748B;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .media-loading,
+    .media-empty,
+    .media-error {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 50px 15px;
+      color: #64748B;
+      font-size: 14px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background:
+        radial-gradient(
+          circle at 50% 0%,
+          rgba(0,180,216,0.12),
+          transparent 55%
+        ),
+        var(--navy);
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+      font-size: 12px;
+      line-height: 2;
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes floatGlow {
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+      to {
+        transform: translate(55px, 35px) scale(1.2);
+      }
     }
 
     @keyframes heroReveal {
       from {
         opacity: 0;
-        transform: translateY(28px);
+        transform: translateY(22px);
       }
       to {
         opacity: 1;
@@ -202,260 +492,86 @@
       }
     }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 9px 17px;
-      border: 1px solid rgba(0,180,216,.35);
-      border-radius: 30px;
-      color: #8ceaff;
-      background: rgba(0,180,216,.08);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+    @keyframes goldShimmer {
+      to {
+        background-position: 200% center;
+      }
     }
 
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 12px var(--cyan);
-      animation: pulse 1.8s infinite;
+    @keyframes particleFloat {
+      0%, 100% {
+        transform: translateY(0);
+        opacity: 0.25;
+      }
+      50% {
+        transform: translateY(-28px);
+        opacity: 0.8;
+      }
     }
 
-    @keyframes pulse {
-      50% { opacity: .35; transform: scale(.7); }
+    @keyframes tickerMove {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
     }
 
-    .hero h1 {
-      margin-top: 27px;
-      font-family: 'Poppins', sans-serif;
-      font-size: clamp(38px, 7vw, 76px);
-      line-height: 1.08;
-      font-weight: 800;
-      letter-spacing: -2.5px;
-    }
+    /* RESPONSIVE DESIGN */
 
-    .hero h1 span {
-      display: block;
-      color: transparent;
-      background: linear-gradient(90deg, #fff1b7, var(--gold), #fff1b7);
-      background-size: 200% auto;
-      background-clip: text;
-      -webkit-background-clip: text;
-      animation: goldFlow 5s linear infinite;
-    }
-
-    @keyframes goldFlow {
-      to { background-position: 200% center; }
-    }
-
-    .hero-description {
-      max-width: 600px;
-      margin: 22px auto 0;
-      color: #b6c6dc;
-      font-size: 15px;
-      line-height: 1.9;
-    }
-
-    .hero-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 30px;
-      padding: 14px 25px;
-      border-radius: 30px;
-      color: #071831;
-      background: linear-gradient(120deg, #f5dc91, var(--gold));
-      font-size: 12px;
-      font-weight: 800;
-      box-shadow: 0 8px 30px rgba(212,175,55,.2);
-      transition: .3s ease;
-    }
-
-    .hero-button:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 35px rgba(212,175,55,.35);
-    }
-
-    /* GALLERY SECTION */
-
-    .gallery-section {
-      max-width: 1250px;
-      margin: 0 auto;
-      padding: 20px 6% 100px;
-      scroll-margin-top: 25px;
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 30px;
-    }
-
-    .section-kicker {
-      color: var(--cyan);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .section-heading h2 {
-      margin-top: 9px;
-      font-family: 'Poppins', sans-serif;
-      font-size: clamp(23px, 4vw, 34px);
-      font-weight: 700;
-    }
-
-    .section-heading p {
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    .gallery-decoration {
-      width: 65px;
-      height: 4px;
-      flex-shrink: 0;
-      margin-bottom: 8px;
-      border-radius: 10px;
-      background: linear-gradient(90deg, var(--cyan), var(--gold));
-      box-shadow: 0 0 18px rgba(0,180,216,.4);
-    }
-
-    /* EXISTING FIREBASE GALLERY CONTAINER */
-
-    #prepsa-media-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-      gap: 23px;
-      min-height: 180px;
-    }
-
-    #prepsa-media-gallery > * {
-      min-width: 0;
-    }
-
-    #prepsa-media-gallery img,
-    #prepsa-media-gallery video {
-      max-width: 100%;
-    }
-
-    /* LOADING PLACEHOLDER */
-
-    .gallery-loading {
-      grid-column: 1 / -1;
-      min-height: 190px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .loader-ring {
-      width: 32px;
-      height: 32px;
-      margin: 0 auto 14px;
-      border: 3px solid rgba(255,255,255,.12);
-      border-top-color: var(--cyan);
-      border-right-color: var(--gold);
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* FOOTER */
-
-    .footer {
-      padding: 30px 6%;
-      border-top: 1px solid rgba(255,255,255,.09);
-      background: rgba(3,13,30,.6);
-      text-align: center;
-    }
-
-    .footer-brand {
-      color: #f0d47c;
-      font-family: 'Poppins', sans-serif;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
-
-    .footer p {
-      margin-top: 9px;
-      color: #8ea3c0;
-      font-size: 11px;
-      line-height: 1.8;
-    }
-
-    .footer-motto {
-      color: var(--cyan);
-      font-weight: 700;
-    }
-
-    /* MOBILE RESPONSIVENESS */
-
-    @media (max-width: 600px) {
-      .nav-inner {
-        padding: 14px 5%;
+    @media (max-width: 650px) {
+      header {
+        padding: 17px 5%;
       }
 
-      .brand-mark {
-        width: 38px;
-        height: 38px;
+      .brand {
+        font-size: 16px;
       }
 
-      .brand-name {
-        font-size: 12px;
-      }
-
-      .brand-subtitle {
-        font-size: 8px;
-        letter-spacing: 1px;
-      }
-
-      .home-link {
-        padding: 10px 14px;
-        font-size: 10px;
+      header a {
+        font-size: 11px;
       }
 
       .hero {
-        min-height: 350px;
-        padding: 65px 6% 55px;
+        min-height: 340px;
+        padding: 70px 18px 75px;
       }
 
-      .hero h1 {
-        letter-spacing: -1.5px;
+      .hero .eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
       }
 
-      .hero-description {
-        font-size: 13px;
+      .hero p {
+        font-size: 12px;
       }
 
-      .gallery-section {
-        padding: 20px 5% 70px;
+      .updates {
+        min-height: 52px;
       }
 
-      .section-heading {
-        margin-bottom: 22px;
+      .updates-label {
+        padding: 0 12px;
+        font-size: 9px;
+        letter-spacing: 0.5px;
+        gap: 5px;
+      }
+
+      .ticker-item {
+        font-size: 10px;
+        padding: 0 18px;
+      }
+
+      .ticker-track {
+        animation-duration: 26s;
+      }
+
+      main {
+        padding: 45px 15px;
       }
 
       #prepsa-media-gallery {
-        grid-template-columns: 1fr;
         gap: 17px;
       }
     }
@@ -464,10 +580,10 @@
       *,
       *::before,
       *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
@@ -475,100 +591,155 @@
 
 <body>
 
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
+  <!-- HEADER -->
 
-  <header class="navbar">
-    <div class="nav-inner">
-
-      <a href="./index.html" class="brand">
-        <div class="brand-mark">P</div>
-        <div>
-          <div class="brand-name">PREPSA</div>
-          <span class="brand-subtitle">Prescious Prime Stars Academy</span>
-        </div>
-      </a>
-
-      <a href="./index.html" class="home-link">
-        ← Back to Home
-      </a>
-
+  <header>
+    <div class="header-content">
+      <div class="brand">PREPSA <span>✦</span></div>
+      <a href="./index.html">← Back to Homepage</a>
     </div>
   </header>
 
+  <!-- HERO SECTION -->
+
+  <section class="hero">
+    <div class="hero-particles" aria-hidden="true">
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+    </div>
+
+    <div class="hero-content">
+      <p class="eyebrow">PRESCIOUS PRIME STARS ACADEMY</p>
+
+      <h1>
+        Moments That <span>Inspire Greatness</span>
+      </h1>
+
+      <p>
+        Discover the learning experiences, celebrations,
+        activities and memorable moments that make our
+        school community special.
+      </p>
+
+      <div class="hero-line"></div>
+    </div>
+  </section>
+
+  <!-- CONTINUOUS UPDATES TICKER -->
+
+  <section class="updates" aria-label="PREPSA school updates">
+
+    <div class="updates-label">
+      <span aria-hidden="true">✦</span>
+      SCHOOL UPDATES
+    </div>
+
+    <div class="ticker-window">
+
+      <div class="ticker-track">
+
+        <div class="ticker-group">
+
+          <div class="ticker-item">
+            <span class="ticker-dot">✦</span>
+            <strong>PREPSA:</strong>
+            Raising Stars, Shaping Global Leaders
+          </div>
+
+          <div class="ticker-item">
+            <span class="ticker-dot">✦</span>
+            Excellence, Leadership, Innovation and Character
+          </div>
+
+          <div class="ticker-item">
+            <span class="ticker-dot">✦</span>
+            Explore our latest school activities and celebrations
+          </div>
+
+          <div class="ticker-item">
+            <span class="ticker-dot">✦</span>
+            <strong>Our Motto:</strong>
+            Arise and Shine!
+          </div>
+
+        </div>
+
+        <!-- Duplicate for seamless movement -->
+
+        <div class="ticker-group" aria-hidden="true">
+
+          <div class="ticker-item">
+            <span class="ticker-dot">✦</span>
+            <strong>PREPSA:</strong>
+            Raising Stars, Shaping Global Leaders
+          </div>
+
+          <div class="ticker-item">
+            <span class="ticker-dot">✦</span>
+            Excellence, Leadership, Innovation and Character
+          </div>
+
+          <div class="ticker-item">
+            <span class="ticker-dot">✦</span>
+            Explore our latest school activities and celebrations
+          </div>
+
+          <div class="ticker-item">
+            <span class="ticker-dot">✦</span>
+            <strong>Our Motto:</strong>
+            Arise and Shine!
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+
   <main>
 
-    <section class="hero">
-      <div class="hero-content">
+    <div class="section-heading">
+      <span class="eyebrow">LIFE AT PREPSA</span>
 
-        <div class="eyebrow">
-          <span class="live-dot"></span>
-          Discover the PREPSA Experience
-        </div>
+      <h2>Explore Our School Moments</h2>
 
-        <h1>
-          Moments That
-          <span>Inspire Greatness.</span>
-        </h1>
+      <p>
+        A collection of our published school photographs,
+        videos, activities and memorable experiences.
+      </p>
+    </div>
 
-        <p class="hero-description">
-          Explore the memories, achievements, celebrations and everyday
-          experiences that make Prescious Prime Stars Academy special.
-          Every moment tells a story of learning, growth and excellence.
-        </p>
+    <!-- DO NOT CHANGE THIS ID: media-gallery.js USES IT -->
 
-        <a href="#gallery-section" class="hero-button">
-          Explore Our Gallery
-          <span>↓</span>
-        </a>
-
-      </div>
-    </section>
-
-    <section class="gallery-section" id="gallery-section">
-
-      <div class="section-heading">
-        <div>
-          <span class="section-kicker">Our School • Our Stories</span>
-          <h2>Explore Our Moments</h2>
-          <p>Memories, activities and experiences from our school community.</p>
-        </div>
-
-        <div class="gallery-decoration"></div>
-      </div>
-
-      <div id="prepsa-media-gallery" aria-live="polite">
-        <div class="gallery-loading">
-          <div>
-            <div class="loader-ring"></div>
-            Preparing your gallery...
-          </div>
-        </div>
-      </div>
-
+    <section
+      id="prepsa-media-gallery"
+      aria-live="polite"
+      aria-label="School photographs and videos"
+    >
+      <p class="media-loading">Loading school media...</p>
     </section>
 
   </main>
 
-  <footer class="footer">
-    <div class="footer-brand">
-      PRESCIOUS PRIME STARS ACADEMY
-    </div>
+  <!-- FOOTER -->
 
-    <p>
-      Raising Stars, Shaping Global Leaders.<br>
-      <span class="footer-motto">Arise and Shine!</span>
-    </p>
-
-    <p>
-      © <span id="current-year">2026</span> PREPSA. All rights reserved.
-    </p>
+  <footer>
+    <p><span>PREPSA</span> — Raising Stars, Shaping Global Leaders.</p>
+    <p>Arise and Shine!</p>
+    <p>© <span id="current-year">2026</span> Prescious Prime Stars Academy</p>
   </footer>
 
   <script>
     document.getElementById("current-year").textContent =
       new Date().getFullYear();
   </script>
+
+  <!-- KEEP THE EXISTING GALLERY JAVASCRIPT -->
 
   <script type="module" src="./js/media-gallery.js"></script>
 
