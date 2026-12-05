@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,7 +25,7 @@
   <!-- Typography -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS: use a compiled Tailwind build for production -->
+  <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <script>
@@ -55,7 +56,9 @@
       --orange: #FFB703;
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
 
@@ -65,7 +68,24 @@
     }
 
     body {
+      width: 100%;
+      max-width: 100%;
       overflow-x: clip;
+    }
+
+    img,
+    iframe,
+    svg {
+      max-width: 100%;
+    }
+
+    p,
+    h1,
+    h2,
+    h3,
+    a,
+    address {
+      overflow-wrap: break-word;
     }
 
     ::selection {
@@ -73,7 +93,8 @@
       color: var(--navy);
     }
 
-    a, button {
+    a,
+    button {
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -92,13 +113,18 @@
       border-bottom: 1px solid rgba(255,255,255,.08);
     }
 
-    /* ================= HERO BACKGROUND ================= */
+    /* ================= HERO ================= */
 
     .hero {
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      background: linear-gradient(135deg, #07152f, #0A1F44 55%, #102e5c);
+      background: linear-gradient(
+        135deg,
+        #07152f,
+        #0A1F44 55%,
+        #102e5c
+      );
     }
 
     .hero::before {
@@ -147,16 +173,17 @@
         opacity: 0;
         transform: scale(1.08);
       }
+
       8% {
         opacity: .28;
       }
+
       30% {
         opacity: .28;
         transform: scale(1);
       }
-      38% {
-        opacity: 0;
-      }
+
+      38%,
       100% {
         opacity: 0;
       }
@@ -167,8 +194,17 @@
       inset: 0;
       z-index: -1;
       background:
-        linear-gradient(90deg, rgba(5,17,39,.96), rgba(10,31,68,.83), rgba(10,31,68,.68)),
-        linear-gradient(0deg, rgba(5,17,39,.5), transparent);
+        linear-gradient(
+          90deg,
+          rgba(5,17,39,.96),
+          rgba(10,31,68,.83),
+          rgba(10,31,68,.68)
+        ),
+        linear-gradient(
+          0deg,
+          rgba(5,17,39,.5),
+          transparent
+        );
     }
 
     .hero-glow {
@@ -179,6 +215,23 @@
       background: rgba(0,180,216,.18);
       filter: blur(100px);
       pointer-events: none;
+      animation: ambientGlow 9s ease-in-out infinite alternate;
+    }
+
+    .hero-glow:nth-of-type(2) {
+      animation-delay: -4s;
+    }
+
+    @keyframes ambientGlow {
+      0% {
+        transform: translate3d(-10px, 0, 0) scale(.9);
+        opacity: .65;
+      }
+
+      100% {
+        transform: translate3d(15px, -15px, 0) scale(1.15);
+        opacity: 1;
+      }
     }
 
     .glass-card {
@@ -189,7 +242,12 @@
     }
 
     .gradient-text {
-      background: linear-gradient(90deg, #F7D774, #D4AF37, #FFB703);
+      background: linear-gradient(
+        90deg,
+        #F7D774,
+        #D4AF37,
+        #FFB703
+      );
       background-clip: text;
       -webkit-background-clip: text;
       color: transparent;
@@ -199,53 +257,54 @@
       width: 65px;
       height: 4px;
       border-radius: 20px;
-      background: linear-gradient(90deg, var(--gold), var(--orange));
+      background: linear-gradient(
+        90deg,
+        var(--gold),
+        var(--orange)
+      );
     }
 
-    /* ================= SECTION LOADING ================= */
+    /* ================= SECTION ANIMATIONS ================= */
 
-    /*
-      Sections remain visible by default.
-      JavaScript adds .motion-ready before applying reveal effects.
-      This prevents blank content if JavaScript is disabled.
-    */
+    .motion-ready .reveal,
+    .motion-ready .reveal-left,
+    .motion-ready .reveal-right {
+      opacity: 0;
+      transition:
+        opacity .75s ease,
+        transform .85s cubic-bezier(.16, 1, .3, 1);
+    }
 
     .motion-ready .reveal {
-      opacity: 0;
       transform: translateY(35px);
-      transition:
-        opacity .8s ease,
-        transform .8s cubic-bezier(.2,.7,.2,1);
-    }
-
-    .motion-ready .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     .motion-ready .reveal-left {
       transform: translateX(-35px);
     }
 
-    .motion-ready .reveal-left.is-visible {
-      transform: translateX(0);
-    }
-
     .motion-ready .reveal-right {
       transform: translateX(35px);
     }
 
+    .motion-ready .reveal.is-visible,
+    .motion-ready .reveal-left.is-visible,
     .motion-ready .reveal-right.is-visible {
-      transform: translateX(0);
+      opacity: 1;
+      transform: translate(0, 0);
     }
 
-    /* ================= FUTURISTIC IMAGE LOADING ================= */
+    /* ================= IMAGE LOADING ================= */
 
     .image-frame {
       position: relative;
       overflow: hidden;
       isolation: isolate;
-      background: linear-gradient(135deg, #e8edf4, #d5dfec);
+      background: linear-gradient(
+        135deg,
+        #e8edf4,
+        #d5dfec
+      );
     }
 
     .image-frame::before {
@@ -297,10 +356,16 @@
       transform: none;
     }
 
+    .image-frame:hover img.is-loaded {
+      transform: scale(1.035);
+    }
+
     /* ================= PROGRAMME CARDS ================= */
 
     .programme-card {
       position: relative;
+      display: flex;
+      flex-direction: column;
       height: 100%;
       overflow: hidden;
       border: 1px solid #e8edf4;
@@ -317,7 +382,11 @@
       left: 0;
       width: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--gold), var(--cyan));
+      background: linear-gradient(
+        90deg,
+        var(--gold),
+        var(--cyan)
+      );
       transition: width .4s ease;
     }
 
@@ -331,10 +400,19 @@
       width: 100%;
     }
 
+    .programme-card a {
+      margin-top: auto;
+      padding-top: 1.25rem;
+    }
+
     /* ================= MAP ================= */
 
     .map-placeholder {
-      background: linear-gradient(135deg, #142d50, #07152f);
+      background: linear-gradient(
+        135deg,
+        #142d50,
+        #07152f
+      );
     }
 
     /* ================= WHATSAPP ================= */
@@ -353,7 +431,9 @@
       color: white;
       background: #25D366;
       box-shadow: 0 8px 25px rgba(37,211,102,.35);
-      transition: transform .3s ease, box-shadow .3s ease;
+      transition:
+        transform .3s ease,
+        box-shadow .3s ease;
     }
 
     .whatsapp-button:hover {
@@ -374,6 +454,7 @@
         transform: scale(.85);
         opacity: 1;
       }
+
       100% {
         transform: scale(1.4);
         opacity: 0;
@@ -395,9 +476,210 @@
       transform: translateY(0);
     }
 
+    /* ================= MOBILE RESPONSIVENESS ================= */
+
+    @media (max-width: 767px) {
+
+      .site-header > div {
+        gap: 10px;
+      }
+
+      .site-header > div > a:first-child {
+        font-size: 1.35rem;
+      }
+
+      .site-header > div > div {
+        gap: 8px;
+      }
+
+      #menu-btn {
+        flex-shrink: 0;
+      }
+
+      #main-content section,
+      footer {
+        scroll-margin-top: 76px;
+      }
+
+      .hero#home {
+        min-height: auto;
+      }
+
+      .hero#home > .mx-auto {
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+        gap: 2.5rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.15rem, 8vw, 3.2rem);
+        line-height: 1.18;
+        letter-spacing: -.035em;
+      }
+
+      .hero p {
+        line-height: 1.8;
+      }
+
+      .programme-card {
+        padding: 1.5rem;
+      }
+
+      .whatsapp-button {
+        right: 16px;
+        bottom: 82px;
+        width: 52px;
+        height: 52px;
+      }
+
+      #back-to-top {
+        right: 16px;
+        bottom: 20px;
+      }
+    }
+
+    /* ================= SMALL MOBILE ================= */
+
+    @media (max-width: 480px) {
+
+      html {
+        scroll-padding-top: 76px;
+      }
+
+      .px-6 {
+        padding-left: clamp(16px, 5vw, 22px);
+        padding-right: clamp(16px, 5vw, 22px);
+      }
+
+      .px-5 {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .site-header > div {
+        padding-top: 12px;
+        padding-bottom: 12px;
+      }
+
+      .site-header > div > a:first-child {
+        font-size: 1.2rem;
+      }
+
+      .site-header > div > div > a {
+        padding: 9px 11px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      #menu-btn {
+        padding: 7px;
+      }
+
+      #menu-icon {
+        width: 22px;
+        height: 22px;
+      }
+
+      #mobile-menu ul {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .hero#home > .mx-auto {
+        padding-top: 4.25rem;
+        padding-bottom: 4.25rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 9vw, 2.7rem);
+        line-height: 1.2;
+      }
+
+      .hero .gold-line {
+        margin-top: 1.25rem;
+      }
+
+      .hero .flex.flex-wrap.gap-4 {
+        gap: 12px;
+      }
+
+      .hero .flex.flex-wrap.gap-4 a {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        padding: 13px 16px;
+      }
+
+      section {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+      }
+
+      section h2 {
+        font-size: clamp(1.65rem, 7vw, 2rem);
+        line-height: 1.3;
+      }
+
+      section p {
+        overflow-wrap: anywhere;
+      }
+
+      .programme-card,
+      #about article {
+        padding: 22px;
+      }
+
+      #admissions .flex.flex-wrap {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      #admissions .flex.flex-wrap a {
+        justify-content: center;
+        text-align: center;
+        padding: 13px 16px;
+      }
+
+      footer {
+        padding-top: 3.5rem;
+        padding-bottom: 2rem;
+      }
+
+      footer a {
+        overflow-wrap: anywhere;
+      }
+
+      #map-container {
+        min-height: 220px;
+      }
+    }
+
+    /* ================= EXTRA SMALL PHONES ================= */
+
+    @media (max-width: 360px) {
+
+      .site-header > div > a:first-child {
+        font-size: 1.05rem;
+      }
+
+      .site-header > div > div > a {
+        padding: 8px 9px;
+        font-size: 11px;
+      }
+
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+
+      .hero .text-xs {
+        letter-spacing: .04em;
+      }
+    }
+
     /* ================= REDUCED MOTION ================= */
 
     @media (prefers-reduced-motion: reduce) {
+
       html {
         scroll-behavior: auto;
       }
@@ -410,7 +692,9 @@
         transition-duration: .01ms !important;
       }
 
-      .motion-ready .reveal {
+      .motion-ready .reveal,
+      .motion-ready .reveal-left,
+      .motion-ready .reveal-right {
         opacity: 1 !important;
         transform: none !important;
       }
@@ -420,328 +704,20 @@
         opacity: .15;
       }
 
+      .hero-glow {
+        animation: none !important;
+      }
+
       .image-frame img {
         opacity: 1;
         filter: none;
         transform: none;
       }
+
+      .programme-card:hover {
+        transform: none;
+      }
     }
-    
-/* =========================================
-   PREPSA MOBILE RESPONSIVENESS & MOTION
-========================================= */
-
-/* Prevent children from forcing horizontal overflow */
-* {
-  min-width: 0;
-}
-
-img,
-iframe,
-svg {
-  max-width: 100%;
-}
-
-p,
-h1,
-h2,
-h3,
-a,
-address {
-  overflow-wrap: break-word;
-}
-
-body {
-  width: 100%;
-  max-width: 100%;
-}
-
-/* Smoother transitions */
-a,
-button,
-article,
-figure {
-  transition-timing-function: cubic-bezier(.2, .7, .2, 1);
-}
-
-/* Improve image presentation */
-.image-frame img {
-  will-change: transform, filter, opacity;
-}
-
-.image-frame:hover img.is-loaded {
-  transform: scale(1.035);
-}
-
-/* Enhanced programme cards */
-.programme-card {
-  display: flex;
-  flex-direction: column;
-}
-
-.programme-card a {
-  margin-top: auto;
-  padding-top: 1.25rem;
-}
-
-/* Subtle animated hero lighting */
-.hero-glow {
-  animation: ambientGlow 9s ease-in-out infinite alternate;
-}
-
-.hero-glow:nth-of-type(2) {
-  animation-delay: -4s;
-}
-
-@keyframes ambientGlow {
-  0% {
-    transform: translate3d(-10px, 0, 0) scale(.9);
-    opacity: .65;
-  }
-
-  100% {
-    transform: translate3d(15px, -15px, 0) scale(1.15);
-    opacity: 1;
-  }
-}
-
-/* More polished reveal animation */
-.motion-ready .reveal {
-  will-change: opacity, transform;
-  transition:
-    opacity .75s ease,
-    transform .85s cubic-bezier(.16, 1, .3, 1);
-}
-
-.motion-ready .reveal.is-visible {
-  will-change: auto;
-}
-
-/* =========================================
-   TABLET
-========================================= */
-
-@media (max-width: 767px) {
-
-  .site-header > div {
-    gap: 10px;
-  }
-
-  .site-header > div > a:first-child {
-    font-size: 1.35rem;
-  }
-
-  .site-header > div > div {
-    gap: 8px;
-  }
-
-  #menu-btn {
-    flex-shrink: 0;
-  }
-
-  #main-content section,
-  footer {
-    scroll-margin-top: 76px;
-  }
-
-  .hero#home {
-    min-height: auto;
-  }
-
-  .hero#home > .mx-auto {
-    padding-top: 5rem;
-    padding-bottom: 5rem;
-    gap: 2.5rem;
-  }
-
-  .hero h1 {
-    font-size: clamp(2.15rem, 8vw, 3.2rem);
-    line-height: 1.18;
-    letter-spacing: -.035em;
-  }
-
-  .hero p {
-    line-height: 1.8;
-  }
-
-  .programme-card {
-    padding: 1.5rem;
-  }
-
-  .whatsapp-button {
-    right: 16px;
-    bottom: 82px;
-    width: 52px;
-    height: 52px;
-  }
-
-  #back-to-top {
-    right: 16px;
-    bottom: 20px;
-  }
-}
-
-/* =========================================
-   SMALL MOBILE PHONES
-========================================= */
-
-@media (max-width: 480px) {
-
-  html {
-    scroll-padding-top: 76px;
-  }
-
-  .px-6 {
-    padding-left: clamp(16px, 5vw, 22px);
-    padding-right: clamp(16px, 5vw, 22px);
-  }
-
-  .px-5 {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-
-  .site-header > div {
-    padding-top: 12px;
-    padding-bottom: 12px;
-  }
-
-  .site-header > div > a:first-child {
-    font-size: 1.2rem;
-  }
-
-  .site-header > div > div > a {
-    padding: 9px 11px;
-    font-size: 12px;
-    white-space: nowrap;
-  }
-
-  #menu-btn {
-    padding: 7px;
-  }
-
-  #menu-icon {
-    width: 22px;
-    height: 22px;
-  }
-
-  #mobile-menu ul {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-
-  .hero#home > .mx-auto {
-    padding-top: 4.25rem;
-    padding-bottom: 4.25rem;
-  }
-
-  .hero h1 {
-    font-size: clamp(2rem, 9vw, 2.7rem);
-    line-height: 1.2;
-  }
-
-  .hero .gold-line {
-    margin-top: 1.25rem;
-  }
-
-  .hero .flex.flex-wrap.gap-4 {
-    gap: 12px;
-  }
-
-  .hero .flex.flex-wrap.gap-4 a {
-    width: 100%;
-    justify-content: center;
-    text-align: center;
-    padding: 13px 16px;
-  }
-
-  section {
-    padding-top: 4rem;
-    padding-bottom: 4rem;
-  }
-
-  section h2 {
-    font-size: clamp(1.65rem, 7vw, 2rem);
-    line-height: 1.3;
-  }
-
-  section p {
-    overflow-wrap: anywhere;
-  }
-
-  .programme-card,
-  #about article {
-    padding: 22px;
-  }
-
-  #admissions .flex.flex-wrap {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  #admissions .flex.flex-wrap a {
-    justify-content: center;
-    text-align: center;
-    padding: 13px 16px;
-  }
-
-  footer {
-    padding-top: 3.5rem;
-    padding-bottom: 2rem;
-  }
-
-  footer a {
-    overflow-wrap: anywhere;
-  }
-
-  #map-container {
-    min-height: 220px;
-  }
-}
-
-/* =========================================
-   EXTRA SMALL SCREENS
-========================================= */
-
-@media (max-width: 360px) {
-
-  .site-header > div > a:first-child {
-    font-size: 1.05rem;
-  }
-
-  .site-header > div > div > a {
-    padding: 8px 9px;
-    font-size: 11px;
-  }
-
-  .hero h1 {
-    font-size: 1.9rem;
-  }
-
-  .hero .text-xs {
-    letter-spacing: .04em;
-  }
-}
-
-/* =========================================
-   ACCESSIBILITY
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .hero-glow {
-    animation: none !important;
-  }
-
-  .image-frame img {
-    will-change: auto;
-  }
-
-  .programme-card:hover {
-    transform: none;
-  }
-    }
-                                   
   </style>
 
   <noscript>
@@ -848,7 +824,6 @@ figure {
 
     <section id="home" class="hero relative min-h-[680px] text-white">
 
-      <!-- Animated photographic background -->
       <div class="hero-slideshow" aria-hidden="true">
 
         <img
@@ -1098,7 +1073,7 @@ figure {
               A caring beginning for our youngest learners, with attention
               to early development and wellbeing.
             </p>
-            <a href="#admissions" class="mt-5 inline-block font-semibold text-brand-blue hover:text-brand-gold">
+            <a href="#admissions" class="inline-block font-semibold text-brand-blue hover:text-brand-gold">
               Enquire about Creche →
             </a>
           </article>
@@ -1109,7 +1084,7 @@ figure {
             <p class="mt-3 leading-7 text-slate-600">
               Building early confidence, curiosity and essential developmental skills.
             </p>
-            <a href="#admissions" class="mt-5 inline-block font-semibold text-brand-blue hover:text-brand-gold">
+            <a href="#admissions" class="inline-block font-semibold text-brand-blue hover:text-brand-gold">
               Enquire about Pre-Nursery →
             </a>
           </article>
@@ -1120,7 +1095,7 @@ figure {
             <p class="mt-3 leading-7 text-slate-600">
               Developing foundational literacy, numeracy and social skills.
             </p>
-            <a href="#admissions" class="mt-5 inline-block font-semibold text-brand-blue hover:text-brand-gold">
+            <a href="#admissions" class="inline-block font-semibold text-brand-blue hover:text-brand-gold">
               Enquire about Nursery →
             </a>
           </article>
@@ -1131,7 +1106,7 @@ figure {
             <p class="mt-3 leading-7 text-slate-600">
               Strengthening knowledge, creativity, confidence and character.
             </p>
-            <a href="#admissions" class="mt-5 inline-block font-semibold text-brand-blue hover:text-brand-gold">
+            <a href="#admissions" class="inline-block font-semibold text-brand-blue hover:text-brand-gold">
               Enquire about Basic Classes →
             </a>
           </article>
@@ -1142,7 +1117,7 @@ figure {
             <p class="mt-3 leading-7 text-slate-600">
               Preparing learners for higher academic challenges and responsible leadership.
             </p>
-            <a href="#admissions" class="mt-5 inline-block font-semibold text-brand-blue hover:text-brand-gold">
+            <a href="#admissions" class="inline-block font-semibold text-brand-blue hover:text-brand-gold">
               Enquire about JSS →
             </a>
           </article>
@@ -1158,6 +1133,7 @@ figure {
       <div class="mx-auto max-w-6xl">
 
         <div class="text-center reveal">
+
           <p class="text-sm font-bold uppercase tracking-widest text-brand-gold">
             Beyond the Classroom
           </p>
@@ -1172,6 +1148,7 @@ figure {
             We encourage learners to develop their talents, discover their
             strengths and build confidence through meaningful experiences.
           </p>
+
         </div>
 
         <div class="mt-12 grid gap-7 md:grid-cols-3">
@@ -1430,19 +1407,7 @@ figure {
          CONFIGURATION
       ========================================= */
 
-      /*
-        IMPORTANT:
-        Replace this placeholder with PREPSA's official
-        WhatsApp number.
-
-        Nigeria example:
-        2348012345678
-
-        Do not include +, spaces or hyphens.
-      */
-
       const WHATSAPP_NUMBER = '234XXXXXXXXXX';
-
       const SCHOOL_NAME = 'Prescious Prime Stars Academy';
 
       const prefersReducedMotion = window.matchMedia(
@@ -1537,25 +1502,33 @@ figure {
 
       document.documentElement.classList.add('motion-ready');
 
-      const revealElements = document.querySelectorAll('.reveal');
+      const revealElements = document.querySelectorAll(
+        '.reveal, .reveal-left, .reveal-right'
+      );
 
-      if ('IntersectionObserver' in window && !prefersReducedMotion.matches) {
+      if (
+        'IntersectionObserver' in window &&
+        !prefersReducedMotion.matches
+      ) {
 
-        const revealObserver = new IntersectionObserver((entries, observer) => {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
 
-          entries.forEach(entry => {
+            entries.forEach(entry => {
 
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
 
-          });
+            });
 
-        }, {
-          threshold: 0.12,
-          rootMargin: '0px 0px -50px 0px'
-        });
+          },
+          {
+            threshold: 0.12,
+            rootMargin: '0px 0px -50px 0px'
+          }
+        );
 
         revealElements.forEach(element => {
           revealObserver.observe(element);
@@ -1612,21 +1585,24 @@ figure {
 
       if ('IntersectionObserver' in window) {
 
-        const imageObserver = new IntersectionObserver((entries, observer) => {
+        const imageObserver = new IntersectionObserver(
+          (entries, observer) => {
 
-          entries.forEach(entry => {
+            entries.forEach(entry => {
 
-            if (entry.isIntersecting) {
-              revealImage(entry.target);
-              observer.unobserve(entry.target);
-            }
+              if (entry.isIntersecting) {
+                revealImage(entry.target);
+                observer.unobserve(entry.target);
+              }
 
-          });
+            });
 
-        }, {
-          rootMargin: '300px 0px',
-          threshold: 0.01
-        });
+          },
+          {
+            rootMargin: '300px 0px',
+            threshold: 0.01
+          }
+        );
 
         lazyImages.forEach(image => {
           imageObserver.observe(image);
@@ -1668,7 +1644,8 @@ figure {
 
         iframe.allowFullscreen = true;
 
-        iframe.className = 'absolute inset-0 h-full w-full border-0';
+        iframe.className =
+          'absolute inset-0 h-full w-full border-0';
 
         iframe.addEventListener('load', () => {
           mapContainer.removeAttribute('aria-busy');
@@ -1774,9 +1751,13 @@ figure {
 
               navigationLinks.forEach(link => {
 
-                const isActive = link.getAttribute('href') === `#${activeId}`;
+                const isActive =
+                  link.getAttribute('href') === `#${activeId}`;
 
-                link.classList.toggle('text-brand-gold', isActive);
+                link.classList.toggle(
+                  'text-brand-gold',
+                  isActive
+                );
 
                 if (isActive) {
                   link.setAttribute('aria-current', 'location');
