@@ -1,253 +1,194 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0A1F44">
+import { db } from "./firebase.js";
 
-  <title>School Gallery | PREPSA</title>
+import {
+  collection,
+  query,
+  where,
+  limit,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-  <meta
-    name="description"
-    content="Explore school activities, events and memorable moments at Prescious Prime Stars Academy."
-  >
+/* =========================================
+   PREPSA PUBLIC MEDIA GALLERY
+========================================= */
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+const gallery = document.getElementById(
+  "prepsa-media-gallery"
+);
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  >
+const MEDIA_LIMIT = 30;
 
-  <style>
-    :root {
-      --navy: #0A1F44;
-      --gold: #D4AF37;
-      --cyan: #00B4D8;
-      --white: #FFFFFF;
-      --background: #F5F7FB;
+/* =========================================
+   DISPLAY MESSAGE
+========================================= */
+
+function displayMessage(text, className) {
+  gallery.replaceChildren();
+
+  const paragraph = document.createElement("p");
+  paragraph.className = className;
+  paragraph.textContent = text;
+
+  gallery.appendChild(paragraph);
+}
+
+/* =========================================
+   MEDIA DATE SORTING
+========================================= */
+
+function getTimestamp(media) {
+  if (!media.createdAt) return 0;
+
+  if (typeof media.createdAt.toMillis === "function") {
+    return media.createdAt.toMillis();
+  }
+
+  return 0;
+}
+
+/* =========================================
+   CREATE MEDIA CARD
+========================================= */
+
+function createMediaCard(media) {
+  if (!media.secureUrl) return null;
+
+  const card = document.createElement("article");
+  card.className = "prepsa-media-card";
+
+  const mediaElement = document.createElement(
+    media.resourceType === "video" ? "video" : "img"
+  );
+
+  mediaElement.src = media.secureUrl;
+  mediaElement.className = "prepsa-media-item";
+
+  if (media.resourceType === "video") {
+    mediaElement.controls = true;
+    mediaElement.preload = "metadata";
+    mediaElement.playsInline = true;
+  } else {
+    mediaElement.alt =
+      media.alt ||
+      media.title ||
+      "PREPSA school activity";
+
+    mediaElement.loading = "lazy";
+    mediaElement.decoding = "async";
+  }
+
+  const caption = document.createElement("div");
+  caption.className = "prepsa-media-caption";
+
+  const heading = document.createElement("h3");
+  heading.textContent =
+    media.title || "PREPSA School Moments";
+
+  const category = document.createElement("p");
+
+  category.textContent = (
+    media.category || "school-life"
+  )
+    .replaceAll("-", " ")
+    .toUpperCase();
+
+  caption.append(heading, category);
+  card.append(mediaElement, caption);
+
+  return card;
+}
+
+/* =========================================
+   LOAD PUBLISHED MEDIA
+========================================= */
+
+async function loadPublishedMedia() {
+  if (!gallery) {
+    console.error(
+      "PREPSA: Gallery container not found."
+    );
+    return;
+  }
+
+  displayMessage(
+    "Loading school media...",
+    "media-loading"
+  );
+
+  try {
+    const mediaQuery = query(
+      collection(db, "media"),
+      where("status", "==", "published"),
+      limit(MEDIA_LIMIT)
+    );
+
+    const snapshot = await getDocs(mediaQuery);
+
+    if (snapshot.empty) {
+      displayMessage(
+        "No media has been published yet. Please check back soon.",
+        "media-empty"
+      );
+      return;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    const mediaItems = snapshot.docs.map((item) => ({
+      id: item.id,
+      ...item.data()
+    }));
 
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: var(--background);
-      color: var(--navy);
-      min-height: 100vh;
-    }
+    // Sort newest first without requiring
+    // a Firestore composite index.
+    mediaItems.sort(
+      (a, b) => getTimestamp(b) - getTimestamp(a)
+    );
 
-    header {
-      background: var(--navy);
-      color: var(--white);
-      padding: 22px 6%;
-      border-bottom: 4px solid var(--gold);
-    }
+    gallery.replaceChildren();
 
-    .header-content {
-      max-width: 1200px;
-      margin: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
+    mediaItems.forEach((media) => {
+      const card = createMediaCard(media);
 
-    .brand {
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: 0.5px;
-    }
-
-    .brand span {
-      color: var(--gold);
-    }
-
-    header a {
-      color: white;
-      text-decoration: none;
-      font-size: 13px;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #0A1F44, #123B70);
-      color: white;
-      text-align: center;
-      padding: 75px 20px;
-    }
-
-    .hero .eyebrow {
-      color: var(--gold);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 {
-      font-size: clamp(30px, 6vw, 48px);
-      margin-bottom: 14px;
-    }
-
-    .hero p {
-      max-width: 650px;
-      margin: auto;
-      color: #DCE8F5;
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    main {
-      max-width: 1200px;
-      margin: auto;
-      padding: 55px 20px;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 35px;
-    }
-
-    .section-heading h2 {
-      font-size: 27px;
-      margin-bottom: 10px;
-    }
-
-    .section-heading p {
-      color: #64748B;
-      font-size: 13px;
-    }
-
-    #prepsa-media-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-      gap: 24px;
-    }
-
-    .prepsa-media-card {
-      background: white;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 8px 28px rgba(10, 31, 68, 0.08);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .prepsa-media-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 14px 35px rgba(10, 31, 68, 0.13);
-    }
-
-    .prepsa-media-item {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      background: #E2E8F0;
-    }
-
-    .prepsa-media-caption {
-      padding: 18px;
-    }
-
-    .prepsa-media-caption h3 {
-      font-size: 15px;
-      margin-bottom: 8px;
-    }
-
-    .prepsa-media-caption p {
-      color: #64748B;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-
-    .media-loading,
-    .media-empty,
-    .media-error {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 50px 15px;
-      color: #64748B;
-      font-size: 14px;
-    }
-
-    footer {
-      background: var(--navy);
-      color: white;
-      text-align: center;
-      padding: 25px 15px;
-      font-size: 12px;
-      line-height: 2;
-    }
-
-    footer span {
-      color: var(--gold);
-    }
-
-    @media (max-width: 600px) {
-      .hero {
-        padding: 55px 18px;
+      if (card) {
+        gallery.appendChild(card);
       }
+    });
 
-      main {
-        padding: 40px 15px;
-      }
+    if (!gallery.children.length) {
+      displayMessage(
+        "No published media is available.",
+        "media-empty"
+      );
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
-</head>
+    console.log(
+      "PREPSA gallery loaded:",
+      gallery.children.length,
+      "media items."
+    );
 
-<body>
+  } catch (error) {
+    console.error(
+      "PREPSA GALLERY FIRESTORE ERROR:",
+      error
+    );
 
-  <header>
-    <div class="header-content">
-      <div class="brand">PREPSA <span>✦</span></div>
-      <a href="./index.html">← Back to Homepage</a>
-    </div>
-  </header>
+    displayMessage(
+      "Gallery error: " +
+      (error.message || "Unable to retrieve published media."),
+      "media-error"
+    );
+  }
+}
 
-  <section class="hero">
-    <p class="eyebrow">PRESCIOUS PRIME STARS ACADEMY</p>
-    <h1>Our School Gallery</h1>
-    <p>
-      Discover the learning experiences, celebrations,
-      activities and memorable moments that make our school special.
-    </p>
-  </section>
+/* =========================================
+   INITIALIZE
+========================================= */
 
-  <main>
-    <div class="section-heading">
-      <h2>Moments That Matter</h2>
-      <p>Explore our published school photographs and videos.</p>
-    </div>
-
-    <section id="prepsa-media-gallery" aria-live="polite">
-      <p class="media-loading">Loading school media...</p>
-    </section>
-  </main>
-
-  <footer>
-    <p><span>PREPSA</span> — Raising Stars, Shaping Global Leaders.</p>
-    <p>Arise and Shine!</p>
-    <p>© 2026 Prescious Prime Stars Academy</p>
-  </footer>
-
-  <script type="module" src="./js/media-gallery.js"></script>
-
-</body>
-</html>
+if (gallery) {
+  loadPublishedMedia();
+} else {
+  console.error(
+    "PREPSA: Missing #prepsa-media-gallery element."
+  );
+}
