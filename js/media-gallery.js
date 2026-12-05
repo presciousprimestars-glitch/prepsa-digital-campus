@@ -86,49 +86,51 @@ function injectStyles() {
   style.id = "prepsa-gallery-styles";
 
   style.textContent = `
+    /* CATEGORY FILTERS */
+
     #prepsa-gallery-filters {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 10px;
-      margin: 0 0 28px;
+      margin: 0 0 30px;
     }
 
     .prepsa-filter {
-      padding: 10px 17px;
-      border: 1px solid rgba(255,255,255,.14);
+      padding: 10px 18px;
+      border: 1px solid #DCE5F0;
       border-radius: 30px;
-      background: rgba(255,255,255,.05);
-      color: #b6c6dc;
+      background: #FFFFFF;
+      color: #334B69;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      transition: .3s ease;
+      transition: all .3s ease;
+      box-shadow: 0 3px 12px rgba(10,31,68,.05);
     }
 
     .prepsa-filter:hover {
       border-color: ${COLORS.cyan};
-      color: white;
+      color: ${COLORS.navy};
       transform: translateY(-2px);
     }
 
     .prepsa-filter.active {
-      background: linear-gradient(
-        120deg,
-        ${COLORS.gold},
-        #f3d77f
-      );
-      color: ${COLORS.navy};
-      border-color: ${COLORS.gold};
-      box-shadow: 0 5px 20px rgba(212,175,55,.2);
+      background: ${COLORS.navy};
+      color: #FFFFFF;
+      border-color: ${COLORS.navy};
+      box-shadow: 0 6px 18px rgba(10,31,68,.2);
     }
+
+    /* PREMIUM MEDIA CARD */
 
     .prepsa-gallery-card {
       overflow: hidden;
       min-width: 0;
-      border: 1px solid rgba(255,255,255,.11);
-      border-radius: 19px;
-      background: rgba(255,255,255,.055);
-      box-shadow: 0 12px 35px rgba(0,0,0,.17);
+      border: 1px solid #E1E8F1;
+      border-radius: 18px;
+      background: #FFFFFF;
+      box-shadow: 0 7px 25px rgba(10,31,68,.09);
       opacity: 0;
       transform: translateY(20px);
       animation: prepsaReveal .65s ease forwards;
@@ -139,18 +141,20 @@ function injectStyles() {
     }
 
     .prepsa-gallery-card:hover {
-      transform: translateY(-7px);
-      border-color: rgba(0,180,216,.55);
+      transform: translateY(-6px);
+      border-color: rgba(0,180,216,.65);
       box-shadow:
-        0 20px 45px rgba(0,0,0,.3),
-        0 0 20px rgba(0,180,216,.08);
+        0 17px 38px rgba(10,31,68,.15),
+        0 0 0 3px rgba(0,180,216,.06);
     }
+
+    /* IMAGE / VIDEO */
 
     .prepsa-media-frame {
       position: relative;
       overflow: hidden;
       aspect-ratio: 4 / 3;
-      background: #06152f;
+      background: #E8EEF5;
     }
 
     .prepsa-media-frame img,
@@ -167,21 +171,42 @@ function injectStyles() {
     }
 
     .prepsa-gallery-card:hover .prepsa-media-frame img {
-      transform: scale(1.07);
+      transform: scale(1.06);
     }
 
+    /* CARD INFORMATION */
+
     .prepsa-card-content {
-      padding: 17px;
+      position: relative;
+      padding: 20px;
+      background: #FFFFFF;
+      border-top: 1px solid #EDF1F6;
+    }
+
+    .prepsa-card-content::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20px;
+      width: 42px;
+      height: 3px;
+      background: linear-gradient(
+        90deg,
+        ${COLORS.gold},
+        ${COLORS.cyan}
+      );
+      border-radius: 0 0 5px 5px;
     }
 
     .prepsa-category-label {
-      display: inline-block;
-      margin-bottom: 10px;
-      padding: 5px 10px;
-      border: 1px solid rgba(0,180,216,.2);
+      display: inline-flex;
+      align-items: center;
+      margin: 3px 0 12px;
+      padding: 6px 11px;
+      border: 1px solid #BDEBF3;
       border-radius: 20px;
-      background: rgba(0,180,216,.1);
-      color: #9cecff;
+      background: #E9F9FC;
+      color: #075D75;
       font-size: 9px;
       font-weight: 800;
       letter-spacing: .8px;
@@ -189,54 +214,68 @@ function injectStyles() {
     }
 
     .prepsa-card-title {
-      color: white;
+      color: ${COLORS.navy};
       font-family: Poppins, sans-serif;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.6;
       overflow-wrap: anywhere;
     }
 
     .prepsa-card-description {
-      margin-top: 8px;
-      color: #a9bad3;
+      margin-top: 9px;
+      color: #52647B;
       font-size: 11px;
-      line-height: 1.7;
+      font-weight: 500;
+      line-height: 1.85;
       overflow-wrap: anywhere;
     }
 
+    /* VIEW BUTTON */
+
     .prepsa-view-button {
       display: inline-flex;
-      margin-top: 14px;
-      padding: 9px 14px;
-      border: 1px solid rgba(212,175,55,.4);
-      border-radius: 22px;
-      background: rgba(212,175,55,.08);
-      color: #f0d47c;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 16px;
+      padding: 10px 16px;
+      border: 1px solid ${COLORS.navy};
+      border-radius: 25px;
+      background: ${COLORS.navy};
+      color: #FFFFFF;
+      font-family: Poppins, sans-serif;
       font-size: 10px;
       font-weight: 700;
       cursor: pointer;
-      transition: .3s ease;
+      transition: all .3s ease;
     }
 
     .prepsa-view-button:hover {
+      border-color: ${COLORS.gold};
       background: ${COLORS.gold};
       color: ${COLORS.navy};
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(212,175,55,.2);
     }
+
+    /* EMPTY STATE */
 
     .prepsa-gallery-empty {
       grid-column: 1 / -1;
       padding: 55px 20px;
-      border: 1px solid rgba(255,255,255,.1);
+      border: 1px solid #E1E8F1;
       border-radius: 18px;
-      background: rgba(255,255,255,.04);
-      color: #b6c6dc;
+      background: #FFFFFF;
+      color: #52647B;
       text-align: center;
+      box-shadow: 0 7px 25px rgba(10,31,68,.06);
     }
 
     .prepsa-gallery-empty strong {
       display: block;
       margin-bottom: 10px;
-      color: white;
+      color: ${COLORS.navy};
       font-size: 17px;
     }
 
@@ -244,6 +283,8 @@ function injectStyles() {
       font-size: 12px;
       line-height: 1.8;
     }
+
+    /* LIGHTBOX */
 
     .prepsa-lightbox {
       position: fixed;
@@ -296,15 +337,17 @@ function injectStyles() {
       cursor: pointer;
     }
 
+    /* LOADING */
+
     .prepsa-loading {
       grid-column: 1 / -1;
       min-height: 190px;
       display: grid;
       place-items: center;
-      border: 1px solid rgba(255,255,255,.1);
+      border: 1px solid #E1E8F1;
       border-radius: 18px;
-      background: rgba(255,255,255,.04);
-      color: #b6c6dc;
+      background: #FFFFFF;
+      color: #52647B;
       text-align: center;
       font-size: 13px;
     }
@@ -313,12 +356,14 @@ function injectStyles() {
       width: 34px;
       height: 34px;
       margin: 0 auto 14px;
-      border: 3px solid rgba(255,255,255,.12);
+      border: 3px solid #E1E8F1;
       border-top-color: ${COLORS.cyan};
       border-right-color: ${COLORS.gold};
       border-radius: 50%;
       animation: prepsaSpin 1s linear infinite;
     }
+
+    /* ANIMATIONS */
 
     @keyframes prepsaSpin {
       to { transform: rotate(360deg); }
@@ -336,6 +381,8 @@ function injectStyles() {
       to { opacity: 1; }
     }
 
+    /* MOBILE */
+
     @media(max-width:600px) {
       #prepsa-gallery-filters {
         gap: 8px;
@@ -347,7 +394,15 @@ function injectStyles() {
       }
 
       .prepsa-card-content {
-        padding: 14px;
+        padding: 17px;
+      }
+
+      .prepsa-card-title {
+        font-size: 14px;
+      }
+
+      .prepsa-card-description {
+        font-size: 11px;
       }
 
       .prepsa-lightbox {
@@ -392,6 +447,7 @@ function showMessage(title, description, icon = "✦") {
   const box = createElement("div", "prepsa-gallery-empty");
 
   const symbol = createElement("div", "", icon);
+
   symbol.style.cssText = `
     font-size:32px;
     color:${COLORS.gold};
