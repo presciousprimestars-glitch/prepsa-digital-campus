@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -823,6 +822,63 @@
 
 @media (prefers-reduced-motion: reduce) {
   .featured-glow {
+    animation: none;
+  }
+}
+    /* =========================================
+   PREPSA NAVY & GOLD SECTION DIVIDER
+========================================= */
+
+.prepsa-section-divider {
+  position: relative;
+  height: 34px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+}
+
+.divider-flow {
+  position: absolute;
+  width: 140%;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #0A1F44,
+    #D4AF37,
+    #00B4D8,
+    #0A1F44,
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: dividerFlow 7s linear infinite;
+  opacity: 0.85;
+}
+
+.divider-center {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  background: #D4AF37;
+  transform: rotate(45deg);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 0 0 1px #D4AF37;
+  z-index: 2;
+}
+
+@keyframes dividerFlow {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .divider-flow {
     animation: none;
   }
 }
