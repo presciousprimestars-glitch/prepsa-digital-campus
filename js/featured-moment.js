@@ -17,6 +17,15 @@ import {
 const container = document.getElementById(
   "prepsa-featured-moments"
 );
+if (container) {
+  container.innerHTML = `
+    <div class="col-span-full rounded-xl bg-white p-8 text-center">
+      <p class="font-bold text-brand-blue">
+        Featured Moments script is connected!
+      </p>
+    </div>
+  `;
+}
 
 const MEDIA_LIMIT = 30;
 const FEATURED_LIMIT = 6;
