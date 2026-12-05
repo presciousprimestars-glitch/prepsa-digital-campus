@@ -780,6 +780,52 @@
         transform: none;
       }
     }
+    /* =========================================
+   PREPSA FEATURED MOMENTS BACKGROUND
+========================================= */
+
+.featured-glow {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.22;
+  animation: featuredGlow 12s ease-in-out infinite alternate;
+}
+
+.featured-glow-gold {
+  top: 5%;
+  left: -120px;
+  background: #D4AF37;
+}
+
+.featured-glow-blue {
+  right: -120px;
+  bottom: 0;
+  background: #00B4D8;
+  animation-delay: 3s;
+}
+
+@keyframes featuredGlow {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(35px, 25px, 0) scale(1.12);
+  }
+
+  100% {
+    transform: translate3d(-20px, -15px, 0) scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-glow {
+    animation: none;
+  }
+}
   </style>
 
   <noscript>
