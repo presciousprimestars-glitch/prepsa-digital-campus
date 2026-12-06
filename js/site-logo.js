@@ -11,42 +11,113 @@ import {
 
 /* =========================================
    PREPSA DYNAMIC SCHOOL LOGO
-   Loads the latest published school logo
-   from the Firestore media collection.
+   Fast loading + browser cache + Firebase
 ========================================= */
 
 const LOGO_CATEGORY = "school-logo";
 const MEDIA_COLLECTION = "media";
 const MAX_MEDIA_RECORDS = 100;
+const LOGO_CACHE_KEY = "prepsa-school-logo-url";
 
-const logoImages = document.querySelectorAll("[data-prepsa-logo]");
+const logoImages = document.querySelectorAll(
+  "[data-prepsa-logo]"
+);
+
 const logoFallbacks = document.querySelectorAll(
   "[data-prepsa-logo-fallback]"
 );
+
 const favicon = document.getElementById("prepsa-favicon");
 
-/* Keep the text logo visible until an image loads. */
-function showFallback() {
-  logoImages.forEach((image) => {
-    image.classList.add("hidden");
-    image.removeAttribute("src");
-  });
+/* =========================================
+   BROWSER CACHE
+========================================= */
 
-  logoFallbacks.forEach((fallback) => {
-    fallback.classList.remove("hidden");
-  });
+function getCachedLogo() {
+  try {
+    return localStorage.getItem(LOGO_CACHE_KEY);
+  } catch (error) {
+    return null;
+  }
 }
 
-/* Display the uploaded logo safely. */
+function cacheLogo(url) {
+  try {
+    localStorage.setItem(LOGO_CACHE_KEY, url);
+  } catch (error) {
+    console.warn("PREPSA logo cache unavailable.");
+  }
+}
+
+function clearLogoCache() {
+  try {
+    localStorage.removeItem(LOGO_CACHE_KEY);
+  } catch (error) {
+    console.warn("PREPSA logo cache could not be cleared.");
+  }
+}
+
+/* =========================================
+   FALLBACK DISPLAY
+========================================= */
+
+function showFallback(image) {
+  image.classList.add("hidden");
+  image.style.opacity = "0";
+
+  const fallback = image.parentElement?.querySelector(
+    "[data-prepsa-logo-fallback]"
+  );
+
+  fallback?.classList.remove("hidden");
+}
+
+function showAllFallbacks() {
+  logoImages.forEach(showFallback);
+}
+
+/* =========================================
+   DISPLAY LOGO
+========================================= */
+
 function displayLogo(url) {
-  if (!url || typeof url !== "string") {
-    showFallback();
+  if (
+    !url ||
+    typeof url !== "string" ||
+    !url.startsWith("https://")
+  ) {
+    showAllFallbacks();
     return;
   }
 
+  if (favicon) {
+    favicon.href = url;
+  }
+
   logoImages.forEach((image) => {
+
+    /* Avoid reloading an image already using this URL. */
+    if (image.src === url && image.complete && image.naturalWidth > 0) {
+      image.classList.remove("hidden");
+      image.style.opacity = "1";
+
+      const fallback = image.parentElement?.querySelector(
+        "[data-prepsa-logo-fallback]"
+      );
+
+      fallback?.classList.add("hidden");
+      return;
+    }
+
+    image.style.transition = "opacity 0.35s ease";
+    image.style.opacity = "0";
+
     image.onload = () => {
       image.classList.remove("hidden");
+
+      requestAnimationFrame(() => {
+        image.style.opacity = "1";
+      });
 
       const fallback = image.parentElement?.querySelector(
         "[data-prepsa-logo-fallback]"
@@ -56,28 +127,33 @@ function displayLogo(url) {
     };
 
     image.onerror = () => {
-      image.classList.add("hidden");
-
-      const fallback = image.parentElement?.querySelector(
-        "[data-prepsa-logo-fallback]"
-      );
-
-      fallback?.classList.remove("hidden");
+      showFallback(image);
     };
 
     image.src = url;
   });
-
-  if (favicon) {
-    favicon.href = url;
-  }
 }
 
-/* Find the most recently published school logo. */
+/* =========================================
+   LOAD CACHED LOGO IMMEDIATELY
+========================================= */
+
+const cachedLogo = getCachedLogo();
+
+if (cachedLogo) {
+  displayLogo(cachedLogo);
+} else {
+  showAllFallbacks();
+}
+
+/* =========================================
+   FETCH LATEST PUBLISHED LOGO
+========================================= */
+
 async function loadSchoolLogo() {
-  showFallback();
 
   try {
+
     const mediaQuery = query(
       collection(db, MEDIA_COLLECTION),
       where("status", "==", "published"),
@@ -98,7 +174,13 @@ async function loadSchoolLogo() {
       });
 
     if (logoRecords.length === 0) {
-      showFallback();
+      clearLogoCache();
+      showAllFallbacks();
+
+      if (favicon) {
+        favicon.removeAttribute("href");
+      }
+
       return;
     }
 
@@ -109,11 +191,24 @@ async function loadSchoolLogo() {
       return dateB - dateA;
     });
 
-    displayLogo(logoRecords[0].secureUrl);
+    const latestLogo = logoRecords[0].secureUrl;
+
+    /* Save the latest logo for the next visit. */
+    cacheLogo(latestLogo);
+
+    /* Update only when the logo has changed. */
+    if (latestLogo !== cachedLogo) {
+      displayLogo(latestLogo);
+    }
 
   } catch (error) {
-    console.error("PREPSA logo could not be loaded:", error);
-    showFallback();
+
+    console.error(
+      "PREPSA logo could not be refreshed:",
+      error
+    );
+
+    /* Keep the cached logo if Firebase is temporarily unavailable. */
   }
 }
 
