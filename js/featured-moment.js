@@ -89,6 +89,54 @@ function showMessage(title, message) {
 }
 
 /* =========================================
+   FEATURED MOMENTS LOADING SKELETON
+========================================= */
+
+function showLoadingSkeleton() {
+  if (!container) return;
+
+  container.replaceChildren();
+
+  for (let i = 0; i < 3; i++) {
+
+    const card = document.createElement("div");
+
+    card.className = "featured-skeleton";
+
+    const image = document.createElement("div");
+
+    image.className =
+      "featured-shimmer featured-skeleton-image";
+
+    const content = document.createElement("div");
+
+    content.className = "p-6 md:p-7";
+
+    const line1 = document.createElement("div");
+
+    line1.className =
+      "featured-shimmer featured-skeleton-line short";
+
+    const line2 = document.createElement("div");
+
+    line2.className =
+      "featured-shimmer featured-skeleton-line long";
+
+    const line3 = document.createElement("div");
+
+    line3.className =
+      "featured-shimmer featured-skeleton-line medium";
+
+    content.append(line1, line2, line3);
+
+    card.append(image, content);
+
+    container.appendChild(card);
+  }
+}
+
+
+/* =========================================
    FEATURED CARD
 ========================================= */
 
