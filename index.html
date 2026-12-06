@@ -1137,16 +1137,23 @@ transition:
   margin-bottom: 15px;
 }
 
+
 .prepsa-loader-progress {
+  position: relative;
   width: 40%;
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(
     90deg,
-    #00B4D8,
-    #D4AF37
+    #00B4D8 0%,
+    #FFFFFF 45%,
+    #D4AF37 100%
   );
-  animation: prepsaLoadingProgress 1.5s ease-in-out infinite;
+  box-shadow:
+    0 0 8px rgba(0,180,216,0.45),
+    0 0 16px rgba(212,175,55,0.3);
+  animation: prepsaLoadingProgress 1.8s
+    cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
 .prepsa-loader-content small {
