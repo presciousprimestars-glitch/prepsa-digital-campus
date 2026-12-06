@@ -1083,6 +1083,48 @@ transition:
     background-position: 100% 100%, 0% 0%;
   }
 }
+    
+/* PREPSA MOVING AMBIENT LIGHT */
+
+.prepsa-loader::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 25% 35%,
+      rgba(0,180,216,0.35),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 75% 65%,
+      rgba(212,175,55,0.28),
+      transparent 40%
+    );
+
+  filter: blur(35px);
+  opacity: 0.75;
+
+  animation: prepsaLightFlow 12s ease-in-out infinite alternate;
+}
+
+@keyframes prepsaLightFlow {
+  0% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(2%, 3%, 0) scale(1.08);
+  }
+
+  100% {
+    transform: translate3d(3%, -2%, 0) scale(1.03);
+  }
+}
+    
 
 .prepsa-loader.loader-hidden {
   opacity: 0;
