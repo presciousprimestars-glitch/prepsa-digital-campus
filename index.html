@@ -2550,5 +2550,69 @@
   </script>
 <script type="module" src="js/site-logo.js"></script>
 <script type="module" src="js/featured-moment.js"></script>
+  <script>
+/* =========================================
+   PREPSA LOADING SCREEN CONTROLLER
+========================================= */
+
+(function () {
+  const loader = document.getElementById("prepsa-loader");
+
+  if (!loader) return;
+
+  let dismissed = false;
+
+  function dismissLoader() {
+    if (dismissed) return;
+
+    dismissed = true;
+
+    loader.classList.add("loader-hidden");
+
+    setTimeout(() => {
+      loader.remove();
+    }, 800);
+  }
+
+  window.addEventListener("load", () => {
+    const logo = loader.querySelector("[data-prepsa-logo]");
+
+    const minimumDisplayTime = 1000;
+    const startTime = Date.now();
+
+    function finishLoading() {
+      const elapsed = Date.now() - startTime;
+
+      const remainingTime = Math.max(
+        0,
+        minimumDisplayTime - elapsed
+      );
+
+      setTimeout(dismissLoader, remainingTime);
+    }
+
+    if (logo && logo.complete && logo.naturalWidth > 0) {
+      finishLoading();
+    } else if (logo) {
+      logo.addEventListener("load", finishLoading, {
+        once: true
+      });
+
+      logo.addEventListener("error", finishLoading, {
+        once: true
+      });
+
+      // Fallback if the logo takes too long.
+      setTimeout(finishLoading, 3000);
+    } else {
+      finishLoading();
+    }
+  }, { once: true });
+
+  // Emergency fallback if page loading takes too long.
+  setTimeout(dismissLoader, 8000);
+
+})();
+        </script>
 </body>
 </html>
