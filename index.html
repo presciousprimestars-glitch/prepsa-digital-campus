@@ -1043,27 +1043,34 @@
   align-items: center;
   justify-content: center;
   padding: 25px;
+
   background:
     radial-gradient(
       circle at 20% 20%,
-      rgba(0,180,216,0.16),
-      transparent 40%
+      rgba(0,180,216,0.20),
+      transparent 42%
     ),
     radial-gradient(
       circle at 80% 80%,
-      rgba(212,175,55,0.13),
-      transparent 40%
+      rgba(212,175,55,0.17),
+      transparent 42%
     ),
     #071831;
+
+  background-size: 100% 100%;
+
   color: #FFFFFF;
   opacity: 1;
   visibility: visible;
   transform: scale(1);
 
-transition:
-  opacity 0.7s ease,
-  visibility 0.7s ease,
-  transform 0.7s ease;
+  animation:
+    prepsaAmbientGlow 8s ease-in-out infinite alternate;
+
+  transition:
+    opacity 0.7s ease,
+    visibility 0.7s ease,
+    transform 0.7s ease;
 }
 
 .prepsa-loader.loader-hidden {
