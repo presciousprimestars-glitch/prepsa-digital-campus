@@ -1096,10 +1096,27 @@ transition:
   overflow: hidden;
 }
 
+
 .prepsa-loader-logo img {
   width: 85px;
   height: 85px;
   object-fit: contain;
+  filter:
+    drop-shadow(0 0 7px rgba(0,180,216,0.4))
+    drop-shadow(0 0 12px rgba(212,175,55,0.35));
+  animation: prepsaLogoReveal 0.8s ease both;
+}
+
+@keyframes prepsaLogoReveal {
+  from {
+    transform: scale(0.82);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 .prepsa-loader-logo span {
