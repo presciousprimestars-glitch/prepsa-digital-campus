@@ -13,6 +13,8 @@
     content="Explore school activities, events and memorable moments at Prescious Prime Stars Academy."
   >
 
+  <link id="prepsa-favicon" rel="icon">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -55,7 +57,7 @@
       z-index: 5;
       background: var(--navy);
       color: var(--white);
-      padding: 20px 6%;
+      padding: 16px 6%;
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
 
@@ -70,23 +72,49 @@
     }
 
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      color: white;
+      text-decoration: none;
       font-weight: 800;
       font-size: 19px;
       letter-spacing: 0.7px;
     }
 
-    .brand span {
+    .brand-logo {
+      display: block;
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .brand-fallback {
+      color: white;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: 0.7px;
+    }
+
+    .brand-fallback span {
       color: var(--gold);
     }
 
-    header a {
+    .hidden {
+      display: none !important;
+    }
+
+    header .home-link {
       color: white;
       text-decoration: none;
       font-size: 13px;
       transition: color 0.3s ease;
     }
 
-    header a:hover {
+    header .home-link:hover {
       color: var(--gold);
     }
 
@@ -387,9 +415,7 @@
       line-height: 1.8;
     }
 
-    /* GALLERY CONTAINER
-       The media-gallery.js script manages its contents.
-    */
+    /* GALLERY CONTAINER */
 
     #prepsa-media-gallery {
       display: grid;
@@ -461,13 +487,56 @@
         var(--navy);
       color: white;
       text-align: center;
-      padding: 30px 15px;
+      padding: 35px 15px;
       font-size: 12px;
       line-height: 2;
+      border-top: 1px solid rgba(255,255,255,0.08);
     }
 
-    footer span {
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .footer-logo {
+      display: block;
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .footer-brand-fallback {
+      color: white;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .footer-brand-fallback span,
+    footer p span {
       color: var(--gold);
+    }
+
+    .footer-tagline {
+      color: #DCE8F5;
+      font-size: 13px;
+    }
+
+    footer .footer-motto {
+      color: var(--gold);
+      font-weight: 700;
+      margin-top: 5px;
+    }
+
+    footer .copyright {
+      color: #B9C9DC;
+      margin-top: 10px;
+      font-size: 11px;
     }
 
     /* ANIMATIONS */
@@ -522,14 +591,23 @@
 
     @media (max-width: 650px) {
       header {
-        padding: 17px 5%;
+        padding: 14px 5%;
       }
 
       .brand {
+        gap: 9px;
+      }
+
+      .brand-logo {
+        width: 46px;
+        height: 46px;
+      }
+
+      .brand-fallback {
         font-size: 16px;
       }
 
-      header a {
+      header .home-link {
         font-size: 11px;
       }
 
@@ -574,6 +652,11 @@
       #prepsa-media-gallery {
         gap: 17px;
       }
+
+      .footer-logo {
+        width: 52px;
+        height: 52px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -595,8 +678,31 @@
 
   <header>
     <div class="header-content">
-      <div class="brand">PREPSA <span>✦</span></div>
-      <a href="./index.html">← Back to Homepage</a>
+
+      <a
+        href="./index.html"
+        class="brand"
+        aria-label="Prescious Prime Stars Academy homepage"
+      >
+        <img
+          data-prepsa-logo
+          src=""
+          alt="Prescious Prime Stars Academy logo"
+          class="brand-logo hidden"
+        >
+
+        <span
+          data-prepsa-logo-fallback
+          class="brand-fallback"
+        >
+          PREPSA<span>✦</span>
+        </span>
+      </a>
+
+      <a class="home-link" href="./index.html">
+        ← Back to Homepage
+      </a>
+
     </div>
   </header>
 
@@ -667,8 +773,6 @@
 
         </div>
 
-        <!-- Duplicate for seamless movement -->
-
         <div class="ticker-group" aria-hidden="true">
 
           <div class="ticker-item">
@@ -729,15 +833,48 @@
   <!-- FOOTER -->
 
   <footer>
-    <p><span>PREPSA</span> — Raising Stars, Shaping Global Leaders.</p>
-    <p>Arise and Shine!</p>
-    <p>© <span id="current-year">2026</span> Prescious Prime Stars Academy</p>
+
+    <div class="footer-brand">
+
+      <img
+        data-prepsa-logo
+        src=""
+        alt="Prescious Prime Stars Academy logo"
+        class="footer-logo hidden"
+      >
+
+      <span
+        data-prepsa-logo-fallback
+        class="footer-brand-fallback"
+      >
+        PREPSA<span>✦</span>
+      </span>
+
+    </div>
+
+    <p class="footer-tagline">
+      Raising Stars, Shaping Global Leaders.
+    </p>
+
+    <p class="footer-motto">
+      Arise and Shine!
+    </p>
+
+    <p class="copyright">
+      © <span id="current-year">2026</span>
+      Prescious Prime Stars Academy. All rights reserved.
+    </p>
+
   </footer>
 
   <script>
     document.getElementById("current-year").textContent =
       new Date().getFullYear();
   </script>
+
+  <!-- DYNAMIC SCHOOL LOGO -->
+
+  <script type="module" src="./js/site-logo.js"></script>
 
   <!-- KEEP THE EXISTING GALLERY JAVASCRIPT -->
 
