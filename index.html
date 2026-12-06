@@ -944,6 +944,26 @@
     animation: none;
   }
 }
+    /* =========================================
+   PREPSA FEATURED HEADING GOLD ACCENT
+========================================= */
+
+#featured-moments .featured-heading-line {
+  width: 0;
+  transition: width 0.9s ease 0.25s;
+}
+
+#featured-moments .reveal-left.is-visible
+.featured-heading-line {
+  width: 64px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #featured-moments .featured-heading-line {
+    width: 64px;
+    transition: none;
+  }
+}
   </style>
 
   <noscript>
@@ -1317,7 +1337,7 @@
           Life at PREPSA
         </p>
 
-        <div class="gold-line mt-4"></div>
+        <div class="gold-line featured-heading-line mt-4"></div>
 
         <h2 class="mt-5 text-3xl font-extrabold text-brand-blue md:text-4xl">
           Featured Moments
