@@ -388,9 +388,12 @@ async function loadFeaturedMoments() {
 
     return;
   }
+    /* SHOW LOADING SKELETON */
+
+  showLoadingSkeleton();
 
   try {
-
+      
     /* FIRESTORE QUERY */
 
     const mediaQuery = query(
