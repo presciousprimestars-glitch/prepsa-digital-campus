@@ -843,13 +843,17 @@ function createMediaCard(item, index) {
 function renderGallery() {
   gallery.replaceChildren();
 
-  const filteredItems =
-    activeCategory === "All"
-      ? mediaItems
-      : mediaItems.filter(item =>
-          getCategory(item).toLowerCase() ===
-          activeCategory.toLowerCase()
-        );
+  const galleryItems = mediaItems.filter(item =>
+  getCategory(item).toLowerCase() !== "school-logo"
+);
+
+const filteredItems =
+  activeCategory === "All"
+    ? galleryItems
+    : galleryItems.filter(item =>
+        getCategory(item).toLowerCase() ===
+        activeCategory.toLowerCase()
+      );
 
   if (!filteredItems.length) {
     showMessage(
