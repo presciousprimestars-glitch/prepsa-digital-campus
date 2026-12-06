@@ -964,6 +964,72 @@
     transition: none;
   }
 }
+    /* =========================================
+   PREPSA FEATURED MOMENTS LOADING SHIMMER
+========================================= */
+
+.featured-skeleton {
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  background: #ffffff;
+  box-shadow: 0 8px 25px rgba(10, 31, 68, 0.06);
+}
+
+.featured-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: #e8edf4;
+}
+
+.featured-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.75),
+    transparent
+  );
+  animation: featuredShimmer 1.5s infinite;
+}
+
+@keyframes featuredShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.featured-skeleton-image {
+  aspect-ratio: 4 / 3;
+  background: #dce4ef;
+}
+
+.featured-skeleton-line {
+  height: 12px;
+  border-radius: 20px;
+  margin-top: 15px;
+}
+
+.featured-skeleton-line.short {
+  width: 45%;
+}
+
+.featured-skeleton-line.medium {
+  width: 75%;
+}
+
+.featured-skeleton-line.long {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-shimmer::after {
+    animation: none;
+  }
+}
   </style>
 
   <noscript>
