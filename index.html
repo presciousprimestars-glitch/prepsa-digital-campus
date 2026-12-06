@@ -1162,14 +1162,23 @@ transition:
   letter-spacing: 0.5px;
 }
 
+
 @keyframes prepsaLoadingProgress {
   0% {
     transform: translateX(-110%);
+    opacity: 0.5;
   }
+
+  50% {
+    opacity: 1;
+  }
+
   100% {
     transform: translateX(260%);
+    opacity: 0.7;
   }
 }
+
 
 @keyframes prepsaLoaderReveal {
   from {
