@@ -156,8 +156,6 @@ if (track && dotsContainer && prevButton && nextButton) {
 
     const viewport = document.createElement("div");
 
-const viewport = document.createElement("div");
-
 viewport.className =
   "relative w-full overflow-hidden rounded-xl bg-black/20";
 
