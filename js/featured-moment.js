@@ -290,10 +290,11 @@ async function loadFeaturedMoments() {
 
   try {
     const mediaQuery = query(
-      collection(db, "media"),
-      where("status", "==", "published"),
-      limit(MEDIA_LIMIT)
-    );
+  collection(db, "media"),
+  where("status", "==", "published"),
+  orderBy("createdAt", "desc"),
+  limit(MEDIA_LIMIT)
+);
 
     /*
       Fetch the photos and allow the shimmer
