@@ -72,12 +72,10 @@ if (track && dotsContainer && prevButton && nextButton) {
       const snapshot = await getDocs(mediaQuery);
 
       promotions = snapshot.docs
-
         .map(document => ({
           id: document.id,
           ...document.data()
         }))
-
         .filter(item =>
           item.category === "promotions" &&
           item.resourceType === "image" &&
@@ -121,17 +119,16 @@ if (track && dotsContainer && prevButton && nextButton) {
     stopAutoSlide();
 
     track.replaceChildren();
+    dotsContainer.replaceChildren();
 
     const text = document.createElement("p");
 
     text.className =
-      "flex min-h-[240px] w-full items-center justify-center px-6 text-center text-sm text-white/70 md:min-h-[480px]";
+      "flex min-h-[240px] w-full items-center justify-center px-6 text-center text-sm text-white/70";
 
     text.textContent = message;
 
     track.appendChild(text);
-
-    dotsContainer.replaceChildren();
 
     prevButton.classList.add("hidden");
     nextButton.classList.add("hidden");
@@ -148,103 +145,139 @@ if (track && dotsContainer && prevButton && nextButton) {
 
     track.replaceChildren();
 
-    track.classList.remove(
-      "flex",
-      "items-center",
-      "justify-center"
-    );
+    currentIndex = 0;
 
     const viewport = document.createElement("div");
 
-viewport.className =
-  "relative w-full overflow-hidden rounded-xl bg-black/20";
+    viewport.className =
+      "relative w-full overflow-hidden rounded-xl bg-black/20";
 
-/* RESPONSIVE SLIDER HEIGHT */
+    /* RESPONSIVE SLIDER HEIGHT */
 
-if (window.innerWidth < 640) {
+    if (window.innerWidth < 640) {
 
-  // Mobile phones
-  viewport.style.height = "clamp(260px, 48vh, 360px)";
+      // Mobile phones
+      viewport.style.height =
+        "clamp(260px, 48vh, 360px)";
 
-} else if (window.innerWidth < 1024) {
+    } else if (window.innerWidth < 1024) {
 
-  // Tablets
-  viewport.style.height = "clamp(380px, 60vh, 550px)";
+      // Tablets
+      viewport.style.height =
+        "clamp(380px, 60vh, 550px)";
 
-} else {
+    } else {
 
-  // Desktop
-  viewport.style.height = "min(65vh, 650px)";
+      // Desktop
+      viewport.style.height =
+        "min(65vh, 650px)";
 
-}
+    }
 
-viewport.style.minHeight = "260px";
+    viewport.style.minHeight = "260px";
+    viewport.style.isolation = "isolate";
 
-viewport.style.isolation = "isolate";
+    /* CREATE PROMOTIONAL SLIDES */
 
-/* CREATE EACH PROMOTIONAL SLIDE */
+    promotions.forEach((item, index) => {
 
-promotions.forEach((item, index) => {
+      const slide = document.createElement("div");
 
-  const slide = document.createElement("div");
+      slide.className = "promotion-slide";
 
-  slide.className = "promotion-slide";
+      slide.style.position = "absolute";
+      slide.style.inset = "0";
+      slide.style.display = "flex";
+      slide.style.alignItems = "center";
+      slide.style.justifyContent = "center";
 
-  slide.style.position = "absolute";
-  slide.style.inset = "0";
-  slide.style.display = "flex";
-  slide.style.alignItems = "center";
-  slide.style.justifyContent = "center";
+      slide.style.opacity =
+        index === 0 ? "1" : "0";
 
-  slide.style.opacity = index === 0 ? "1" : "0";
+      slide.style.transform =
+        index === 0 ? "scale(1)" : "scale(1.035)";
 
-  slide.style.transform =
-    index === 0 ? "scale(1)" : "scale(1.035)";
+      slide.style.transition =
+        `opacity ${TRANSITION_DURATION}ms ease, transform ${ZOOM_DURATION}ms cubic-bezier(0.22, 1, 0.36, 1)`;
 
-  slide.style.transition =
-    `opacity ${TRANSITION_DURATION}ms ease, transform ${ZOOM_DURATION}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+      slide.style.zIndex =
+        index === 0 ? "2" : "1";
 
-  slide.style.zIndex = index === 0 ? "2" : "1";
+      slide.style.pointerEvents =
+        index === 0 ? "auto" : "none";
 
-  slide.style.pointerEvents =
-    index === 0 ? "auto" : "none";
+      /* PROMOTIONAL IMAGE */
 
-  /* CREATE IMAGE */
+      const image = document.createElement("img");
 
-  const image = document.createElement("img");
+      image.src = item.secureUrl;
 
-  image.src = item.secureUrl;
+      image.alt =
+        item.alt ||
+        item.title ||
+        "PREPSA promotional design";
 
-  image.alt =
-    item.alt || item.title || "PREPSA promotional design";
+      image.loading =
+        index === 0 ? "eager" : "lazy";
 
-  image.loading = index === 0 ? "eager" : "lazy";
+      image.decoding = "async";
 
-  image.decoding = "async";
+      image.className =
+        "block h-full w-full object-contain";
 
-  image.className =
-    "block h-full w-full object-contain";
+      image.style.userSelect = "none";
 
-  image.style.userSelect = "none";
+      image.draggable = false;
 
-  image.draggable = false;
+      image.onerror = () => {
 
-  image.onerror = () => {
+        console.error(
+          "PREPSA promotional image failed to load:",
+          item.id
+        );
 
-    console.error(
-      "Unable to load PREPSA promotional image:",
-      item.id
-    );
+        slide.style.display = "none";
 
-    slide.style.display = "none";
+      };
 
-  };
+      slide.appendChild(image);
 
-  slide.appendChild(image);
+      viewport.appendChild(slide);
 
-  viewport.appendChild(slide);
+    });
 
-});
+    /* ATTACH VIEWPORT TO PAGE */
+
+    track.appendChild(viewport);
+
+    /* INITIALISE NAVIGATION */
+
+    createDots();
+
+    updateSlider();
+
+    /* SHOW CONTROLS WHEN NEEDED */
+
+    if (promotions.length <= 1) {
+
+      prevButton.classList.add("hidden");
+      nextButton.classList.add("hidden");
+
+    } else {
+
+      prevButton.classList.remove("hidden");
+      nextButton.classList.remove("hidden");
+
+      startAutoSlide();
+
+    }
+
+    /* ENABLE MOBILE SWIPING */
+
+    addSwipeSupport(viewport);
+
+  }
+
   /* =========================================
      PAGINATION DOTS
   ========================================= */
@@ -284,7 +317,7 @@ promotions.forEach((item, index) => {
   }
 
   /* =========================================
-     CROSSFADE SLIDE TRANSITION
+     SMOOTH CROSSFADE TRANSITION
   ========================================= */
 
   function updateSlider() {
@@ -297,13 +330,14 @@ promotions.forEach((item, index) => {
 
       const active = index === currentIndex;
 
-      slide.style.opacity = active ? "1" : "0";
+      slide.style.opacity =
+        active ? "1" : "0";
 
-      slide.style.transform = active
-        ? "scale(1)"
-        : "scale(1.035)";
+      slide.style.transform =
+        active ? "scale(1)" : "scale(1.035)";
 
-      slide.style.zIndex = active ? "2" : "1";
+      slide.style.zIndex =
+        active ? "2" : "1";
 
       slide.style.pointerEvents =
         active ? "auto" : "none";
@@ -312,7 +346,8 @@ promotions.forEach((item, index) => {
 
     /* UPDATE GOLD PAGINATION */
 
-    const dots = dotsContainer.querySelectorAll("button");
+    const dots =
+      dotsContainer.querySelectorAll("button");
 
     dots.forEach((dot, index) => {
 
@@ -511,10 +546,13 @@ promotions.forEach((item, index) => {
 
       const touch = event.changedTouches[0];
 
-      const differenceX = touch.screenX - startX;
-      const differenceY = touch.screenY - startY;
+      const differenceX =
+        touch.screenX - startX;
 
-      /* IGNORE VERTICAL PAGE SCROLLING */
+      const differenceY =
+        touch.screenY - startY;
+
+      // Ignore vertical page scrolling
 
       if (
         Math.abs(differenceX) < 45 ||
