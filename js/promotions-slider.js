@@ -156,111 +156,97 @@ if (track && dotsContainer && prevButton && nextButton) {
 
     const viewport = document.createElement("div");
 
+const viewport = document.createElement("div");
+
 viewport.className =
   "relative w-full overflow-hidden rounded-xl bg-black/20";
 
+/* RESPONSIVE SLIDER HEIGHT */
+
 if (window.innerWidth < 640) {
-  viewport.style.height = "clamp(280px, 55vh, 420px)";
+
+  // Mobile phones
+  viewport.style.height = "clamp(260px, 48vh, 360px)";
+
 } else if (window.innerWidth < 1024) {
+
+  // Tablets
   viewport.style.height = "clamp(380px, 60vh, 550px)";
+
 } else {
+
+  // Desktop
   viewport.style.height = "min(65vh, 650px)";
+
 }
 
-viewport.style.minHeight = "280px";
+viewport.style.minHeight = "260px";
 
 viewport.style.isolation = "isolate";
 
-    /* CREATE EACH PROMOTIONAL SLIDE */
+/* CREATE EACH PROMOTIONAL SLIDE */
 
-    promotions.forEach((item, index) => {
+promotions.forEach((item, index) => {
 
-      const slide = document.createElement("div");
+  const slide = document.createElement("div");
 
-      slide.className = "promotion-slide";
+  slide.className = "promotion-slide";
 
-      slide.style.position = "absolute";
-      slide.style.inset = "0";
-      slide.style.display = "flex";
-      slide.style.alignItems = "center";
-      slide.style.justifyContent = "center";
+  slide.style.position = "absolute";
+  slide.style.inset = "0";
+  slide.style.display = "flex";
+  slide.style.alignItems = "center";
+  slide.style.justifyContent = "center";
 
-      slide.style.opacity = index === 0 ? "1" : "0";
+  slide.style.opacity = index === 0 ? "1" : "0";
 
-      slide.style.transform =
-        index === 0 ? "scale(1)" : "scale(1.035)";
+  slide.style.transform =
+    index === 0 ? "scale(1)" : "scale(1.035)";
 
-      slide.style.transition =
-        `opacity ${TRANSITION_DURATION}ms ease, transform ${ZOOM_DURATION}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+  slide.style.transition =
+    `opacity ${TRANSITION_DURATION}ms ease, transform ${ZOOM_DURATION}ms cubic-bezier(0.22, 1, 0.36, 1)`;
 
-      slide.style.zIndex = index === 0 ? "2" : "1";
+  slide.style.zIndex = index === 0 ? "2" : "1";
 
-      slide.style.pointerEvents =
-        index === 0 ? "auto" : "none";
+  slide.style.pointerEvents =
+    index === 0 ? "auto" : "none";
 
-      /* CREATE IMAGE */
+  /* CREATE IMAGE */
 
-      const image = document.createElement("img");
+  const image = document.createElement("img");
 
-      image.src = item.secureUrl;
+  image.src = item.secureUrl;
 
-      image.alt =
-        item.alt || item.title || "PREPSA promotional design";
+  image.alt =
+    item.alt || item.title || "PREPSA promotional design";
 
-      image.loading = index === 0 ? "eager" : "lazy";
+  image.loading = index === 0 ? "eager" : "lazy";
 
-      image.decoding = "async";
+  image.decoding = "async";
 
-      image.className =
-        "block h-full w-full object-contain";
+  image.className =
+    "block h-full w-full object-contain";
 
-      image.style.userSelect = "none";
+  image.style.userSelect = "none";
 
-      image.draggable = false;
+  image.draggable = false;
 
-      image.onerror = () => {
+  image.onerror = () => {
 
-        console.error(
-          "Unable to load PREPSA promotional image:",
-          item.id
-        );
+    console.error(
+      "Unable to load PREPSA promotional image:",
+      item.id
+    );
 
-        slide.style.display = "none";
+    slide.style.display = "none";
 
-      };
+  };
 
-      slide.appendChild(image);
+  slide.appendChild(image);
 
-      viewport.appendChild(slide);
+  viewport.appendChild(slide);
 
-    });
-
-    track.appendChild(viewport);
-
-    createDots();
-
-    updateSlider();
-
-    /* NAVIGATION VISIBILITY */
-
-    if (promotions.length <= 1) {
-
-      prevButton.classList.add("hidden");
-      nextButton.classList.add("hidden");
-
-    } else {
-
-      prevButton.classList.remove("hidden");
-      nextButton.classList.remove("hidden");
-
-      startAutoSlide();
-
-    }
-
-    addSwipeSupport(viewport);
-
-  }
-
+});
   /* =========================================
      PAGINATION DOTS
   ========================================= */
