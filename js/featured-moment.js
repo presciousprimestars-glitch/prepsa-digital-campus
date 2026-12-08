@@ -317,14 +317,13 @@ async function loadFeaturedMoments() {
         id: document.id,
         ...document.data()
       }))
-      .filter(item => {
-  return (
-    item.resourceType === "image" &&
-    item.category !== "school-logo" &&
-    typeof item.secureUrl === "string" &&
-    item.secureUrl.trim() !== ""
-  );
-})
+      .filter(item =>
+  item.resourceType === "image" &&
+  item.category !== "school-logo" &&
+  item.category !== "promotions" &&
+  typeof item.secureUrl === "string" &&
+  item.secureUrl.startsWith("https://")
+)
       .sort((a, b) => {
         return (
           getDateValue(b.createdAt) -
