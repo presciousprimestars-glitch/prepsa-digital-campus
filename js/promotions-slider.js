@@ -156,15 +156,20 @@ if (track && dotsContainer && prevButton && nextButton) {
 
     const viewport = document.createElement("div");
 
-    viewport.className =
-      "relative w-full overflow-hidden rounded-xl bg-black/20";
+viewport.className =
+  "relative w-full overflow-hidden rounded-xl bg-black/20";
 
-    viewport.style.height =
-      "clamp(240px, 65vh, 650px)";
+if (window.innerWidth < 640) {
+  viewport.style.height = "clamp(280px, 55vh, 420px)";
+} else if (window.innerWidth < 1024) {
+  viewport.style.height = "clamp(380px, 60vh, 550px)";
+} else {
+  viewport.style.height = "min(65vh, 650px)";
+}
 
-    viewport.style.minHeight = "240px";
+viewport.style.minHeight = "280px";
 
-    viewport.style.isolation = "isolate";
+viewport.style.isolation = "isolate";
 
     /* CREATE EACH PROMOTIONAL SLIDE */
 
