@@ -46,6 +46,9 @@ if (track && dotsContainer && prevButton && nextButton) {
 
   let sliderTimer = null;
   let resumeTimer = null;
+  let resizeTimer = null;
+
+  let viewport = null;
 
   let isHovering = false;
   let isFocused = false;
@@ -53,6 +56,36 @@ if (track && dotsContainer && prevButton && nextButton) {
   let interactionPaused = false;
 
   const hoverArea = track.parentElement || track;
+
+  /* =========================================
+     RESPONSIVE SLIDER HEIGHT
+  ========================================= */
+
+  function adjustSliderHeight() {
+
+    if (!viewport) return;
+
+    if (window.innerWidth < 640) {
+
+      // Mobile phones
+      viewport.style.height =
+        "clamp(260px, 48vh, 360px)";
+
+    } else if (window.innerWidth < 1024) {
+
+      // Tablets
+      viewport.style.height =
+        "clamp(380px, 60vh, 550px)";
+
+    } else {
+
+      // Desktop
+      viewport.style.height =
+        "min(65vh, 650px)";
+
+    }
+
+  }
 
   /* =========================================
      LOAD PUBLISHED PROMOTIONS
@@ -121,6 +154,8 @@ if (track && dotsContainer && prevButton && nextButton) {
     track.replaceChildren();
     dotsContainer.replaceChildren();
 
+    viewport = null;
+
     const text = document.createElement("p");
 
     text.className =
@@ -147,35 +182,16 @@ if (track && dotsContainer && prevButton && nextButton) {
 
     currentIndex = 0;
 
-    const viewport = document.createElement("div");
+    viewport = document.createElement("div");
 
     viewport.className =
       "relative w-full overflow-hidden rounded-xl bg-black/20";
 
-    /* RESPONSIVE SLIDER HEIGHT */
-
-    if (window.innerWidth < 640) {
-
-      // Mobile phones
-      viewport.style.height =
-        "clamp(260px, 48vh, 360px)";
-
-    } else if (window.innerWidth < 1024) {
-
-      // Tablets
-      viewport.style.height =
-        "clamp(380px, 60vh, 550px)";
-
-    } else {
-
-      // Desktop
-      viewport.style.height =
-        "min(65vh, 650px)";
-
-    }
-
     viewport.style.minHeight = "260px";
     viewport.style.isolation = "isolate";
+
+    // Set the correct height for the current screen.
+    adjustSliderHeight();
 
     /* CREATE PROMOTIONAL SLIDES */
 
@@ -237,6 +253,28 @@ if (track && dotsContainer && prevButton && nextButton) {
         );
 
         slide.style.display = "none";
+
+        // If the active image fails, move to another slide.
+        if (index === currentIndex && promotions.length > 1) {
+
+          nextSlide();
+
+        }
+
+        // If every image fails, show an error message.
+        const remainingSlides = Array.from(
+          viewport.querySelectorAll(".promotion-slide")
+        ).filter(existingSlide =>
+          existingSlide.style.display !== "none"
+        );
+
+        if (remainingSlides.length === 0) {
+
+          showMessage(
+            "Promotional designs could not be displayed. Please refresh the page."
+          );
+
+        }
 
       };
 
@@ -328,7 +366,9 @@ if (track && dotsContainer && prevButton && nextButton) {
 
     slides.forEach((slide, index) => {
 
-      const active = index === currentIndex;
+      const active =
+        index === currentIndex &&
+        slide.style.display !== "none";
 
       slide.style.opacity =
         active ? "1" : "0";
@@ -376,10 +416,27 @@ if (track && dotsContainer && prevButton && nextButton) {
 
     if (promotions.length <= 1) return;
 
-    currentIndex =
-      (currentIndex + 1) % promotions.length;
+    const slides = Array.from(
+      track.querySelectorAll(".promotion-slide")
+    );
 
-    updateSlider();
+    for (let step = 1; step <= promotions.length; step++) {
+
+      const nextIndex =
+        (currentIndex + step) % promotions.length;
+
+      if (
+        slides[nextIndex] &&
+        slides[nextIndex].style.display !== "none"
+      ) {
+
+        currentIndex = nextIndex;
+        updateSlider();
+        return;
+
+      }
+
+    }
 
   }
 
@@ -387,11 +444,28 @@ if (track && dotsContainer && prevButton && nextButton) {
 
     if (promotions.length <= 1) return;
 
-    currentIndex =
-      (currentIndex - 1 + promotions.length) %
-      promotions.length;
+    const slides = Array.from(
+      track.querySelectorAll(".promotion-slide")
+    );
 
-    updateSlider();
+    for (let step = 1; step <= promotions.length; step++) {
+
+      const previousIndex =
+        (currentIndex - step + promotions.length) %
+        promotions.length;
+
+      if (
+        slides[previousIndex] &&
+        slides[previousIndex].style.display !== "none"
+      ) {
+
+        currentIndex = previousIndex;
+        updateSlider();
+        return;
+
+      }
+
+    }
 
   }
 
@@ -427,7 +501,9 @@ if (track && dotsContainer && prevButton && nextButton) {
       isPageHidden ||
       interactionPaused
     ) {
+
       return;
+
     }
 
     sliderTimer = setInterval(() => {
@@ -552,13 +628,15 @@ if (track && dotsContainer && prevButton && nextButton) {
       const differenceY =
         touch.screenY - startY;
 
-      // Ignore vertical page scrolling
+      // Ignore vertical page scrolling.
 
       if (
         Math.abs(differenceX) < 45 ||
         Math.abs(differenceX) < Math.abs(differenceY)
       ) {
+
         return;
+
       }
 
       if (differenceX < 0) {
@@ -576,6 +654,22 @@ if (track && dotsContainer && prevButton && nextButton) {
     }, { passive: true });
 
   }
+
+  /* =========================================
+     RESPONSIVE RESIZING
+  ========================================= */
+
+  window.addEventListener("resize", () => {
+
+    clearTimeout(resizeTimer);
+
+    resizeTimer = setTimeout(() => {
+
+      adjustSliderHeight();
+
+    }, 200);
+
+  });
 
   /* =========================================
      PAUSE WHEN PAGE IS HIDDEN
@@ -609,6 +703,7 @@ if (track && dotsContainer && prevButton && nextButton) {
     stopAutoSlide();
 
     clearTimeout(resumeTimer);
+    clearTimeout(resizeTimer);
 
   });
 
