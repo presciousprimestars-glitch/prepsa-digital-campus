@@ -22,9 +22,7 @@ const nextButton = document.getElementById("promotion-next");
 
 if (track && dotsContainer && prevButton && nextButton) {
 
-  /* =========================================
-     CONFIGURATION
-  ========================================= */
+  /* CONFIGURATION */
 
   const SLIDE_INTERVAL = 5000;
   const INTERACTION_PAUSE = 8000;
@@ -37,9 +35,7 @@ if (track && dotsContainer && prevButton && nextButton) {
   const TRANSITION_DURATION = reducedMotion ? 0 : 900;
   const ZOOM_DURATION = reducedMotion ? 0 : 1200;
 
-  /* =========================================
-     SLIDER STATE
-  ========================================= */
+  /* SLIDER STATE */
 
   let promotions = [];
   let currentIndex = 0;
@@ -57,9 +53,7 @@ if (track && dotsContainer && prevButton && nextButton) {
 
   const hoverArea = track.parentElement || track;
 
-  /* =========================================
-     RESPONSIVE SLIDER HEIGHT
-  ========================================= */
+  /* RESPONSIVE HEIGHT */
 
   function adjustSliderHeight() {
 
@@ -67,19 +61,16 @@ if (track && dotsContainer && prevButton && nextButton) {
 
     if (window.innerWidth < 640) {
 
-      // Mobile phones
       viewport.style.height =
         "clamp(260px, 48vh, 360px)";
 
     } else if (window.innerWidth < 1024) {
 
-      // Tablets
       viewport.style.height =
         "clamp(380px, 60vh, 550px)";
 
     } else {
 
-      // Desktop
       viewport.style.height =
         "min(65vh, 650px)";
 
@@ -87,9 +78,7 @@ if (track && dotsContainer && prevButton && nextButton) {
 
   }
 
-  /* =========================================
-     LOAD PUBLISHED PROMOTIONS
-  ========================================= */
+  /* LOAD PUBLISHED PROMOTIONS */
 
   async function loadPromotions() {
 
@@ -143,9 +132,7 @@ if (track && dotsContainer && prevButton && nextButton) {
 
   }
 
-  /* =========================================
-     MESSAGE DISPLAY
-  ========================================= */
+  /* MESSAGE DISPLAY */
 
   function showMessage(message) {
 
@@ -170,9 +157,7 @@ if (track && dotsContainer && prevButton && nextButton) {
 
   }
 
-  /* =========================================
-     BUILD SLIDER
-  ========================================= */
+  /* BUILD SLIDER */
 
   function buildSlider() {
 
@@ -185,15 +170,14 @@ if (track && dotsContainer && prevButton && nextButton) {
     viewport = document.createElement("div");
 
     viewport.className =
-      "relative w-full overflow-hidden rounded-xl bg-black/20";
+      "relative w-full overflow-hidden rounded-xl";
 
     viewport.style.minHeight = "260px";
     viewport.style.isolation = "isolate";
 
-    // Set the correct height for the current screen.
     adjustSliderHeight();
 
-    /* CREATE PROMOTIONAL SLIDES */
+    /* CREATE SLIDES */
 
     promotions.forEach((item, index) => {
 
@@ -221,207 +205,145 @@ if (track && dotsContainer && prevButton && nextButton) {
 
       slide.style.pointerEvents =
         index === 0 ? "auto" : "none";
-      /* PREMIUM FLYER BACKGROUND */
 
-slide.style.background = `
-  radial-gradient(
-    ellipse at 15% 20%,
-    rgba(0, 180, 216, 0.16),
-    transparent 45%
-  ),
-  radial-gradient(
-    ellipse at 85% 80%,
-    rgba(212, 175, 55, 0.15),
+      /* DYNAMIC FLYER-MATCHING BACKGROUND */
 
-function buildSlider() {
+      const backgroundLayer =
+        document.createElement("div");
 
-  stopAutoSlide();
+      backgroundLayer.style.position = "absolute";
+      backgroundLayer.style.inset = "0";
+      backgroundLayer.style.overflow = "hidden";
+      backgroundLayer.style.zIndex = "0";
+      backgroundLayer.style.pointerEvents = "none";
 
-  track.replaceChildren();
+      const backgroundImage =
+        document.createElement("img");
 
-  currentIndex = 0;
+      backgroundImage.src = item.secureUrl;
+      backgroundImage.alt = "";
+      backgroundImage.setAttribute("aria-hidden", "true");
 
-  viewport = document.createElement("div");
+      backgroundImage.style.width = "100%";
+      backgroundImage.style.height = "100%";
+      backgroundImage.style.objectFit = "cover";
+      backgroundImage.style.filter = "blur(24px)";
+      backgroundImage.style.transform = "scale(1.15)";
+      backgroundImage.style.opacity = "0.65";
 
-  viewport.className =
-    "relative w-full overflow-hidden rounded-xl bg-black/20";
+      backgroundLayer.appendChild(backgroundImage);
 
-  viewport.style.minHeight = "260px";
-  viewport.style.isolation = "isolate";
+      const backgroundOverlay =
+        document.createElement("div");
 
-  // Responsive height
-  adjustSliderHeight();
+      backgroundOverlay.style.position = "absolute";
+      backgroundOverlay.style.inset = "0";
 
-  /* CREATE PROMOTIONAL SLIDES */
+      backgroundOverlay.style.background =
+        "linear-gradient(135deg, rgba(7,24,49,0.20), rgba(7,24,49,0.35))";
 
-  promotions.forEach((item, index) => {
+      backgroundLayer.appendChild(backgroundOverlay);
 
-    const slide = document.createElement("div");
+      slide.appendChild(backgroundLayer);
 
-    slide.className = "promotion-slide";
+      /* ORIGINAL SHARP PROMOTIONAL IMAGE */
 
-    slide.style.position = "absolute";
-    slide.style.inset = "0";
-    slide.style.display = "flex";
-    slide.style.alignItems = "center";
-    slide.style.justifyContent = "center";
+      const image = document.createElement("img");
 
-    slide.style.opacity =
-      index === 0 ? "1" : "0";
+      image.src = item.secureUrl;
 
-    slide.style.transform =
-      index === 0 ? "scale(1)" : "scale(1.035)";
+      image.alt =
+        item.alt ||
+        item.title ||
+        "PREPSA promotional design";
 
-    slide.style.transition =
-      `opacity ${TRANSITION_DURATION}ms ease, transform ${ZOOM_DURATION}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+      image.loading =
+        index === 0 ? "eager" : "lazy";
 
-    slide.style.zIndex =
-      index === 0 ? "2" : "1";
+      image.decoding = "async";
 
-    slide.style.pointerEvents =
-      index === 0 ? "auto" : "none";
+      image.className =
+        "block h-full w-full object-contain";
 
+      image.style.position = "relative";
+      image.style.zIndex = "1";
+      image.style.userSelect = "none";
 
-    /* =========================================
-       DYNAMIC FLYER-MATCHING BACKGROUND
-    ========================================= */
+      image.draggable = false;
 
-    const backgroundLayer = document.createElement("div");
+      image.onerror = () => {
 
-    backgroundLayer.style.position = "absolute";
-    backgroundLayer.style.inset = "0";
-    backgroundLayer.style.overflow = "hidden";
-    backgroundLayer.style.zIndex = "0";
-
-    const backgroundImage = document.createElement("img");
-
-    backgroundImage.src = item.secureUrl;
-    backgroundImage.alt = "";
-    backgroundImage.setAttribute("aria-hidden", "true");
-
-    backgroundImage.style.width = "100%";
-    backgroundImage.style.height = "100%";
-    backgroundImage.style.objectFit = "cover";
-    backgroundImage.style.filter = "blur(24px)";
-    backgroundImage.style.transform = "scale(1.15)";
-    backgroundImage.style.opacity = "0.65";
-
-    backgroundLayer.appendChild(backgroundImage);
-
-    const backgroundOverlay = document.createElement("div");
-
-    backgroundOverlay.style.position = "absolute";
-    backgroundOverlay.style.inset = "0";
-
-    backgroundOverlay.style.background =
-      "linear-gradient(135deg, rgba(7,24,49,0.20), rgba(7,24,49,0.35))";
-
-    backgroundLayer.appendChild(backgroundOverlay);
-
-    slide.appendChild(backgroundLayer);
-
-
-    /* =========================================
-       ORIGINAL PROMOTIONAL IMAGE
-    ========================================= */
-
-    const image = document.createElement("img");
-
-    image.src = item.secureUrl;
-
-    image.alt =
-      item.alt ||
-      item.title ||
-      "PREPSA promotional design";
-
-    image.loading =
-      index === 0 ? "eager" : "lazy";
-
-    image.decoding = "async";
-
-    image.className =
-      "block h-full w-full object-contain";
-
-    image.style.position = "relative";
-    image.style.zIndex = "1";
-    image.style.userSelect = "none";
-
-    image.draggable = false;
-
-    image.onerror = () => {
-
-      console.error(
-        "PREPSA promotional image failed to load:",
-        item.id
-      );
-
-      slide.style.display = "none";
-
-      if (index === currentIndex && promotions.length > 1) {
-        nextSlide();
-      }
-
-      const remainingSlides = Array.from(
-        viewport.querySelectorAll(".promotion-slide")
-      ).filter(existingSlide =>
-        existingSlide.style.display !== "none"
-      );
-
-      if (remainingSlides.length === 0) {
-
-        showMessage(
-          "Promotional designs could not be displayed. Please refresh the page."
+        console.error(
+          "PREPSA promotional image failed to load:",
+          item.id
         );
 
-      }
+        slide.style.display = "none";
 
-    };
+        const slides = Array.from(
+          viewport.querySelectorAll(".promotion-slide")
+        );
 
-    slide.appendChild(image);
+        const availableSlides = slides.filter(
+          existingSlide =>
+            existingSlide.style.display !== "none"
+        );
 
-    viewport.appendChild(slide);
+        if (availableSlides.length === 0) {
 
-  });
+          showMessage(
+            "Promotional designs could not be displayed. Please refresh the page."
+          );
 
+          return;
 
-  /* ATTACH VIEWPORT TO PAGE */
+        }
 
-  track.appendChild(viewport);
+        if (index === currentIndex) {
 
-  /* INITIALISE NAVIGATION */
+          nextSlide();
 
-  createDots();
+        }
 
-  updateSlider();
+      };
 
+      slide.appendChild(image);
 
-  /* SHOW CONTROLS WHEN NEEDED */
+      viewport.appendChild(slide);
 
-  if (promotions.length <= 1) {
+    });
 
-    prevButton.classList.add("hidden");
-    nextButton.classList.add("hidden");
+    /* ATTACH VIEWPORT */
 
-  } else {
+    track.appendChild(viewport);
 
-    prevButton.classList.remove("hidden");
-    nextButton.classList.remove("hidden");
+    /* NAVIGATION */
 
-    startAutoSlide();
+    createDots();
+
+    updateSlider();
+
+    if (promotions.length <= 1) {
+
+      prevButton.classList.add("hidden");
+      nextButton.classList.add("hidden");
+
+    } else {
+
+      prevButton.classList.remove("hidden");
+      nextButton.classList.remove("hidden");
+
+      startAutoSlide();
+
+    }
+
+    /* MOBILE SWIPING */
+
+    addSwipeSupport(viewport);
 
   }
 
-
-  /* ENABLE MOBILE SWIPING */
-
-  addSwipeSupport(viewport);
-
-}
-
-
-  /* =========================================
-     PAGINATION DOTS
-  ========================================= */
+  /* PAGINATION DOTS */
 
   function createDots() {
 
@@ -457,9 +379,7 @@ function buildSlider() {
 
   }
 
-  /* =========================================
-     SMOOTH CROSSFADE TRANSITION
-  ========================================= */
+  /* UPDATE SLIDER */
 
   function updateSlider() {
 
@@ -487,8 +407,6 @@ function buildSlider() {
 
     });
 
-    /* UPDATE GOLD PAGINATION */
-
     const dots =
       dotsContainer.querySelectorAll("button");
 
@@ -511,9 +429,7 @@ function buildSlider() {
 
   }
 
-  /* =========================================
-     NEXT AND PREVIOUS SLIDES
-  ========================================= */
+  /* NEXT SLIDE */
 
   function nextSlide() {
 
@@ -534,7 +450,9 @@ function buildSlider() {
       ) {
 
         currentIndex = nextIndex;
+
         updateSlider();
+
         return;
 
       }
@@ -542,6 +460,8 @@ function buildSlider() {
     }
 
   }
+
+  /* PREVIOUS SLIDE */
 
   function previousSlide() {
 
@@ -563,7 +483,9 @@ function buildSlider() {
       ) {
 
         currentIndex = previousIndex;
+
         updateSlider();
+
         return;
 
       }
@@ -588,9 +510,7 @@ function buildSlider() {
 
   });
 
-  /* =========================================
-     AUTOMATIC SLIDING
-  ========================================= */
+  /* AUTOMATIC SLIDING */
 
   function startAutoSlide() {
 
@@ -603,11 +523,7 @@ function buildSlider() {
       isFocused ||
       isPageHidden ||
       interactionPaused
-    ) {
-
-      return;
-
-    }
+    ) return;
 
     sliderTimer = setInterval(() => {
 
@@ -637,9 +553,7 @@ function buildSlider() {
 
   }
 
-  /* =========================================
-     PAUSE AFTER MANUAL INTERACTION
-  ========================================= */
+  /* PAUSE AFTER INTERACTION */
 
   function pauseAndResume() {
 
@@ -659,9 +573,7 @@ function buildSlider() {
 
   }
 
-  /* =========================================
-     PAUSE ON HOVER
-  ========================================= */
+  /* PAUSE ON HOVER */
 
   hoverArea.addEventListener("mouseenter", () => {
 
@@ -679,9 +591,7 @@ function buildSlider() {
 
   });
 
-  /* =========================================
-     PAUSE WHEN USING KEYBOARD
-  ========================================= */
+  /* KEYBOARD FOCUS */
 
   hoverArea.addEventListener("focusin", () => {
 
@@ -703,9 +613,7 @@ function buildSlider() {
 
   });
 
-  /* =========================================
-     MOBILE SWIPE SUPPORT
-  ========================================= */
+  /* MOBILE SWIPE SUPPORT */
 
   function addSwipeSupport(element) {
 
@@ -731,16 +639,10 @@ function buildSlider() {
       const differenceY =
         touch.screenY - startY;
 
-      // Ignore vertical page scrolling.
-
       if (
         Math.abs(differenceX) < 45 ||
         Math.abs(differenceX) < Math.abs(differenceY)
-      ) {
-
-        return;
-
-      }
+      ) return;
 
       if (differenceX < 0) {
 
@@ -758,9 +660,7 @@ function buildSlider() {
 
   }
 
-  /* =========================================
-     RESPONSIVE RESIZING
-  ========================================= */
+  /* RESPONSIVE RESIZING */
 
   window.addEventListener("resize", () => {
 
@@ -774,32 +674,25 @@ function buildSlider() {
 
   });
 
-  /* =========================================
-     PAUSE WHEN PAGE IS HIDDEN
-  ========================================= */
+  /* PAGE VISIBILITY */
 
-  document.addEventListener(
-    "visibilitychange",
-    () => {
+  document.addEventListener("visibilitychange", () => {
 
-      isPageHidden = document.hidden;
+    isPageHidden = document.hidden;
 
-      if (isPageHidden) {
+    if (isPageHidden) {
 
-        stopAutoSlide();
+      stopAutoSlide();
 
-      } else {
+    } else {
 
-        startAutoSlide();
-
-      }
+      startAutoSlide();
 
     }
-  );
 
-  /* =========================================
-     CLEANUP TIMERS
-  ========================================= */
+  });
+
+  /* CLEANUP */
 
   window.addEventListener("pagehide", () => {
 
@@ -810,10 +703,9 @@ function buildSlider() {
 
   });
 
-  /* =========================================
-     INITIALISE SLIDER
-  ========================================= */
+  /* INITIALISE */
 
   loadPromotions();
 
-}
+                       }
+    
