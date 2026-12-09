@@ -232,109 +232,192 @@ slide.style.background = `
   radial-gradient(
     ellipse at 85% 80%,
     rgba(212, 175, 55, 0.15),
-    transparent 45%
-  ),
-  linear-gradient(
-    135deg,
-    #071831,
-    #0A1F44 55%,
-    #061426
-  )
-`;
 
-      /* PROMOTIONAL IMAGE */
+function buildSlider() {
 
-      const image = document.createElement("img");
+  stopAutoSlide();
 
-      image.src = item.secureUrl;
+  track.replaceChildren();
 
-      image.alt =
-        item.alt ||
-        item.title ||
-        "PREPSA promotional design";
+  currentIndex = 0;
 
-      image.loading =
-        index === 0 ? "eager" : "lazy";
+  viewport = document.createElement("div");
 
-      image.decoding = "async";
+  viewport.className =
+    "relative w-full overflow-hidden rounded-xl bg-black/20";
 
-      image.className =
-        "block h-full w-full object-contain";
+  viewport.style.minHeight = "260px";
+  viewport.style.isolation = "isolate";
 
-      image.style.userSelect = "none";
+  // Responsive height
+  adjustSliderHeight();
 
-      image.draggable = false;
+  /* CREATE PROMOTIONAL SLIDES */
 
-      image.onerror = () => {
+  promotions.forEach((item, index) => {
 
-        console.error(
-          "PREPSA promotional image failed to load:",
-          item.id
+    const slide = document.createElement("div");
+
+    slide.className = "promotion-slide";
+
+    slide.style.position = "absolute";
+    slide.style.inset = "0";
+    slide.style.display = "flex";
+    slide.style.alignItems = "center";
+    slide.style.justifyContent = "center";
+
+    slide.style.opacity =
+      index === 0 ? "1" : "0";
+
+    slide.style.transform =
+      index === 0 ? "scale(1)" : "scale(1.035)";
+
+    slide.style.transition =
+      `opacity ${TRANSITION_DURATION}ms ease, transform ${ZOOM_DURATION}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+
+    slide.style.zIndex =
+      index === 0 ? "2" : "1";
+
+    slide.style.pointerEvents =
+      index === 0 ? "auto" : "none";
+
+
+    /* =========================================
+       DYNAMIC FLYER-MATCHING BACKGROUND
+    ========================================= */
+
+    const backgroundLayer = document.createElement("div");
+
+    backgroundLayer.style.position = "absolute";
+    backgroundLayer.style.inset = "0";
+    backgroundLayer.style.overflow = "hidden";
+    backgroundLayer.style.zIndex = "0";
+
+    const backgroundImage = document.createElement("img");
+
+    backgroundImage.src = item.secureUrl;
+    backgroundImage.alt = "";
+    backgroundImage.setAttribute("aria-hidden", "true");
+
+    backgroundImage.style.width = "100%";
+    backgroundImage.style.height = "100%";
+    backgroundImage.style.objectFit = "cover";
+    backgroundImage.style.filter = "blur(24px)";
+    backgroundImage.style.transform = "scale(1.15)";
+    backgroundImage.style.opacity = "0.65";
+
+    backgroundLayer.appendChild(backgroundImage);
+
+    const backgroundOverlay = document.createElement("div");
+
+    backgroundOverlay.style.position = "absolute";
+    backgroundOverlay.style.inset = "0";
+
+    backgroundOverlay.style.background =
+      "linear-gradient(135deg, rgba(7,24,49,0.20), rgba(7,24,49,0.35))";
+
+    backgroundLayer.appendChild(backgroundOverlay);
+
+    slide.appendChild(backgroundLayer);
+
+
+    /* =========================================
+       ORIGINAL PROMOTIONAL IMAGE
+    ========================================= */
+
+    const image = document.createElement("img");
+
+    image.src = item.secureUrl;
+
+    image.alt =
+      item.alt ||
+      item.title ||
+      "PREPSA promotional design";
+
+    image.loading =
+      index === 0 ? "eager" : "lazy";
+
+    image.decoding = "async";
+
+    image.className =
+      "block h-full w-full object-contain";
+
+    image.style.position = "relative";
+    image.style.zIndex = "1";
+    image.style.userSelect = "none";
+
+    image.draggable = false;
+
+    image.onerror = () => {
+
+      console.error(
+        "PREPSA promotional image failed to load:",
+        item.id
+      );
+
+      slide.style.display = "none";
+
+      if (index === currentIndex && promotions.length > 1) {
+        nextSlide();
+      }
+
+      const remainingSlides = Array.from(
+        viewport.querySelectorAll(".promotion-slide")
+      ).filter(existingSlide =>
+        existingSlide.style.display !== "none"
+      );
+
+      if (remainingSlides.length === 0) {
+
+        showMessage(
+          "Promotional designs could not be displayed. Please refresh the page."
         );
 
-        slide.style.display = "none";
+      }
 
-        // If the active image fails, move to another slide.
-        if (index === currentIndex && promotions.length > 1) {
+    };
 
-          nextSlide();
+    slide.appendChild(image);
 
-        }
+    viewport.appendChild(slide);
 
-        // If every image fails, show an error message.
-        const remainingSlides = Array.from(
-          viewport.querySelectorAll(".promotion-slide")
-        ).filter(existingSlide =>
-          existingSlide.style.display !== "none"
-        );
+  });
 
-        if (remainingSlides.length === 0) {
 
-          showMessage(
-            "Promotional designs could not be displayed. Please refresh the page."
-          );
+  /* ATTACH VIEWPORT TO PAGE */
 
-        }
+  track.appendChild(viewport);
 
-      };
+  /* INITIALISE NAVIGATION */
 
-      slide.appendChild(image);
+  createDots();
 
-      viewport.appendChild(slide);
+  updateSlider();
 
-    });
 
-    /* ATTACH VIEWPORT TO PAGE */
+  /* SHOW CONTROLS WHEN NEEDED */
 
-    track.appendChild(viewport);
+  if (promotions.length <= 1) {
 
-    /* INITIALISE NAVIGATION */
+    prevButton.classList.add("hidden");
+    nextButton.classList.add("hidden");
 
-    createDots();
+  } else {
 
-    updateSlider();
+    prevButton.classList.remove("hidden");
+    nextButton.classList.remove("hidden");
 
-    /* SHOW CONTROLS WHEN NEEDED */
-
-    if (promotions.length <= 1) {
-
-      prevButton.classList.add("hidden");
-      nextButton.classList.add("hidden");
-
-    } else {
-
-      prevButton.classList.remove("hidden");
-      nextButton.classList.remove("hidden");
-
-      startAutoSlide();
-
-    }
-
-    /* ENABLE MOBILE SWIPING */
-
-    addSwipeSupport(viewport);
+    startAutoSlide();
 
   }
+
+
+  /* ENABLE MOBILE SWIPING */
+
+  addSwipeSupport(viewport);
+
+}
+
 
   /* =========================================
      PAGINATION DOTS
