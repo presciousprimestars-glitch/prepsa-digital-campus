@@ -510,6 +510,7 @@ if (track && dotsContainer && prevButton && nextButton) {
 
   });
 
+  
   /* AUTOMATIC SLIDING */
 
   function startAutoSlide() {
@@ -521,8 +522,7 @@ if (track && dotsContainer && prevButton && nextButton) {
     if (
       isHovering ||
       isFocused ||
-      isPageHidden ||
-      interactionPaused
+      isPageHidden
     ) return;
 
     sliderTimer = setInterval(() => {
@@ -553,7 +553,7 @@ if (track && dotsContainer && prevButton && nextButton) {
 
   }
 
-  /* PAUSE AFTER INTERACTION */
+  /* RESTART AUTOMATIC SLIDING AFTER MANUAL INTERACTION */
 
   function pauseAndResume() {
 
@@ -561,15 +561,11 @@ if (track && dotsContainer && prevButton && nextButton) {
 
     clearTimeout(resumeTimer);
 
-    interactionPaused = true;
-
     resumeTimer = setTimeout(() => {
-
-      interactionPaused = false;
 
       startAutoSlide();
 
-    }, INTERACTION_PAUSE);
+    }, 1500);
 
   }
 
