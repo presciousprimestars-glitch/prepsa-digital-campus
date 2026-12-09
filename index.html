@@ -428,10 +428,21 @@
       transform: none;
     }
 
-    .image-frame:hover img.is-loaded {
-      transform: scale(1.035);
-    }
+.image-frame:hover img.is-loaded {
+  transform: scale(1.045);
+}
 
+.image-frame {
+  transition:
+    box-shadow .45s ease,
+    border-color .45s ease;
+}
+
+.image-frame:hover {
+  box-shadow:
+    0 16px 38px rgba(10,31,68,.14),
+    0 4px 14px rgba(212,175,55,.12);
+}
     /* ================= PROGRAMME CARDS ================= */
 
     .programme-card {
