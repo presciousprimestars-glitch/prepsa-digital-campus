@@ -221,6 +221,26 @@ if (track && dotsContainer && prevButton && nextButton) {
 
       slide.style.pointerEvents =
         index === 0 ? "auto" : "none";
+      /* PREMIUM FLYER BACKGROUND */
+
+slide.style.background = `
+  radial-gradient(
+    ellipse at 15% 20%,
+    rgba(0, 180, 216, 0.16),
+    transparent 45%
+  ),
+  radial-gradient(
+    ellipse at 85% 80%,
+    rgba(212, 175, 55, 0.15),
+    transparent 45%
+  ),
+  linear-gradient(
+    135deg,
+    #071831,
+    #0A1F44 55%,
+    #061426
+  )
+`;
 
       /* PROMOTIONAL IMAGE */
 
