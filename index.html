@@ -1753,6 +1753,7 @@ transition:
 
 <!-- END FEATURED MOMENTS -->
     
+
 <!-- PREPSA PROMOTIONAL DESIGNS SLIDER -->
 
 <section id="prepsa-promotions"
@@ -1760,8 +1761,13 @@ transition:
 
   <!-- AMBIENT BACKGROUND GLOW -->
   <div class="pointer-events-none absolute inset-0">
+
     <div class="absolute -left-24 top-10 h-72 w-72 rounded-full bg-cyan-500/10 blur-3xl"></div>
+
     <div class="absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-yellow-500/10 blur-3xl"></div>
+
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#0A1F44]/10 to-[#071831]/40"></div>
+
   </div>
 
   <div class="relative mx-auto max-w-7xl">
@@ -1781,12 +1787,17 @@ transition:
 
     </div>
 
-    <!-- PREMIUM PROMOTIONS CARD -->
-    <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-2 shadow-2xl shadow-black/30 md:rounded-3xl md:p-4">
+    <!-- PREMIUM GLASS PROMOTIONS CARD -->
+    <div
+      class="relative overflow-hidden rounded-2xl border border-white/15 bg-white/[0.07] p-2 shadow-2xl shadow-cyan-950/30 backdrop-blur-xl md:rounded-3xl md:p-4">
+
+      <!-- SUBTLE CARD LIGHTING -->
+      <div class="pointer-events-none absolute inset-0 rounded-2xl border border-white/[0.04] md:rounded-3xl"></div>
 
       <!-- SLIDER TRACK -->
-      <div id="prepsa-promotion-track"
-        class="relative flex items-center justify-center overflow-hidden rounded-xl bg-black/20"
+      <div
+        id="prepsa-promotion-track"
+        class="relative flex items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#071831]"
         aria-live="polite">
 
         <div class="flex min-h-[240px] w-full items-center justify-center text-sm text-white/60 md:min-h-[480px]">
@@ -1796,20 +1807,22 @@ transition:
       </div>
 
       <!-- PREVIOUS BUTTON -->
-      <button id="promotion-prev"
+      <button
+        id="promotion-prev"
         type="button"
         aria-label="Previous promotion"
-        class="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#0A1F44]/90 text-2xl text-white shadow-lg transition hover:bg-[#D4AF37] hover:text-[#0A1F44] md:left-5 md:h-12 md:w-12">
+        class="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#0A1F44]/90 text-2xl text-white shadow-lg backdrop-blur-md transition duration-300 hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0A1F44] md:left-5 md:h-12 md:w-12">
 
         &#8249;
 
       </button>
 
       <!-- NEXT BUTTON -->
-      <button id="promotion-next"
+      <button
+        id="promotion-next"
         type="button"
         aria-label="Next promotion"
-        class="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#0A1F44]/90 text-2xl text-white shadow-lg transition hover:bg-[#D4AF37] hover:text-[#0A1F44] md:right-5 md:h-12 md:w-12">
+        class="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#0A1F44]/90 text-2xl text-white shadow-lg backdrop-blur-md transition duration-300 hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0A1F44] md:right-5 md:h-12 md:w-12">
 
         &#8250;
 
@@ -1818,15 +1831,16 @@ transition:
     </div>
 
     <!-- GOLD PAGINATION INDICATORS -->
-    <div id="promotion-dots"
+    <div
+      id="promotion-dots"
       class="mt-6 flex justify-center gap-3 md:mt-7">
     </div>
 
   </div>
+
 </section>
 
-    
-    
+<!-- END PREPSA PROMOTIONAL DESIGNS SLIDER --> 
 
     <!-- ================= ACADEMICS ================= -->
 
