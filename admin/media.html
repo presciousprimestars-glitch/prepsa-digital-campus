@@ -148,6 +148,79 @@
   line-height: 1.6;
   overflow-wrap: anywhere;
     }
+
+    /* ================= LEADERSHIP MANAGEMENT ================= */
+
+#leadershipForm {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+#leadershipPanel label {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+  color: var(--navy);
+  margin-top: 14px;
+}
+
+#leadershipPanel textarea {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+#leadershipPanel input:focus,
+#leadershipPanel textarea:focus,
+#leadershipPanel select:focus {
+  outline: 2px solid var(--cyan);
+  outline-offset: 1px;
+}
+
+#leadershipPanel h3 {
+  color: var(--navy);
+  margin-top: 25px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--gold);
+}
+
+#leaderPhotoPreview {
+  width: 150px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 3px solid var(--gold);
+  margin: 12px 0;
+}
+
+#leadershipPanel .publish-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+#leadershipPanel .publish-option input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--navy);
+}
+
+#saveLeadershipButton {
+  background: var(--navy);
+  color: white;
+  margin-top: 12px;
+    }
+    
   </style>
 </head>
 
@@ -261,30 +334,156 @@
 
   </section>
   <!-- LEADERSHIP MANAGEMENT -->
-  <section class="panel" id="leadershipPanel" hidden>
+<section class="panel" id="leadershipPanel" hidden>
 
-    <h2>Leadership Team Management</h2>
+  <h2>Leadership Team Management</h2>
 
-    <p>
-      Populate the initial leadership profiles for
-      the PREPSA About Us page.
-    </p>
+  <p>
+    Manage the leadership profiles displayed on the
+    PREPSA About Us page.
+  </p>
+
+  <!-- Retained for compatibility with existing script -->
+  <button
+    type="button"
+    class="gold"
+    id="seedLeadershipButton"
+    hidden
+  >
+    Populate Leadership Profiles
+  </button>
+
+  <label for="leadershipSelect">
+    Select Leadership Profile
+  </label>
+
+  <select id="leadershipSelect">
+    <option value="">Select a profile</option>
+    <option value="proprietor">School Proprietor</option>
+    <option value="principal">Principal</option>
+  </select>
+
+  <form id="leadershipForm" hidden>
+
+    <label for="leaderName">Full Name</label>
+    <input
+      type="text"
+      id="leaderName"
+      placeholder="Enter full name"
+      required
+    >
+
+    <label for="leaderPosition">Position</label>
+    <input
+      type="text"
+      id="leaderPosition"
+      placeholder="Enter leadership position"
+      required
+    >
+
+    <label for="leaderQualifications">
+      Academic Qualifications
+    </label>
+
+    <textarea
+      id="leaderQualifications"
+      rows="3"
+      placeholder="Enter academic qualifications"
+    ></textarea>
+
+    <label for="leaderBio">Professional Biography</label>
+
+    <textarea
+      id="leaderBio"
+      rows="6"
+      placeholder="Enter professional biography"
+    ></textarea>
+
+    <label for="leaderPitch">Leadership Vision</label>
+
+    <textarea
+      id="leaderPitch"
+      rows="5"
+      placeholder="Enter leadership vision"
+    ></textarea>
+
+    <label for="leaderPhoto">Profile Photograph</label>
+
+    <input
+      type="file"
+      id="leaderPhoto"
+      accept="image/jpeg,image/png,image/webp"
+    >
+
+    <img
+      id="leaderPhotoPreview"
+      alt="Leadership profile photograph"
+      hidden
+    >
+
+    <h3>Social Media Links</h3>
+
+    <label for="leaderFacebook">Facebook</label>
+    <input
+      type="url"
+      id="leaderFacebook"
+      placeholder="https://facebook.com/..."
+    >
+
+    <label for="leaderInstagram">Instagram</label>
+    <input
+      type="url"
+      id="leaderInstagram"
+      placeholder="https://instagram.com/..."
+    >
+
+    <label for="leaderLinkedin">LinkedIn</label>
+    <input
+      type="url"
+      id="leaderLinkedin"
+      placeholder="https://linkedin.com/..."
+    >
+
+    <label for="leaderX">X / Twitter</label>
+    <input
+      type="url"
+      id="leaderX"
+      placeholder="https://x.com/..."
+    >
+
+    <label for="leaderOrder">Display Order</label>
+    <input
+      type="number"
+      id="leaderOrder"
+      min="1"
+      value="1"
+      required
+    >
+
+    <label class="publish-option">
+      <input
+        type="checkbox"
+        id="leaderPublished"
+      >
+      Publish profile on About Us page
+    </label>
 
     <button
-      type="button"
-      class="gold"
-      id="seedLeadershipButton"
+      type="submit"
+      id="saveLeadershipButton"
     >
-      Populate Leadership Profiles
+      Save Leadership Profile
     </button>
 
-    <div
-      id="leadershipMessage"
-      role="status"
-      aria-live="polite"
-    ></div>
+  </form>
 
-  </section>
+  <div
+    id="leadershipMessage"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+</section>
   
   <!-- MEDIA LIBRARY -->
   <section class="panel" id="libraryPanel" hidden>
