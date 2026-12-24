@@ -1,5 +1,6 @@
 
 import { auth, db } from "./firebase.js";
+import { seedLeadership } from "./seed-leadership.js";
 
 import {
   signInWithEmailAndPassword,
@@ -47,6 +48,15 @@ const ALLOWED_TYPES = [
 const loginPanel = document.getElementById("loginPanel");
 const adminPanel = document.getElementById("adminPanel");
 const libraryPanel = document.getElementById("libraryPanel");
+
+const leadershipPanel =
+  document.getElementById("leadershipPanel");
+
+const seedLeadershipButton =
+  document.getElementById("seedLeadershipButton");
+
+const leadershipMessage =
+  document.getElementById("leadershipMessage");
 
 const loginForm = document.getElementById("loginForm");
 const uploadForm = document.getElementById("uploadForm");
@@ -106,12 +116,24 @@ function showLogin() {
   loginPanel.hidden = false;
   adminPanel.hidden = true;
   libraryPanel.hidden = true;
+
+  if (leadershipPanel) {
+    leadershipPanel.hidden = true;
+  }
+
+  if (leadershipMessage) {
+    leadershipMessage.textContent = "";
+  }
 }
 
 function showAdmin() {
   loginPanel.hidden = true;
   adminPanel.hidden = false;
   libraryPanel.hidden = false;
+
+  if (leadershipPanel) {
+    leadershipPanel.hidden = false;
+  }
 }
 
 function showMessage(text, type = "info") {
@@ -612,6 +634,51 @@ async function loadMediaLibrary() {
 
     mediaGrid.appendChild(card);
   });
+}
+/* =========================================
+   LEADERSHIP PROFILE POPULATION
+========================================= */
+
+if (seedLeadershipButton && leadershipMessage) {
+  seedLeadershipButton.addEventListener(
+    "click",
+    async () => {
+      if (!auth.currentUser) {
+        leadershipMessage.textContent =
+          "Please sign in again.";
+        return;
+      }
+
+      seedLeadershipButton.disabled = true;
+      seedLeadershipButton.textContent =
+        "Populating profiles...";
+
+      leadershipMessage.textContent =
+        "Creating missing leadership profiles...";
+
+      try {
+        const result = await seedLeadership();
+
+        leadershipMessage.textContent =
+          `Completed successfully. ` +
+          `${result.created} profile(s) created. ` +
+          `${result.skipped} existing profile(s) skipped.`;
+
+      } catch (error) {
+        console.error("LEADERSHIP SEED ERROR:", error);
+
+        leadershipMessage.textContent =
+          "Unable to populate leadership profiles: " +
+          error.message;
+
+      } finally {
+        seedLeadershipButton.disabled = false;
+
+        seedLeadershipButton.textContent =
+          "Populate Leadership Profiles";
+      }
+    }
+  );
 }
 
 console.log("PREPSA Media Manager initialized successfully.");
