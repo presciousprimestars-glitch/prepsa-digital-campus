@@ -681,4 +681,221 @@ if (seedLeadershipButton && leadershipMessage) {
   );
 }
 
+/* =========================================
+   LEADERSHIP PROFILE EDITOR
+========================================= */
+
+const leadershipSelect =
+  document.getElementById("leadershipSelect");
+
+const leadershipForm =
+  document.getElementById("leadershipForm");
+
+const saveLeadershipButton =
+  document.getElementById("saveLeadershipButton");
+
+const leaderPhotoPreview =
+  document.getElementById("leaderPhotoPreview");
+
+const leaderFields = {
+  name: document.getElementById("leaderName"),
+  position: document.getElementById("leaderPosition"),
+  qualifications: document.getElementById("leaderQualifications"),
+  bio: document.getElementById("leaderBio"),
+  pitch: document.getElementById("leaderPitch"),
+  photoUrl: document.getElementById("leaderPhoto"),
+  facebook: document.getElementById("leaderFacebook"),
+  instagram: document.getElementById("leaderInstagram"),
+  linkedin: document.getElementById("leaderLinkedin"),
+  x: document.getElementById("leaderX"),
+  order: document.getElementById("leaderOrder"),
+  published: document.getElementById("leaderPublished")
+};
+
+let selectedLeadershipId = "";
+let leadershipLoadVersion = 0;
+
+/* ================= PHOTO PREVIEW ================= */
+
+function previewLeadershipPhoto(url) {
+  if (!leaderPhotoPreview) return;
+
+  leaderPhotoPreview.hidden = true;
+  leaderPhotoPreview.removeAttribute("src");
+
+  if (!url) return;
+
+  try {
+    const parsed = new URL(url);
+
+    if (parsed.protocol !== "https:") return;
+
+    leaderPhotoPreview.src = parsed.href;
+    leaderPhotoPreview.hidden = false;
+
+  } catch {
+    leaderPhotoPreview.hidden = true;
+  }
+}
+
+if (leaderPhotoPreview) {
+  leaderPhotoPreview.addEventListener("error", () => {
+    leaderPhotoPreview.hidden = true;
+  });
+}
+
+leaderFields.photoUrl?.addEventListener("input", () => {
+  previewLeadershipPhoto(
+    leaderFields.photoUrl.value.trim()
+  );
+});
+
+/* ================= LOAD PROFILE ================= */
+
+async function loadLeadershipProfile(id) {
+  const currentVersion = ++leadershipLoadVersion;
+
+  selectedLeadershipId = "";
+  leadershipForm.hidden = true;
+  leadershipForm.reset();
+
+  previewLeadershipPhoto("");
+
+  leadershipMessage.textContent = "";
+
+  if (!id) return;
+
+  leadershipMessage.textContent = "Loading profile...";
+
+  try {
+    const snapshot = await getDoc(
+      doc(db, "leadership", id)
+    );
+
+    if (currentVersion !== leadershipLoadVersion) return;
+
+    if (!snapshot.exists()) {
+      throw new Error("Leadership profile not found.");
+    }
+
+    const profile = snapshot.data();
+    const socials = profile.socials || {};
+
+    leaderFields.name.value = profile.name || "";
+    leaderFields.position.value = profile.position || "";
+    leaderFields.qualifications.value =
+      profile.qualifications || "";
+
+    leaderFields.bio.value = profile.bio || "";
+    leaderFields.pitch.value = profile.pitch || "";
+    leaderFields.photoUrl.value = profile.photoUrl || "";
+
+    leaderFields.facebook.value = socials.facebook || "";
+    leaderFields.instagram.value = socials.instagram || "";
+    leaderFields.linkedin.value = socials.linkedin || "";
+    leaderFields.x.value = socials.x || "";
+
+    leaderFields.order.value = profile.order ?? 1;
+    leaderFields.published.checked =
+      profile.published === true;
+
+    previewLeadershipPhoto(profile.photoUrl || "");
+
+    selectedLeadershipId = id;
+    leadershipForm.hidden = false;
+
+    leadershipMessage.textContent =
+      "Profile loaded successfully.";
+
+  } catch (error) {
+    if (currentVersion !== leadershipLoadVersion) return;
+
+    console.error("LEADERSHIP LOAD ERROR:", error);
+
+    leadershipMessage.textContent =
+      "Unable to load profile: " + error.message;
+  }
+}
+
+leadershipSelect?.addEventListener("change", () => {
+  loadLeadershipProfile(leadershipSelect.value);
+});
+
+/* ================= SAVE PROFILE ================= */
+
+leadershipForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const id = selectedLeadershipId;
+
+  if (!id || !auth.currentUser) {
+    leadershipMessage.textContent =
+      "Please select a profile and sign in.";
+    return;
+  }
+
+  const profileData = {
+    name: leaderFields.name.value.trim(),
+
+    position: leaderFields.position.value.trim(),
+
+    qualifications:
+      leaderFields.qualifications.value.trim(),
+
+    bio: leaderFields.bio.value.trim(),
+
+    pitch: leaderFields.pitch.value.trim(),
+
+    photoUrl: leaderFields.photoUrl.value.trim(),
+
+    socials: {
+      facebook: leaderFields.facebook.value.trim(),
+      instagram: leaderFields.instagram.value.trim(),
+      linkedin: leaderFields.linkedin.value.trim(),
+      x: leaderFields.x.value.trim()
+    },
+
+    order: Number(leaderFields.order.value),
+
+    published: leaderFields.published.checked,
+
+    updatedAt: serverTimestamp()
+  };
+
+  if (!profileData.name || !profileData.position) {
+    leadershipMessage.textContent =
+      "Enter the full name and position.";
+    return;
+  }
+
+  saveLeadershipButton.disabled = true;
+  leadershipSelect.disabled = true;
+
+  saveLeadershipButton.textContent = "Saving profile...";
+  leadershipMessage.textContent = "Saving changes...";
+
+  try {
+    await updateDoc(
+      doc(db, "leadership", id),
+      profileData
+    );
+
+    leadershipMessage.textContent =
+      "Leadership profile saved successfully.";
+
+  } catch (error) {
+    console.error("LEADERSHIP SAVE ERROR:", error);
+
+    leadershipMessage.textContent =
+      "Unable to save profile: " + error.message;
+
+  } finally {
+    saveLeadershipButton.disabled = false;
+    leadershipSelect.disabled = false;
+
+    saveLeadershipButton.textContent =
+      "Save Leadership Profile";
+  }
+});
+
 console.log("PREPSA Media Manager initialized successfully.");
