@@ -618,8 +618,10 @@ function createFilterBar() {
   filterContainer.id = "prepsa-gallery-filters";
 
   /* Build unique, permitted categories only */
-  const categories = new Map();
-
+  const categories = new Map([
+  ["school-life", "School Life"]
+]);
+  
   mediaItems.forEach(item => {
     const key = getCategoryKey(item);
 
