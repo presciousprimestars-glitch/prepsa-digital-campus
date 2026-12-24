@@ -141,6 +141,13 @@
         font-size: 20px;
       }
     }
+    #leadershipMessage {
+  margin-top: 12px;
+  padding: 12px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+    }
   </style>
 </head>
 
@@ -253,7 +260,32 @@
     </button>
 
   </section>
+  <!-- LEADERSHIP MANAGEMENT -->
+  <section class="panel" id="leadershipPanel" hidden>
 
+    <h2>Leadership Team Management</h2>
+
+    <p>
+      Populate the initial leadership profiles for
+      the PREPSA About Us page.
+    </p>
+
+    <button
+      type="button"
+      class="gold"
+      id="seedLeadershipButton"
+    >
+      Populate Leadership Profiles
+    </button>
+
+    <div
+      id="leadershipMessage"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+  </section>
+  
   <!-- MEDIA LIBRARY -->
   <section class="panel" id="libraryPanel" hidden>
 
